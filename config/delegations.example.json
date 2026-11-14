@@ -1,0 +1,20 @@
+{
+  "_说明": "创作委托：一条设定 = 机器自己挑下一题、自己跑完写稿到推草稿。at 里有几个时刻，一天就跑几集。复制成 config/delegations.json 再改。",
+  "delegations": [
+    {
+      "id": "dlg-example",
+      "name": "每天一集甲",
+      "icon": "clapperboard",
+      "enabled": false,
+      "brand": "甲产品",
+      "form": "image",
+      "brief": "写给一个人干自媒体的人：每条只讲一个能当天用上的判断。",
+      "accounts": ["xiaohongshu-main"],
+      "at": ["08:40", "14:20"],
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "card": { "layout": "cover", "theme": "cream-journal", "pages": 5 },
+      "queue": { "minLeft": 2, "keywords": ["自媒体", "AI 提效"], "fillCount": 3 },
+      "limitMinutes": 40
+    }
+  ]
+}

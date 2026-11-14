@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); }
+  .kicker { margin-top: 66px; font-size: 30px; font-weight: 700; letter-spacing: .22em; color: var(--accent-deep, #A08A5A); }
+  /* 不撑满整页：两栏按内容高度等高，剩下的空白交给结论条的 margin-top:auto 吃掉。
+     撑满会让只有两条的优缺点页下面空一大片，看起来像没排完。 */
+  .cols { flex: 1; margin-top: 56px; margin-bottom: 54px; display: flex; gap: 34px; align-items: center; }
+  /* colHtml 已经把 tone 写成 hot / pale：hot 是推荐侧，浮出来带硬边；pale 退到淡底 */
+  .col {
+    flex: 1;
+    display: flex; flex-direction: column;
+    padding: 40px 34px;
+    background: var(--surface-2, #F2EADA);
+    border: 3px solid var(--rule, #14120F);
+  }
+  .col.hot { background: var(--accent, #FAE79B); color: var(--accent-ink, #111); box-shadow: 14px 14px 0 var(--rule, #14120F); }
+  .cname { font-size: 58px; font-weight: 800; line-height: 1.2; padding-bottom: 26px; border-bottom: var(--rule-w, 5px) solid currentColor; }
+  .cen { display: block; font-family: Georgia, serif; font-size: 24px; font-weight: 500; letter-spacing: .18em; opacity: .7; margin-top: 8px; }
+  .citems { margin-top: 34px; display: flex; flex-direction: column; gap: 30px; }
+  /* 条目前缀和文字必须同一行：.zh 是 rowHtml 生成的 div（块级），
+     不摆成 flex 的话「·」会独占一行，看起来像每条前面多了一行空点。 */
+  .item { display: flex; align-items: baseline; gap: 12px; font-size: 38px; line-height: 1.5; }
+  .item::before { content: "·"; flex: none; font-weight: 800; }
+  .zh { font-weight: 600; }
+  .zh .em { text-decoration: underline; }
+  .en { display: none; }
+  .src { color: var(--ink-4, #7C7360); font-size: .7em; }
+  .verdict {
+    flex: none;
+    margin-top: auto;
+    padding: 36px 38px;
+    background: var(--ink, #14120F);
+    color: var(--page, #FFFDF8);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .verdict:empty { display: none; }
+  .verdict .em { color: var(--accent, #FAE79B); }
+  .foot { display: flex; justify-content: space-between; margin-top: 32px; font-size: 22px; letter-spacing: .22em; color: var(--ink-3, #9A917C); }
+</style>
+</head>
+<body>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="cols">__LEFT____RIGHT__</div>
+  <div class="verdict">__VERDICT__</div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

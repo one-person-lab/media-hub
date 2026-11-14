@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #111);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    position: relative;
+  }
+  .band { height: 140px; background: var(--surface, #FAF3E3); }
+  .wrap { padding: 64px 96px 0; display: flex; flex-direction: column; align-items: center; }
+
+  /* 标题：和 items 页同一套色块规则 */
+  .tag:empty { display: none; }
+  .tag { margin-bottom: 40px; text-align: center; }
+  .tag .ln { display: block; }
+  .tag b { font-size: 62px; font-weight: 800; line-height: 1.5; }
+  .tag b.hot { color: var(--accent-deep, #A08A5A); }
+  .tag b.pale { background: var(--surface-2, #F2EADA); padding: 4px 14px; }
+
+  /* 真机截图：黑描边 + 硬阴影，和卡片的粗野边框同一套语言 */
+  .phone {
+    position: relative;
+    width: 470px;
+    height: 1010px;
+    border: var(--rule-w, 5px) solid var(--rule, #111);
+    border-radius: 48px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 10px 10px 0 var(--rule, #111);
+  }
+  /* img 有 src 时盖在占位层上面；空 src 直接不显示，露出「操作截图位」提示。
+     模板包里示例图的 img 留空，不这样做就会渲成一个没有信息的大白框。 */
+  .phone img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: top; display: block; }
+  .phone img[src=""] { display: none; }
+  .ph {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: var(--surface-2, #F2EADA);
+    text-align: center;
+  }
+  .ph .t { font-size: 36px; font-weight: 700; color: var(--ink, #111); }
+  .ph .s { font-size: 24px; line-height: 1.5; color: var(--ink-3, #9A917C); }
+
+  .caption { margin-top: 44px; max-width: 920px; font-size: 38px; line-height: 1.55; text-align: center; }
+  .caption b.em { color: var(--accent-deep, #A08A5A); font-weight: 700; }
+
+  .foot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 58px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 28px;
+    color: var(--ink-3, #9A917C);
+  }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <div class="wrap">
+    <div class="tag">__TITLE__</div>
+    <div class="phone">
+      <div class="ph"><div class="t">操作截图位</div><div class="s">填 pages[].img 后换成真图</div></div>
+      <img src="__IMG__" alt="">
+    </div>
+    <div class="caption">__CAPTION__</div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

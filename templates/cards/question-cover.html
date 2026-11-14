@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    position: relative;
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  /* 问号是背景不是内容：压到画面外一截，字浮在它上面，靠淡淡的底色差把两层分开 */
+  .qm {
+    position: absolute;
+    right: -110px;
+    top: 120px;
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 980px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--surface-2, #F2EADA);
+    z-index: 0;
+  }
+  .top, .kicker, .title, .echo, .rows, .foot { position: relative; z-index: 1; }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); flex: none; }
+  .kicker { margin-top: 170px; font-size: 28px; font-weight: 600; letter-spacing: .3em; color: var(--accent-deep, #A08A5A); }
+  .kicker:empty { display: none; }
+  .title { margin-top: 34px; }
+  .title .ln { display: block; }
+  .title b { font-size: 124px; font-weight: 800; line-height: 1.28; letter-spacing: -.025em; }
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { box-shadow: inset 0 -18px 0 var(--surface-2, #F2EADA); }
+  .echo { margin-top: 52px; max-width: 900px; font-size: __ECHOSIZE__; font-weight: 600; line-height: 1.55; color: var(--ink-2, #6B6350); }
+  .echo .em { color: var(--accent-deep, #A08A5A); font-weight: 800; }
+  .rows {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: var(--rule-w, 5px) solid var(--rule, #14120F);
+    padding-top: 38px;
+  }
+  .item { font-size: 34px; line-height: 1.45; }
+  .item::before { content: "—"; margin-right: 18px; color: var(--accent-deep, #A08A5A); }
+  .zh { font-weight: 600; display: inline; }
+  .en { display: none; }
+  .src { color: var(--ink-4, #7C7360); font-size: .7em; }
+</style>
+</head>
+<body>
+  <div class="qm">?</div>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="echo">__ECHO__</div>
+  <div class="rows">__ROWS__</div>
+</body>
+</html>

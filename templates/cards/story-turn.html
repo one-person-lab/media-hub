@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 转折就是一次反色：上半淡、下半墨，中间那句话是铰链 */
+  .half { flex: 1; display: flex; padding: 84px 96px 70px; }
+  .half.before { background: var(--surface-2, #F2EADA); }
+  .half.after { background: var(--ink, #14120F); color: var(--page, #FFFDF8); }
+  .half .col { flex: 1; display: flex; flex-direction: column; border: 0; background: transparent; box-shadow: none; }
+  .cname {
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 76px; font-weight: 700; line-height: 1.2;
+    padding-bottom: 26px;
+    border-bottom: 3px solid currentColor;
+  }
+  .cen { display: inline; margin-left: 20px; font-family: Georgia, serif; font-size: 26px; letter-spacing: .18em; opacity: .6; }
+  .citems { margin-top: 46px; display: flex; flex-direction: column; gap: 32px; }
+  /* 与 pros-cons 同一个坑：.zh 是块级 div，不摆成 flex 的话「·」会独占一行 */
+  .item { display: flex; align-items: baseline; gap: 14px; font-size: 42px; line-height: 1.55; }
+  .item::before { content: "·"; flex: none; font-weight: 800; }
+  .zh { font-weight: 600; }
+  .zh .em { text-decoration: underline; }
+  .en { display: none; }
+  .src { font-size: .7em; opacity: .6; }
+  .hinge {
+    flex: none;
+    padding: 46px 96px;
+    background: var(--accent, #FAE79B);
+    color: var(--accent-ink, #111);
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 46px; font-weight: 700; line-height: 1.5;
+    text-align: center;
+  }
+  .hinge:empty { display: none; }
+  .hinge .em { text-decoration: underline; }
+  .foot { flex: none; display: flex; justify-content: space-between; padding: 26px 96px; background: var(--ink, #14120F); color: var(--page, #FFFDF8); font-size: 22px; letter-spacing: .22em; opacity: .7; }
+</style>
+</head>
+<body>
+  <div class="half before">__LEFT__</div>
+  <div class="hinge">__VERDICT__</div>
+  <div class="half after">__RIGHT__</div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

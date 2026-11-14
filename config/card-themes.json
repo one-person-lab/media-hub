@@ -1,0 +1,304 @@
+{
+  "_说明": "图文卡片的配色事实源。一套配色=同一版式换一层皮，不改结构；它管颜色与字体栈，不管风格——风格在 config/card-styles.json，每套配色用 style 字段挂到其中一个。为什么重做：老清单的 14 套是按「审美口味」起的名字（奶油手账 / 克莱因蓝 / 美拉德），互相之间不成体系也没法让人挑；现在的分法是先定视觉风格（照 Canva 小红书模板库的筛选词），再在风格下面配颜色，挑模板的人是先想「我要哪种感觉」再想「用什么色」。存量卡片为什么不会一保存就变样：卡片 json 没写 theme 时渲染器一个字都不注入，模板里 var(--x, 兜底) 的那个兜底就是抽变量前写死的原值；默认皮 ivory-line 沿用了原默认皮的全部色值，所以没写 theme 的老卡片逐像素不变。",
+  "_字段": "key=写进卡片 json 的 theme.id；label=配色名，只说颜色；style=挂到 card-styles.json 的哪个视觉风格（必填，漏挂校验打回）；tag=一句话定位；why=它为什么会被点（机制，不是审美）；fit=适配的内容类型；order=界面顺序。tokens 的键**就是 CSS 自定义属性名**，渲染器原样拼进 :root，前端实时预览也直接吃它，中间不设映射层——加一个颜色项只要往模板里写 var(--x, 兜底)，不必改这里的代码。",
+  "_tokens": "--page 页面底（凡是压正文的底色都吃它，否则深底配深字会糊）；--surface 淡色块底（cover/shot 的第一条色带、split 的默认栏）；--surface-2 更淡的色块（b.pale / split 的次要栏）；--ink 主文字；--ink-2 次要文字（英文对照）；--ink-2b 次要文字里的加粗；--ink-3 页脚署名（最弱）；--ink-4 行内出处；--accent 强调色块（b.hot / .hl / steps 的序号圆底）；--accent-ink 压在 accent 上的字色（换 accent 必须同时校可读性）；--accent-deep 金字位（.cite 出处、.kicker）；--accent-soft 金字位的英文；--rule 分隔线与描边色；--rule-w 描边线宽；--font 字体栈。",
+  "_用法": "卡片 json 顶层 \"theme\": { \"id\": \"ivory-line\" }，可选 \"colors\": { \"--ink\": \"#...\" } 覆盖单色（只认下面出现过的键，值必须原样是 #rrggbb 或带 px 的长度）。theme 缺省=ivory-line。一层皮配哪个版式由 config/card-templates.json 里的模板决定，卡片 json 记的是选中的模板 key。版式没接主题层时在 card-layouts.json 的 themeReady=false 标出，渲染器会提示而不是静默忽略。",
+  "_品牌套件": "品牌详情（config/products.json）上的 colors 与 font 是第三层皮，优先级 主题 < 品牌 < 卡片手改的 theme.colors。品牌只填了哪几个颜色项就只盖那几个，其余照旧走主题；一个字都没填的品牌不注入任何东西，存量卡片逐像素不变。font 存的是下面 fonts 里的 key，不是字体栈本身——渲染器按 key 取栈，界面上换字体因此不必让人手写 CSS。",
+  "_字体": "fonts 是字体栈的唯一清单，品牌详情的 font 只认这里的 key。栈里第一个字体必须是本机真装了的（渲染走本机 Chromium，取不到就静默退回下一个，图卡上看不出来）；最后一律留 sans-serif/serif 兜底。",
+  "default": "ivory-line",
+  "fontStack": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+  "fonts": [
+    {
+      "key": "sans",
+      "label": "黑体",
+      "stack": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+    },
+    {
+      "key": "serif",
+      "label": "宋体",
+      "stack": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+    },
+    {
+      "key": "round",
+      "label": "圆体",
+      "stack": "\"Yuanti SC\", \"PingFang SC\", \"Hiragino Sans GB\", sans-serif"
+    },
+    {
+      "key": "kai",
+      "label": "楷体",
+      "stack": "\"Kaiti SC\", \"Songti SC\", \"PingFang SC\", serif"
+    }
+  ],
+  "themes": [
+    {
+      "key": "ivory-line",
+      "label": "米白细线",
+      "style": "minimal",
+      "tag": "默认 · 兜底",
+      "why": "干净、克制，谁都能用；但也因为谁都能用，它不会被记住。当默认皮用，别当答案",
+      "fit": [
+        "知识",
+        "观点",
+        "通用"
+      ],
+      "order": 1,
+      "tokens": {
+        "--page": "#FFFDF8",
+        "--surface": "#FAF3E3",
+        "--surface-2": "#F2EADA",
+        "--ink": "#111111",
+        "--ink-2": "#6B6350",
+        "--ink-2b": "#3A3529",
+        "--ink-3": "#9A917C",
+        "--ink-4": "#7C7360",
+        "--accent": "#FAE79B",
+        "--accent-ink": "#111111",
+        "--accent-deep": "#A08A5A",
+        "--accent-soft": "#BEAF85",
+        "--rule": "#111111",
+        "--rule-w": "5px",
+        "--font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+      }
+    },
+    {
+      "key": "mist-line",
+      "label": "雾灰细线",
+      "style": "minimal",
+      "tag": "低饱和 · 耐看",
+      "why": "灰得干净，连翻十页不累眼；代价是缩略图里不抢眼，得靠标题本身立住",
+      "fit": [
+        "知识",
+        "职场",
+        "方法论"
+      ],
+      "order": 2,
+      "tokens": {
+        "--page": "#F5F5F3",
+        "--surface": "#ECECE9",
+        "--surface-2": "#E2E2DE",
+        "--ink": "#1C1C1A",
+        "--ink-2": "#55554F",
+        "--ink-2b": "#33332E",
+        "--ink-3": "#8A8A82",
+        "--ink-4": "#6B6B63",
+        "--accent": "#D8D8D2",
+        "--accent-ink": "#111111",
+        "--accent-deep": "#6B6B63",
+        "--accent-soft": "#9A9A92",
+        "--rule": "#111111",
+        "--rule-w": "4px",
+        "--font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+      }
+    },
+    {
+      "key": "film-warm",
+      "label": "暖片",
+      "style": "photo",
+      "tag": "实拍 · 有温度",
+      "why": "图占大半版、标题用衬线压在下面，像一本翻开的画册；没有好图就别选，劣质图会被放大",
+      "fit": [
+        "探店",
+        "旅行",
+        "产品"
+      ],
+      "order": 3,
+      "tokens": {
+        "--page": "#F6F1E7",
+        "--surface": "#EDE4D3",
+        "--surface-2": "#E2D6C0",
+        "--ink": "#1C1A17",
+        "--ink-2": "#6A5F50",
+        "--ink-2b": "#3A332A",
+        "--ink-3": "#96897A",
+        "--ink-4": "#786C5E",
+        "--accent": "#B4602F",
+        "--accent-ink": "#FFF8EE",
+        "--accent-deep": "#8A4520",
+        "--accent-soft": "#C98B63",
+        "--rule": "#1C1A17",
+        "--rule-w": "4px",
+        "--font": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+      }
+    },
+    {
+      "key": "cool-print",
+      "label": "冷印",
+      "style": "photo",
+      "tag": "清冷 · 编辑感",
+      "why": "冷灰蓝配衬线，像杂志内页；拍的是器物、空间、食物都合适，拍人不合适",
+      "fit": [
+        "器物",
+        "空间",
+        "生活方式"
+      ],
+      "order": 4,
+      "tokens": {
+        "--page": "#EDF1F4",
+        "--surface": "#E0E7EC",
+        "--surface-2": "#D2DCE3",
+        "--ink": "#14181C",
+        "--ink-2": "#4F5F6B",
+        "--ink-2b": "#2A363F",
+        "--ink-3": "#8695A0",
+        "--ink-4": "#6A7985",
+        "--accent": "#2F5C7A",
+        "--accent-ink": "#F2F8FC",
+        "--accent-deep": "#1E4258",
+        "--accent-soft": "#5A87A3",
+        "--rule": "#14181C",
+        "--rule-w": "4px",
+        "--font": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+      }
+    },
+    {
+      "key": "mag-editorial",
+      "label": "杂志编辑",
+      "style": "fashion",
+      "tag": "有立场 · 显得贵",
+      "why": "衬线大标题、窄栏、细线分栏，像一本真杂志；它让观点显得是「判断」而不是「分享」",
+      "fit": [
+        "观点",
+        "人物",
+        "审美"
+      ],
+      "order": 5,
+      "tokens": {
+        "--page": "#FBFAF7",
+        "--surface": "#F2EFE8",
+        "--surface-2": "#E8E3D8",
+        "--ink": "#111111",
+        "--ink-2": "#5E5850",
+        "--ink-2b": "#33302B",
+        "--ink-3": "#948D83",
+        "--ink-4": "#776F65",
+        "--accent": "#8C1C2B",
+        "--accent-ink": "#FBF7F2",
+        "--accent-deep": "#6B101C",
+        "--accent-soft": "#A85C67",
+        "--rule": "#111111",
+        "--rule-w": "3px",
+        "--font": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+      }
+    },
+    {
+      "key": "charcoal-luxe",
+      "label": "炭灰高订",
+      "style": "fashion",
+      "tag": "深色 · 高订感",
+      "why": "深底浅字配金句位，适合夜里刷的场景；深色稿在白天弱光屏幕上会糊，正文别用",
+      "fit": [
+        "观点",
+        "品牌",
+        "人物"
+      ],
+      "order": 6,
+      "tokens": {
+        "--page": "#1E1E20",
+        "--surface": "#2A2A2D",
+        "--surface-2": "#35353A",
+        "--ink": "#F5F2EA",
+        "--ink-2": "#B8B2A6",
+        "--ink-2b": "#D8D2C6",
+        "--ink-3": "#8A8478",
+        "--ink-4": "#A09A8E",
+        "--accent": "#C8A96A",
+        "--accent-ink": "#1E1E20",
+        "--accent-deep": "#A88A4E",
+        "--accent-soft": "#BFA070",
+        "--rule": "#F5F2EA",
+        "--rule-w": "3px",
+        "--font": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+      }
+    },
+    {
+      "key": "old-paper",
+      "label": "旧纸",
+      "style": "retro",
+      "tag": "年代感 · 有故事",
+      "why": "旧纸黄加粗描边，一眼像从抽屉里翻出来的；适合讲来历、讲老物件，不适合讲新东西",
+      "fit": [
+        "品牌故事",
+        "地方",
+        "老物件"
+      ],
+      "order": 7,
+      "tokens": {
+        "--page": "#F0E6CE",
+        "--surface": "#E5D8BA",
+        "--surface-2": "#D8C7A2",
+        "--ink": "#2B2214",
+        "--ink-2": "#6B5C42",
+        "--ink-2b": "#42351F",
+        "--ink-3": "#97866A",
+        "--ink-4": "#7A6A50",
+        "--accent": "#C0392B",
+        "--accent-ink": "#F7F0E0",
+        "--accent-deep": "#93291D",
+        "--accent-soft": "#B76A5E",
+        "--rule": "#2B2214",
+        "--rule-w": "5px",
+        "--font": "Georgia, \"Songti SC\", \"PingFang SC\", serif"
+      }
+    },
+    {
+      "key": "mono-hard",
+      "label": "纯黑白",
+      "style": "bw",
+      "tag": "硬 · 只靠排版",
+      "why": "没有颜色可借力，全靠字号、字重和留白把版面撑住；内容虚一点就露馅",
+      "fit": [
+        "金句",
+        "硬观点",
+        "宣言"
+      ],
+      "order": 8,
+      "tokens": {
+        "--page": "#FFFFFF",
+        "--surface": "#F0F0F0",
+        "--surface-2": "#E0E0E0",
+        "--ink": "#000000",
+        "--ink-2": "#555555",
+        "--ink-2b": "#262626",
+        "--ink-3": "#8C8C8C",
+        "--ink-4": "#6E6E6E",
+        "--accent": "#000000",
+        "--accent-ink": "#FFFFFF",
+        "--accent-deep": "#333333",
+        "--accent-soft": "#666666",
+        "--rule": "#000000",
+        "--rule-w": "6px",
+        "--font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+      }
+    },
+    {
+      "key": "ink-rice",
+      "label": "米白墨色",
+      "style": "chinese",
+      "tag": "国风 · 克制",
+      "why": "宣纸底、墨字、楷体，朱红只点一处；加边框加纹样就俗了，这一档全靠留白",
+      "fit": [
+        "国风",
+        "节气",
+        "茶与器物"
+      ],
+      "order": 9,
+      "tokens": {
+        "--page": "#FBF7EE",
+        "--surface": "#F1EADD",
+        "--surface-2": "#E6DCC9",
+        "--ink": "#1A1A1A",
+        "--ink-2": "#5B5348",
+        "--ink-2b": "#332E27",
+        "--ink-3": "#8E8474",
+        "--ink-4": "#726858",
+        "--accent": "#9C2B23",
+        "--accent-ink": "#FBF7EE",
+        "--accent-deep": "#751D18",
+        "--accent-soft": "#B3635B",
+        "--rule": "#1A1A1A",
+        "--rule-w": "3px",
+        "--font": "\"Kaiti SC\", \"Songti SC\", \"PingFang SC\", serif"
+      }
+    }
+  ]
+}

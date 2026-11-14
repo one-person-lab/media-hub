@@ -1,0 +1,38 @@
+{
+  "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+  "model": "glm-5.3-flash",
+  "models": [
+    "glm-5.3",
+    "glm-5.3-flash"
+  ],
+  "agent": {
+    "baseUrl": "https://open.bigmodel.cn/api/anthropic",
+    "model": "glm-5.3-flash",
+    "models": [
+      "glm-5.3",
+      "glm-5.3-flash"
+    ],
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--dangerously-skip-permissions"
+    ]
+  },
+  "vision": {
+    "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+    "model": "glm-4.6v-flash",
+    "models": [
+      "glm-4.6v-flash"
+    ]
+  },
+  "image": {
+    "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+    "model": "cogview-3-flash",
+    "models": [
+      "cogview-3-flash"
+    ]
+  }
+}

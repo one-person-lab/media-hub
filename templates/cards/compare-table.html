@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); }
+  .kicker { margin-top: 64px; font-size: 28px; font-weight: 700; letter-spacing: .2em; color: var(--accent-deep, #A08A5A); }
+  .kicker:empty { display: none; }
+  .title { margin-top: 26px; }
+  .title .ln { display: block; }
+  .title b { font-size: 92px; font-weight: 800; line-height: 1.26; letter-spacing: -.02em; }
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { box-shadow: inset 0 -14px 0 var(--surface-2, #F2EADA); }
+  /* 表头是画出来的，不占 cells：cells 每行一个指标，name 左、meta 右 */
+  .table { margin-top: 58px; border-top: var(--rule-w, 5px) solid var(--rule, #14120F); }
+  .thead { display: flex; justify-content: space-between; padding: 18px 8px; font-size: 24px; letter-spacing: .18em; color: var(--ink-3, #9A917C); border-bottom: 2px solid var(--rule, #14120F); }
+  .cell {
+    display: flex; align-items: center; gap: 24px;
+    padding: 30px 8px;
+    border-bottom: 2px solid var(--rule, #14120F);
+  }
+  .cell:nth-child(even) { background: var(--surface-2, #F2EADA); }
+  .emoji { display: none; }
+  .text { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 24px; }
+  .name { flex: none; width: 300px; font-size: 40px; font-weight: 700; }
+  .meta { flex: 1; text-align: right; font-size: 36px; font-weight: 600; line-height: 1.4; color: var(--ink-2, #3A3529); }
+  .meta .em { color: var(--accent-deep, #A08A5A); }
+  .verdict {
+    margin-top: auto;
+    padding: 34px 36px;
+    background: var(--accent, #FAE79B);
+    color: var(--accent-ink, #111);
+    border: var(--rule-w, 5px) solid var(--rule, #14120F);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .verdict:empty { display: none; }
+  .verdict .em { text-decoration: underline; }
+  .foot { display: flex; justify-content: space-between; margin-top: 34px; font-size: 22px; letter-spacing: .22em; color: var(--ink-3, #9A917C); }
+</style>
+</head>
+<body>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="table">
+    <div class="thead"><span>指标</span><span>对照值</span></div>
+    __CELLS__
+  </div>
+  <div class="verdict">__VERDICT__</div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

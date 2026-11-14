@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "mac-arm64",
+      "os": "macOS",
+      "arch": "Apple 芯片",
+      "minOS": "macOS 12 及以上",
+      "file": "mediahub-0.2.0-arm64.dmg"
+    },
+    {
+      "id": "mac-x64",
+      "os": "macOS",
+      "arch": "Intel 芯片",
+      "minOS": "macOS 12 及以上",
+      "file": "mediahub-0.2.0-x64.dmg"
+    },
+    {
+      "id": "win-x64",
+      "os": "Windows",
+      "arch": "64 位",
+      "minOS": "Windows 10 及以上",
+      "file": "mediahub-0.2.0-win32-x64.zip"
+    }
+  ]
+}

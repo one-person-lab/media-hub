@@ -1,0 +1,2356 @@
+{
+  "_说明": "内容类型模板包：八类，每类是一套「完整的一稿」，不是一层皮肤。为什么要有这一层：config/card-templates.json 里那 30 多条是「一条模板 = 一层皮 + cover/body/closing 三个版式」的按钮，所有中间页共用一个 body，装不下「知识点/步骤/解释/案例」这种逐页分工；数量再多也只是同一副骨头换了颜色。包反过来：先定这篇内容在讲什么，再给一组有序的页面角色，每个角色自带一份能直接渲的示例文案和写法说明，一整套展开就是一份自描述的卡片 json（theme.id + 逐页 layout + pack 标记）。渲染器仍然只认 layout，不知道「包」存在——所以老卡片、手改过的卡片、以及不按包写的稿子一个字段都不用加，逐像素不受影响。",
+  "_字段": "packs[].key=写进卡片 json 顶层 pack 的值；theme=config/card-themes.json 的 key；intent=这类的默认创作意图；audience=适用账号；rule=这一类的硬写法（机制，不是形容词）；roles=这一类的页面角色库，group 只有 cover/body/closing 三档；roles[].id=角色名，sequence 按它引用；roles[].layout=templates/cards/<layout>.html，同一版式可以被不同包的不同角色复用；roles[].brief=这页该写什么、不该写什么；roles[].fields=这版式真正读的页级字段（与 config/card-layouts.json 对齐）；roles[].sample=一份能直接过机械核查、能直接渲的示例页；roles[].asset=img 表示这页要填一张真图，示例里留空串，渲出来是图位占位框而不是裂图；roles[].optional=true 表示它是备选角色，不进标准页序。sequence=标准一稿的角色顺序（有序、不重复），另附的封面/收尾备选留在 roles 里供人换。",
+  "_用法": "npm run packs:demo 会把 8 个包各展开成一份可渲染的卡片 json 落到 examples/card-packs/<key>.json；npm run render:card -- --args --card examples/card-packs/knowledge.json 直接出整套 PNG。前端「图文模板」弹层里按内容类型挑一个包，applyPack() 把角色序列写回现有卡片的逐页 layout，字段装不下的页跳过并说明原因，不硬换。npm test 会校验 8 个包的版式存在、示例过机械核查、页序完整。",
+  "_约束": "沿用本仓 1242×1660、CSS var 主题层、Ego Lite 截图链，不引入第二种渲染器。示例文案要过 scripts/card-core.mjs 的 checkCard：每页 ≤5 条、封面有标题、不出现互动引导词/平台名/产品词/AI 套话/#话题。新增版式只用已有占位符（__TITLE__/__ECHO__/__ROWS__/__CELLS__/__LEFT__/__RIGHT__/__VERDICT__ 等），不改占位符协议——只有 __CELLS__ 多带了一个 value，数据类版式拿它当条形长度。",
+  "_与外部参考的边界": "方法上借了「先定内容类型 → 再选版式骨架 → 硬规则校验」这条思路，没有照搬任何外部仓库的模板、脚本、色板或渲染器；外部那份是 AGPL-3.0 且依赖 Playwright，本仓是 MIT 且已有 Ego Lite 截图链。",
+  "version": 1,
+  "packs": [
+    {
+      "key": "view",
+      "label": "观点表达",
+      "order": 1,
+      "theme": "mag-editorial",
+      "intent": "value",
+      "audience": [
+        "观点博主",
+        "职场",
+        "读书",
+        "行业观察"
+      ],
+      "summary": "先把判断亮出来，再用一件真事和一次反驳把它撑住，最后收到一句别人能替你转述的话。",
+      "rule": "封面必须是判断，不是话题、不是问句；论据页每页只撑一个分句；收尾只能重复已经说过的话，不许在最后一页加新结论。",
+      "roles": [
+        {
+          "id": "view-cover",
+          "label": "观点封面",
+          "group": "cover",
+          "layout": "rule-serif",
+          "brief": "标题就是那句判断，副句给一个具体场景或代价。观点封面不写问句，问句留给知识科普。",
+          "fields": [
+            "title",
+            "echo",
+            "kicker",
+            "items"
+          ],
+          "sample": {
+            "title": [
+              [
+                "我删掉了",
+                ""
+              ],
+              [
+                "写了五年的年度计划",
+                "hot"
+              ]
+            ],
+            "echo": "**只留下三件**这周就能做的事",
+            "kicker": "观点 · 计划",
+            "items": [
+              {
+                "zh": "五年，写完就再没打开过"
+              },
+              {
+                "zh": "去年那版只兑现了两条"
+              }
+            ]
+          }
+        },
+        {
+          "id": "argument",
+          "label": "论据",
+          "group": "body",
+          "layout": "points",
+          "brief": "一句判断加三条理由，每条只回答一个「凭什么」。理由必须是能被人反驳的那一种。",
+          "fields": [
+            "title",
+            "items",
+            "src"
+          ],
+          "sample": {
+            "title": [
+              [
+                "这句话真正的意思",
+                "hot"
+              ]
+            ],
+            "src": "五次计划复盘记录",
+            "items": [
+              {
+                "zh": "不是不做计划，是把周期缩短到能看见结果"
+              },
+              {
+                "zh": "一年太长，长到中途没法判断自己偏了没有"
+              },
+              {
+                "zh": "完成率低的计划，第二年会被原样抄一遍"
+              }
+            ]
+          }
+        },
+        {
+          "id": "evidence",
+          "label": "一件真事",
+          "group": "body",
+          "layout": "case-study",
+          "brief": "拿一件具体的事当证据：时间、数量、结果都要能数出来。只讲一件事，别塞两个案例。",
+          "fields": [
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "去年的那份",
+            "title": [
+              [
+                "十二条目标，兑现了两条"
+              ]
+            ],
+            "echo": "**换成一季度一版**之后，做完了七条",
+            "items": [
+              {
+                "zh": "背景：年初写下十二条，写在文档第一页"
+              },
+              {
+                "zh": "做法：三月改成按季度写三条，做完再写下一版"
+              },
+              {
+                "zh": "结果：全年完成七条，且每一条都留下了记录"
+              }
+            ]
+          }
+        },
+        {
+          "id": "contrast",
+          "label": "反对与回应",
+          "group": "body",
+          "layout": "split",
+          "brief": "把最常见的反对意见摆左边、你的回答摆右边，verdict 写清楚两边分歧到底在哪。别写稻草人。",
+          "fields": [
+            "title",
+            "left",
+            "right",
+            "verdict"
+          ],
+          "sample": {
+            "title": [
+              [
+                "有人说这是给自己的偷懒找理由"
+              ]
+            ],
+            "left": {
+              "name": "反对",
+              "nameEn": "Against",
+              "tone": "pale",
+              "items": [
+                {
+                  "zh": "目标就是要定得远一点才有牵引力"
+                },
+                {
+                  "zh": "按季度写，等于放弃长线"
+                }
+              ]
+            },
+            "right": {
+              "name": "回应",
+              "nameEn": "Answer",
+              "tone": "hot",
+              "items": [
+                {
+                  "zh": "长线要留，但要拆到能验证的粒度"
+                },
+                {
+                  "zh": "一年一验，错了也只能等明年"
+                }
+              ]
+            },
+            "verdict": "分歧不在要不要长线，在这条线多久能验一次"
+          }
+        },
+        {
+          "id": "quote",
+          "label": "一句金句",
+          "group": "body",
+          "layout": "quote",
+          "optional": true,
+          "brief": "整页只放一句，hl 必须逐字出现在 quote 的「」里。金句是给人截图用的，不解释。",
+          "fields": [
+            "quote",
+            "hl",
+            "quoteEn",
+            "who",
+            "role"
+          ],
+          "sample": {
+            "quote": "计划不是写给一年的，「是写给这周的」。",
+            "hl": "是写给这周的",
+            "quoteEn": "A plan is written for this week, not for the year.",
+            "who": "五年计划复盘",
+            "role": "第五版"
+          }
+        },
+        {
+          "id": "summary",
+          "label": "观点收束",
+          "group": "closing",
+          "layout": "frame-quote",
+          "brief": "书封式收尾，只放一句能被单独截图的话，who/role 写它出自哪份记录。不许在这里加新结论。",
+          "fields": [
+            "quote",
+            "hl",
+            "quoteEn",
+            "who",
+            "role"
+          ],
+          "sample": {
+            "quote": "把一年拆成四个季度，「每一版都能改」。",
+            "hl": "每一版都能改",
+            "quoteEn": "Split the year into four versions you can still change.",
+            "who": "五年计划复盘",
+            "role": "写在第五版开头"
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "closing",
+          "brief": "给一个今晚就能做完的动作，范围要小到不给自己留退路。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "写给你",
+            "head": [
+              [
+                "今晚删掉三条"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "打开你那份计划，删到只剩三条"
+              },
+              {
+                "zh": "三条都要能在这周验证"
+              },
+              {
+                "zh": "剩下的挪进一个叫「以后」的文件"
+              }
+            ],
+            "cta": "删三条，不用新写"
+          }
+        }
+      ],
+      "sequence": [
+        "view-cover",
+        "argument",
+        "evidence",
+        "contrast",
+        "summary",
+        "action"
+      ],
+      "design": "design/card-packs/view/DESIGN.md",
+      "skill": ".agents/skills/card-pack-view/SKILL.md"
+    },
+    {
+      "key": "knowledge",
+      "label": "知识科普",
+      "order": 2,
+      "theme": "mono-hard",
+      "intent": "value",
+      "audience": [
+        "知识博主",
+        "职场",
+        "教育",
+        "科技",
+        "AI"
+      ],
+      "summary": "把一个概念讲透：封面给承诺，正文每页只解一个点，收尾把点收成能照做的一句话。",
+      "rule": "封面只承诺一件事；知识点、步骤、解释、案例四种正文页不许混成一页；每页 ≤5 条，正文只加粗关键词，不整行加粗；收尾给动作，不给口号。",
+      "roles": [
+        {
+          "id": "topic-cover",
+          "label": "主题标题封面",
+          "group": "cover",
+          "layout": "rule-serif",
+          "brief": "一行主题判断压在衬线巨字上，副句补「读完能拿走什么」。不列目录、不塞三条以上要点。",
+          "fields": [
+            "title",
+            "echo",
+            "kicker",
+            "items"
+          ],
+          "sample": {
+            "title": [
+              [
+                "记不住，",
+                "hot"
+              ],
+              [
+                "多半没被整理过"
+              ]
+            ],
+            "echo": "把读完的材料**再做一次**，留下能复用的那部分",
+            "kicker": "知识整理 · 01",
+            "items": [
+              {
+                "zh": "读的时候画线，不算整理",
+                "en": "Highlighting is not organizing"
+              },
+              {
+                "zh": "写下来的才算自己的",
+                "en": "Writing it down makes it yours"
+              }
+            ]
+          }
+        },
+        {
+          "id": "number-cover",
+          "label": "数字标题封面",
+          "group": "cover",
+          "layout": "number-cover",
+          "optional": true,
+          "brief": "把数字做成画面主体，标题回答「几个、什么」。数字必须是内容里真会兑现的条数，不许标题写 7 正文给 5 条。",
+          "fields": [
+            "tag",
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "tag": "7",
+            "kicker": "一条能照做的整理法",
+            "title": [
+              [
+                "7 个动作",
+                "hot"
+              ],
+              [
+                "把材料变成自己的"
+              ]
+            ],
+            "echo": "每一步都留出**可以回头找的入口**",
+            "items": [
+              {
+                "zh": "先定一个会反复用到的问题"
+              },
+              {
+                "zh": "只抄能回答它的那几句"
+              },
+              {
+                "zh": "写完之后标一个能搜到的词"
+              }
+            ]
+          }
+        },
+        {
+          "id": "question-cover",
+          "label": "问题标题封面",
+          "group": "cover",
+          "layout": "question-cover",
+          "optional": true,
+          "brief": "用读者心里那句原话当标题，副句给一个反直觉的短答案。问句别写成「你知道吗」这种空问。",
+          "fields": [
+            "title",
+            "echo",
+            "kicker",
+            "items"
+          ],
+          "sample": {
+            "title": [
+              [
+                "为什么读完",
+                ""
+              ],
+              [
+                "还是想不起来？",
+                "hot"
+              ]
+            ],
+            "echo": "问题多半出在**没有第二次加工**",
+            "kicker": "认知 · 记忆",
+            "items": [
+              {
+                "zh": "读过只留下一层熟悉感"
+              },
+              {
+                "zh": "能被复述的才算留下"
+              }
+            ]
+          }
+        },
+        {
+          "id": "point",
+          "label": "知识点",
+          "group": "body",
+          "layout": "points",
+          "brief": "一页一个知识点：小标题写判断，条目写它的边界与例外，挂了出处才写 src。",
+          "fields": [
+            "title",
+            "items",
+            "src",
+            "zh",
+            "en"
+          ],
+          "sample": {
+            "title": [
+              [
+                "知识点：复述比",
+                "hot"
+              ],
+              [
+                "摘抄管用"
+              ]
+            ],
+            "src": "卡片笔记写作法",
+            "items": [
+              {
+                "zh": "用自己的话**重写一遍**，才知道哪里没懂",
+                "en": "Rewrite it in your own words"
+              },
+              {
+                "zh": "摘抄省掉了「想」这一步，熟悉感会被误当成掌握",
+                "en": "Copying skips the thinking"
+              },
+              {
+                "zh": "写不出来的那一段，就是下次要补的地方",
+                "en": "What you cannot write is what to revisit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "step",
+          "label": "步骤",
+          "group": "body",
+          "layout": "steps",
+          "brief": "编号时间线，一步一条，动词开头。顺序是这一页唯一要传达的东西，别在条目里塞解释。",
+          "fields": [
+            "title",
+            "items",
+            "zh",
+            "en"
+          ],
+          "sample": {
+            "title": [
+              [
+                "整理一份材料，按这 4 步"
+              ]
+            ],
+            "items": [
+              {
+                "zh": "先写下这次要回答的问题",
+                "en": "Write the question first"
+              },
+              {
+                "zh": "只挑能回答它的段落",
+                "en": "Pick only the passages that answer it"
+              },
+              {
+                "zh": "合上材料，用自己的话重写",
+                "en": "Close it, then rewrite"
+              },
+              {
+                "zh": "给这张卡留一个能搜到的词",
+                "en": "Give it a searchable label"
+              }
+            ]
+          }
+        },
+        {
+          "id": "explain",
+          "label": "解释",
+          "group": "body",
+          "layout": "split",
+          "brief": "把一个容易混的概念拆成左右两种做法对照，verdict 必须写「差在哪」的一句话，不能只把两栏并排摆着。",
+          "fields": [
+            "title",
+            "left",
+            "right",
+            "verdict"
+          ],
+          "sample": {
+            "title": [
+              [
+                "解释：输入与输出差在哪"
+              ]
+            ],
+            "left": {
+              "name": "读完就放",
+              "nameEn": "Input",
+              "tone": "pale",
+              "items": [
+                {
+                  "zh": "画线、存进文件夹"
+                },
+                {
+                  "zh": "下次要用时找不到"
+                }
+              ]
+            },
+            "right": {
+              "name": "读完再写",
+              "nameEn": "Output",
+              "tone": "hot",
+              "items": [
+                {
+                  "zh": "用自己的话写一张卡"
+                },
+                {
+                  "zh": "卡上留一个能搜到的词"
+                }
+              ]
+            },
+            "verdict": "差别不在记性，在有没有留下可检索的那一句"
+          }
+        },
+        {
+          "id": "case",
+          "label": "案例",
+          "group": "body",
+          "layout": "case-study",
+          "brief": "背景 → 做法 → 结果三段，数字要具体。案例页是给前面那条判断作证的，不许写成另一个新观点。",
+          "fields": [
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "案例 · 一份 30 页行业材料",
+            "title": [
+              [
+                "从 30 页到 6 张卡"
+              ]
+            ],
+            "echo": "只留下**能回答问题的那几段**",
+            "items": [
+              {
+                "zh": "背景：季度材料 30 页，读完第二天只剩印象"
+              },
+              {
+                "zh": "做法：先写 3 个问题，再只挑能回答的段落"
+              },
+              {
+                "zh": "结果：6 张卡，一周后还能复述其中 5 张"
+              }
+            ]
+          }
+        },
+        {
+          "id": "summary",
+          "label": "总结",
+          "group": "closing",
+          "layout": "toc-grid",
+          "brief": "把正文的判断收成 3–5 条编号短句，每条都能单独成立。不新增正文没说过的结论。",
+          "fields": [
+            "title",
+            "items",
+            "zh",
+            "en"
+          ],
+          "sample": {
+            "title": [
+              [
+                "这一组，记住 4 句"
+              ]
+            ],
+            "items": [
+              {
+                "zh": "熟悉感不等于掌握",
+                "en": "Familiarity is not mastery"
+              },
+              {
+                "zh": "复述是最省事的检验",
+                "en": "Retelling is the cheapest test"
+              },
+              {
+                "zh": "写不出来的地方就是缺口",
+                "en": "The blank is the gap"
+              },
+              {
+                "zh": "给每张卡留一个检索词",
+                "en": "Label every card"
+              }
+            ]
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "arrow-strip",
+          "brief": "收尾给一个今晚就能做完的动作，别给「持续学习」这种没有终点的口号；cta 只放一个按钮状物体。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "下一步",
+            "head": [
+              [
+                "今晚只做一件事"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "挑一份读过的材料，写出 3 张卡"
+              },
+              {
+                "zh": "给每张卡留一个能搜到的词"
+              },
+              {
+                "zh": "一周后回头看还认不认得"
+              }
+            ],
+            "cta": "从最近读完的那份开始"
+          }
+        }
+      ],
+      "sequence": [
+        "topic-cover",
+        "point",
+        "explain",
+        "step",
+        "case",
+        "summary",
+        "action"
+      ],
+      "design": "design/card-packs/knowledge/DESIGN.md",
+      "skill": ".agents/skills/card-pack-knowledge/SKILL.md"
+    },
+    {
+      "key": "tutorial",
+      "label": "教程攻略",
+      "order": 3,
+      "theme": "cool-print",
+      "intent": "value",
+      "audience": [
+        "软件教程",
+        "AI 工具",
+        "旅行攻略",
+        "生活技巧"
+      ],
+      "summary": "让人照着做完：步骤有顺序、流程有全貌、操作有截图、坑提前说，收尾给一个能立刻开始的动作。",
+      "rule": "步骤页必须能照着做，一条一步、动词开头；流程图只画主干，不画分支细节；操作截图页必须留图位；注意事项与避坑分开写，不混成「小贴士」。",
+      "roles": [
+        {
+          "id": "tutorial-cover",
+          "label": "教程封面",
+          "group": "cover",
+          "layout": "poster-marker",
+          "brief": "标题写「多久 + 做成什么」，副句写「不需要先会什么」，降低起步门槛。",
+          "fields": [
+            "tag",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "tag": "教程 · 01",
+            "title": [
+              [
+                "一天把旧笔记",
+                "hot"
+              ],
+              [
+                "搬进新库"
+              ]
+            ],
+            "echo": "照着做，**不用先学工具**",
+            "items": [
+              {
+                "zh": "4 步，按编号来"
+              },
+              {
+                "zh": "每一步都可回退"
+              },
+              {
+                "zh": "出问题的地方在最后两页"
+              }
+            ]
+          }
+        },
+        {
+          "id": "step",
+          "label": "步骤说明",
+          "group": "body",
+          "layout": "steps",
+          "brief": "编号时间线，一步一条。条目里不写理由，理由放注意事项页，否则顺序感会被解释冲散。",
+          "fields": [
+            "title",
+            "items",
+            "zh",
+            "en"
+          ],
+          "sample": {
+            "title": [
+              [
+                "四个步骤，按顺序来"
+              ]
+            ],
+            "items": [
+              {
+                "zh": "把旧目录整份复制一份出来",
+                "en": "Copy the whole old folder"
+              },
+              {
+                "zh": "统一导出成纯文本，丢掉格式",
+                "en": "Export everything as plain text"
+              },
+              {
+                "zh": "按年份改名，不改正文",
+                "en": "Rename by year, keep the text"
+              },
+              {
+                "zh": "分三次导入，每导一次抽查 5 篇",
+                "en": "Import in three batches"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow",
+          "label": "流程图",
+          "group": "body",
+          "layout": "flow-diagram",
+          "brief": "只画主干节点，箭头方向从上到下；verdict 写「哪一步不能跳」，别在流程里塞分支。",
+          "fields": [
+            "kicker",
+            "title",
+            "cells",
+            "verdict"
+          ],
+          "sample": {
+            "kicker": "迁移流程",
+            "title": [
+              [
+                "先导出，再清理，最后归档"
+              ]
+            ],
+            "cells": [
+              {
+                "emoji": "1",
+                "name": "复制原件",
+                "meta": "留一份能回退的"
+              },
+              {
+                "emoji": "2",
+                "name": "导出纯文本",
+                "meta": "格式先全丢掉"
+              },
+              {
+                "emoji": "3",
+                "name": "按年份改名",
+                "meta": "只动文件名"
+              },
+              {
+                "emoji": "4",
+                "name": "分批导入",
+                "meta": "每批抽查 5 篇"
+              }
+            ],
+            "verdict": "第 1 步不能跳：没有原件，后面每一步都没法回退"
+          }
+        },
+        {
+          "id": "screenshot",
+          "label": "操作截图",
+          "group": "body",
+          "layout": "shot",
+          "asset": "img",
+          "brief": "一张真截图 + 一句说明，说明写「这一屏该看到什么」。图位留空时渲成占位框，发布前必须换成实图。",
+          "fields": [
+            "title",
+            "img",
+            "caption"
+          ],
+          "sample": {
+            "title": [
+              [
+                "导出后的文件夹长这样"
+              ]
+            ],
+            "img": "",
+            "caption": "每个年份一个文件夹，原始文件单独放一份"
+          }
+        },
+        {
+          "id": "caveat",
+          "label": "注意事项",
+          "group": "body",
+          "layout": "checklist-mark",
+          "brief": "动手前要确认的条件，写成能打勾的短句。这是「先做什么」，不是「别踩什么」。",
+          "fields": [
+            "title",
+            "items"
+          ],
+          "sample": {
+            "title": [
+              [
+                "动手前先确认这 4 件"
+              ]
+            ],
+            "items": [
+              {
+                "zh": "原目录已经整份复制过"
+              },
+              {
+                "zh": "磁盘剩余空间够放两份"
+              },
+              {
+                "zh": "导出工具能认出中文文件名"
+              },
+              {
+                "zh": "手上留有半小时不被打断"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pitfall",
+          "label": "避坑总结",
+          "group": "body",
+          "layout": "tile-mosaic",
+          "brief": "四格写四种具体翻车方式，meta 写「会怎么样」，别写「要小心」这种没有信息的提醒。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells"
+          ],
+          "sample": {
+            "title": [
+              [
+                "最容易踩的 4 个坑"
+              ]
+            ],
+            "kicker": "避坑",
+            "cells": [
+              {
+                "emoji": "01",
+                "name": "边搬边改正文",
+                "meta": "改崩了分不清是哪一步",
+                "tone": "t1"
+              },
+              {
+                "emoji": "02",
+                "name": "一次全量导入",
+                "meta": "出错时不知道错在哪批",
+                "tone": "t2"
+              },
+              {
+                "emoji": "03",
+                "name": "文件名带斜杠",
+                "meta": "导入脚本会直接跳过",
+                "tone": "t3"
+              },
+              {
+                "emoji": "04",
+                "name": "删掉原件",
+                "meta": "格式丢错就回不去了",
+                "tone": "t4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "arrow-strip",
+          "brief": "收尾给最小可完成的一次练习，范围小到今晚能做完。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "收尾",
+            "head": [
+              [
+                "今天就能做完"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "只挑最小的那个文件夹先试"
+              },
+              {
+                "zh": "走完 4 步，确认能查到那几篇"
+              },
+              {
+                "zh": "没问题再搬下一批"
+              }
+            ],
+            "cta": "从年份最早的那份开始"
+          }
+        }
+      ],
+      "sequence": [
+        "tutorial-cover",
+        "step",
+        "flow",
+        "screenshot",
+        "caveat",
+        "pitfall",
+        "action"
+      ],
+      "design": "design/card-packs/tutorial/DESIGN.md",
+      "skill": ".agents/skills/card-pack-tutorial/SKILL.md"
+    },
+    {
+      "key": "listicle",
+      "label": "清单合集",
+      "order": 4,
+      "theme": "old-paper",
+      "intent": "value",
+      "audience": [
+        "资源推荐",
+        "工具盘点",
+        "知识合集"
+      ],
+      "summary": "把一堆东西排成能扫的顺序：Top N 给名次，工具给用途，合集给分类，最后收成一份能存下来的单子。",
+      "rule": "数字标题写几就给几条；名次页要写清排名依据；每条只占一行，理由压在 meta 里；清单页一页 ≤5 条，多了拆页。",
+      "roles": [
+        {
+          "id": "top-cover",
+          "label": "Top N 封面",
+          "group": "cover",
+          "layout": "number-cover",
+          "brief": "巨型数字压画面，标题写「几个什么、按什么排」。排名依据要在正文第一页兑现。",
+          "fields": [
+            "tag",
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "tag": "7",
+            "kicker": "一直在用的入口",
+            "title": [
+              [
+                "7 个资料入口",
+                "hot"
+              ],
+              [
+                "一年下来还在用"
+              ]
+            ],
+            "echo": "不追新，只留**真会打开的那几个**",
+            "items": [
+              {
+                "zh": "按这一年的打开次数排"
+              },
+              {
+                "zh": "每个都写了适合找什么"
+              },
+              {
+                "zh": "最后给一份可以存的单子"
+              }
+            ]
+          }
+        },
+        {
+          "id": "must-cover",
+          "label": "必备清单封面",
+          "group": "cover",
+          "layout": "poster-marker",
+          "optional": true,
+          "brief": "不写数字，写「省下的是什么」——适合不按名次、按必备程度组织的清单。",
+          "fields": [
+            "tag",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "tag": "清单 · 必备",
+            "title": [
+              [
+                "找资料别再",
+                "hot"
+              ],
+              [
+                "从头搜起"
+              ]
+            ],
+            "echo": "把入口固定下来，省下的是**每次的十分钟**",
+            "items": [
+              {
+                "zh": "先按用途分，不按来源分"
+              },
+              {
+                "zh": "每个入口只留一条主路径"
+              },
+              {
+                "zh": "用不上的一律不进这张单子"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rank",
+          "label": "Top 10 / 榜单",
+          "group": "body",
+          "layout": "rank-list",
+          "brief": "序号由版式现算，json 里不写编号；echo 写排名依据，条目一行一个名字 + 一句理由。",
+          "fields": [
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "按打开频率排",
+            "title": [
+              [
+                "用得最多的前 5 个"
+              ]
+            ],
+            "echo": "只算**过去 12 个月**真打开过的",
+            "items": [
+              {
+                "zh": "行业年报汇编：查规模与增速",
+                "en": "Annual report index"
+              },
+              {
+                "zh": "公开课程目录：补一门陌生领域",
+                "en": "Open course catalog"
+              },
+              {
+                "zh": "标准与规范库：核对口径",
+                "en": "Standards library"
+              },
+              {
+                "zh": "地方统计年鉴：拆到城市一层",
+                "en": "Local statistics"
+              },
+              {
+                "zh": "论文预印本检索：看最新做法",
+                "en": "Preprint search"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tool",
+          "label": "工具推荐",
+          "group": "body",
+          "layout": "resource-grid",
+          "brief": "网格卡片，name 写工具名，meta 写「什么时候用它」。同一格里不塞两个用途。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells"
+          ],
+          "sample": {
+            "title": [
+              [
+                "工具就这 6 个"
+              ]
+            ],
+            "kicker": "工具推荐",
+            "cells": [
+              {
+                "emoji": "01",
+                "name": "纯文本编辑器",
+                "meta": "写卡片、留检索词"
+              },
+              {
+                "emoji": "02",
+                "name": "本地搜索引擎",
+                "meta": "找一年前写过的句子"
+              },
+              {
+                "emoji": "03",
+                "name": "表格工具",
+                "meta": "记打开次数与用途"
+              },
+              {
+                "emoji": "04",
+                "name": "截图工具",
+                "meta": "留操作界面那一屏"
+              },
+              {
+                "emoji": "05",
+                "name": "批量改名工具",
+                "meta": "整理导入文件名"
+              },
+              {
+                "emoji": "06",
+                "name": "版本备份工具",
+                "meta": "每次搬完留一份"
+              }
+            ]
+          }
+        },
+        {
+          "id": "collection",
+          "label": "资源合集",
+          "group": "body",
+          "layout": "toc-grid",
+          "brief": "按用途编号排列，不按热度；每条中英对照只占一行，长说明留到别的页。",
+          "fields": [
+            "title",
+            "items",
+            "zh",
+            "en"
+          ],
+          "sample": {
+            "title": [
+              [
+                "资源合集 · 按用途分"
+              ]
+            ],
+            "items": [
+              {
+                "zh": "查一个数：行业年报汇编",
+                "en": "Find a number"
+              },
+              {
+                "zh": "核一个口径：标准与规范库",
+                "en": "Check a definition"
+              },
+              {
+                "zh": "补一门课：公开课程目录",
+                "en": "Learn a field"
+              },
+              {
+                "zh": "拆到城市：地方统计年鉴",
+                "en": "Drill down to a city"
+              },
+              {
+                "zh": "看新做法：论文预印本检索",
+                "en": "See what is new"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cards",
+          "label": "多项内容卡片",
+          "group": "body",
+          "layout": "tile-mosaic",
+          "brief": "四条短判断摊成 2×2，每格一句，适合把清单里最容易被记住的那几条再敲一次。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells"
+          ],
+          "sample": {
+            "title": [
+              [
+                "四项一起看"
+              ]
+            ],
+            "kicker": "挑出来的四条",
+            "cells": [
+              {
+                "emoji": "01",
+                "name": "先按用途分",
+                "meta": "不按来源分",
+                "tone": "t1"
+              },
+              {
+                "emoji": "02",
+                "name": "每个只留一条主路径",
+                "meta": "分叉越多越不用",
+                "tone": "t2"
+              },
+              {
+                "emoji": "03",
+                "name": "一年没打开就删",
+                "meta": "清单要能变短",
+                "tone": "t3"
+              },
+              {
+                "emoji": "04",
+                "name": "名次写清依据",
+                "meta": "否则只是个人偏好",
+                "tone": "t4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "summary",
+          "label": "总结",
+          "group": "closing",
+          "layout": "closing-strip",
+          "optional": true,
+          "brief": "整页反色收尾，把清单收成「留下几件事」。不给新条目，只做收敛。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "清单收尾",
+            "head": [
+              [
+                "留一份就够"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "按用途分，不按来源分"
+              },
+              {
+                "zh": "一年没打开就删掉"
+              },
+              {
+                "zh": "名次旁边写上依据"
+              }
+            ],
+            "cta": "把这份单子存进常用文件夹"
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "arrow-strip",
+          "brief": "给一个整理自己清单的动作，范围限制在一张单子、十分钟。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "下一步",
+            "head": [
+              [
+                "十分钟改一张单子"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "打开自己最常用的那份清单"
+              },
+              {
+                "zh": "删掉一年没点开过的条目"
+              },
+              {
+                "zh": "给剩下的每条写一句用途"
+              }
+            ],
+            "cta": "从条目最多的那份开始"
+          }
+        }
+      ],
+      "sequence": [
+        "top-cover",
+        "rank",
+        "tool",
+        "collection",
+        "cards",
+        "action"
+      ],
+      "design": "design/card-packs/listicle/DESIGN.md",
+      "skill": ".agents/skills/card-pack-listicle/SKILL.md"
+    },
+    {
+      "key": "review",
+      "label": "测评对比",
+      "order": 5,
+      "theme": "cool-print",
+      "intent": "mixed",
+      "audience": [
+        "数码",
+        "家电",
+        "美妆",
+        "工具"
+      ],
+      "summary": "先说按哪几个指标比，再把几个选项摆进一张表、把好话坏话都摊开，最后落到「什么需求选哪个」。",
+      "rule": "产品页要标 commercial: true；对比表每一行都要有可比的数值或事实，不许写「都不错」；优缺点两栏都要有内容；结论必须能回答「我要 X 就选哪个」。",
+      "roles": [
+        {
+          "id": "review-cover",
+          "label": "测评封面",
+          "group": "cover",
+          "layout": "product-hero",
+          "asset": "img",
+          "brief": "一张实拍占上半幅，标题写品类加型号，副句写测了多久。没有实拍就留空图位，别用装饰图冒充。",
+          "fields": [
+            "tag",
+            "title",
+            "echo",
+            "img",
+            "caption"
+          ],
+          "sample": {
+            "tag": "三把同价位",
+            "title": [
+              [
+                "摆在一起",
+                ""
+              ],
+              [
+                "比了 30 天",
+                "hot"
+              ]
+            ],
+            "echo": "**只比**你真正会用到的那五项",
+            "img": "",
+            "caption": "A 680g / B 910g / C 720g，都在 500 元以内"
+          }
+        },
+        {
+          "id": "criteria",
+          "label": "测评维度",
+          "group": "body",
+          "layout": "tile-mosaic",
+          "brief": "先把尺子亮出来：四格分别是按什么比、怎么测的。指标要对读者有用，不是参数表抄一遍。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells"
+          ],
+          "sample": {
+            "title": [
+              [
+                "按这四项比，别的先不管"
+              ]
+            ],
+            "kicker": "测评维度",
+            "cells": [
+              {
+                "emoji": "01",
+                "name": "按键声",
+                "meta": "夜里关窗测 30 分钟",
+                "tone": "t1"
+              },
+              {
+                "emoji": "02",
+                "name": "连续使用",
+                "meta": "按每天 4 小时折算",
+                "tone": "t2"
+              },
+              {
+                "emoji": "03",
+                "name": "桌面占地",
+                "meta": "进深 60cm 能不能放下",
+                "tone": "t3"
+              },
+              {
+                "emoji": "04",
+                "name": "键位完整度",
+                "meta": "有没有独立方向键",
+                "tone": "t4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "compare",
+          "label": "横向对比",
+          "group": "body",
+          "layout": "compare-table",
+          "brief": "指标名放 name、各家数值放 meta，verdict 写「按什么需求选哪个」。一行只比一个指标。",
+          "fields": [
+            "kicker",
+            "title",
+            "cells",
+            "verdict"
+          ],
+          "sample": {
+            "kicker": "三把键盘 · 同价位",
+            "title": [
+              [
+                "摆在一张表里比"
+              ]
+            ],
+            "cells": [
+              {
+                "name": "按键声",
+                "meta": "A 42dB / B 51dB / C 38dB",
+                "tone": "t1"
+              },
+              {
+                "name": "整机重量",
+                "meta": "A 680g / B 910g / C 720g",
+                "tone": "t2"
+              },
+              {
+                "name": "独立方向键",
+                "meta": "A 无 / B 有 / C 无",
+                "tone": "t3"
+              },
+              {
+                "name": "连续使用",
+                "meta": "A 45 天 / B 30 天 / C 60 天",
+                "tone": "t4"
+              }
+            ],
+            "verdict": "安静优先选 C，要方向键区只能看 B"
+          }
+        },
+        {
+          "id": "pros-cons",
+          "label": "优缺点",
+          "group": "body",
+          "layout": "pros-cons",
+          "brief": "左右两栏都得有料，只写优点就是广告。verdict 写一句取舍，不写「看个人需求」这种废话。",
+          "fields": [
+            "left",
+            "right",
+            "verdict"
+          ],
+          "sample": {
+            "left": {
+              "name": "值得买",
+              "nameEn": "Pros",
+              "tone": "hot",
+              "items": [
+                {
+                  "zh": "矮轴行程短，连续敲不累"
+                },
+                {
+                  "zh": "整机 680g，挪桌子不费事"
+                }
+              ]
+            },
+            "right": {
+              "name": "劝退点",
+              "nameEn": "Cons",
+              "tone": "pale",
+              "items": [
+                {
+                  "zh": "没有独立方向键区"
+                },
+                {
+                  "zh": "原装线偏硬，得另配一根"
+                }
+              ]
+            },
+            "verdict": "适合桌面小、打字多的人；依赖快捷键的先别急"
+          }
+        },
+        {
+          "id": "real-use",
+          "label": "实测记录",
+          "group": "body",
+          "layout": "note-shot",
+          "brief": "仿随手记的样子，写只有用久了才知道的两三件事；kicker 是返回行，src 是日期行。",
+          "fields": [
+            "kicker",
+            "src",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "使用记录",
+            "src": "第 30 天",
+            "title": [
+              [
+                "用久了才看出来的两件事"
+              ]
+            ],
+            "echo": "参数表上**没有**的那一栏",
+            "items": [
+              {
+                "zh": "键帽三个月后开始打油，擦过一次"
+              },
+              {
+                "zh": "冬天手干的时候，矮轴反而更省力"
+              },
+              {
+                "zh": "换过一次线之后就没再动过它"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conclusion",
+          "label": "怎么选",
+          "group": "closing",
+          "layout": "closing-strip",
+          "brief": "把「什么需求选哪个」写成三条短句，cta 是下一步动作，不是催单话术。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "怎么选",
+            "head": [
+              [
+                "按需求对号入座"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "要安静：选 C，38dB 是这次最低"
+              },
+              {
+                "zh": "要方向键：只剩 B，但要接受重量"
+              },
+              {
+                "zh": "桌面进深不到 60cm 的，三把都要先量"
+              }
+            ],
+            "cta": "先量桌面，再对号"
+          }
+        }
+      ],
+      "sequence": [
+        "review-cover",
+        "criteria",
+        "compare",
+        "pros-cons",
+        "real-use",
+        "conclusion"
+      ],
+      "design": "design/card-packs/review/DESIGN.md",
+      "skill": ".agents/skills/card-pack-review/SKILL.md"
+    },
+    {
+      "key": "recommend",
+      "label": "种草推荐",
+      "order": 6,
+      "theme": "film-warm",
+      "intent": "mixed",
+      "audience": [
+        "美妆",
+        "家居",
+        "好物",
+        "生活方式"
+      ],
+      "summary": "先说为什么是它，再给三个能被验证的好、一段真实使用感受，最后说清谁别买。",
+      "rule": "产品页要标 commercial: true；推荐理由必须能被验证（数字、时长、场景），形容词一律换成能测的量；没实测过就不写使用感受；必须有一页写「不适合谁」。",
+      "roles": [
+        {
+          "id": "pick-cover",
+          "label": "推荐封面",
+          "group": "cover",
+          "layout": "product-hero",
+          "asset": "img",
+          "brief": "一张实拍加一句「用了多久」，替读者先排除掉「刚拿到就夸」的嫌疑。标题写品类，不写型号堆参数。",
+          "fields": [
+            "tag",
+            "title",
+            "echo",
+            "img",
+            "caption"
+          ],
+          "sample": {
+            "tag": "用了半年",
+            "title": [
+              [
+                "一把用了半年的",
+                ""
+              ],
+              [
+                "矮轴键盘",
+                "hot"
+              ]
+            ],
+            "echo": "**每天敲 4 小时**之后，留下来的评价",
+            "img": "",
+            "caption": "实测 180 天，没出现过连击"
+          }
+        },
+        {
+          "id": "why",
+          "label": "为什么是它",
+          "group": "body",
+          "layout": "points",
+          "brief": "一条核心理由加两条支撑，每条都要能被验证。理由说不出口就别推，只写「好用」等于没写。",
+          "fields": [
+            "title",
+            "items",
+            "src"
+          ],
+          "sample": {
+            "title": [
+              [
+                "留下它的理由只有一条",
+                "hot"
+              ]
+            ],
+            "src": "半年的使用记录",
+            "items": [
+              {
+                "zh": "矮轴行程 1.2mm，连续敲两小时手腕不酸"
+              },
+              {
+                "zh": "42dB，夜里在客厅敲不吵到卧室"
+              },
+              {
+                "zh": "680g，单手能从桌上挪到沙发边"
+              }
+            ]
+          }
+        },
+        {
+          "id": "feature",
+          "label": "值得说的三点",
+          "group": "body",
+          "layout": "tile-mosaic",
+          "brief": "四格摊开，每格一条可验证的卖点，meta 写数字或条件。别把官网文案搬过来。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells"
+          ],
+          "sample": {
+            "title": [
+              [
+                "好在这三处，第四格是代价"
+              ]
+            ],
+            "kicker": "实测卖点",
+            "cells": [
+              {
+                "emoji": "01",
+                "name": "行程 1.2mm",
+                "meta": "比常规轴短约三成",
+                "tone": "t1"
+              },
+              {
+                "emoji": "02",
+                "name": "整机 680g",
+                "meta": "单手能挪",
+                "tone": "t2"
+              },
+              {
+                "emoji": "03",
+                "name": "待机 45 天",
+                "meta": "按每天 4 小时算",
+                "tone": "t3"
+              },
+              {
+                "emoji": "04",
+                "name": "没有方向键区",
+                "meta": "这是它的代价",
+                "tone": "t4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "experience",
+          "label": "用下来的感受",
+          "group": "body",
+          "layout": "note-shot",
+          "brief": "只写用久了才发现的细节，写不出来说明用得不够久。不写开箱那一刻的兴奋。",
+          "fields": [
+            "kicker",
+            "src",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "使用记录",
+            "src": "第 180 天",
+            "title": [
+              [
+                "三个月后才知道的事"
+              ]
+            ],
+            "echo": "买之前**没人告诉我**的那一条",
+            "items": [
+              {
+                "zh": "键帽会打油，但擦一次能撑两个月"
+              },
+              {
+                "zh": "冬天手干时，矮轴反而更省力"
+              },
+              {
+                "zh": "它不挑桌子，但很挑键帽"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fit",
+          "label": "适合与别买",
+          "group": "body",
+          "layout": "pros-cons",
+          "brief": "左边写适合谁、右边写谁别买。别买那一栏必须有具体条件，不写「因人而异」。",
+          "fields": [
+            "left",
+            "right",
+            "verdict"
+          ],
+          "sample": {
+            "left": {
+              "name": "适合",
+              "nameEn": "For",
+              "tone": "hot",
+              "items": [
+                {
+                  "zh": "桌面进深 60cm 以内"
+                },
+                {
+                  "zh": "每天打字超过两小时"
+                }
+              ]
+            },
+            "right": {
+              "name": "别买",
+              "nameEn": "Not for",
+              "tone": "pale",
+              "items": [
+                {
+                  "zh": "要用独立方向键区"
+                },
+                {
+                  "zh": "追求敲击段落感的"
+                }
+              ]
+            },
+            "verdict": "它解决的是累和吵，不解决手感偏好"
+          }
+        },
+        {
+          "id": "next",
+          "label": "下一步",
+          "group": "closing",
+          "layout": "closing-strip",
+          "brief": "给读者一个先做再决定的动作，比如先去店里敲两分钟。cta 不是催单。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "买之前",
+            "head": [
+              [
+                "先做这两件事"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "量一下桌面进深，60cm 是分界线"
+              },
+              {
+                "zh": "能试敲就试敲，矮轴的手感差别很大"
+              },
+              {
+                "zh": "要方向键区的，这把直接排除"
+              }
+            ],
+            "cta": "先量桌面再决定"
+          }
+        }
+      ],
+      "sequence": [
+        "pick-cover",
+        "why",
+        "feature",
+        "experience",
+        "fit",
+        "next"
+      ],
+      "design": "design/card-packs/recommend/DESIGN.md",
+      "skill": ".agents/skills/card-pack-recommend/SKILL.md"
+    },
+    {
+      "key": "story",
+      "label": "故事经历",
+      "order": 7,
+      "theme": "ink-rice",
+      "intent": "value",
+      "audience": [
+        "个人 IP",
+        "成长",
+        "创业",
+        "生活方式"
+      ],
+      "summary": "从一件具体的事讲起：当时发生了什么、哪里变了，最后落到这件事改了我哪个做法。",
+      "rule": "每页只写一个时间点或一个动作，细节要具体到能看见（时间、地点、一句话）；结尾的判断必须由这段经历推出来，不许直接上道理；没有转折就不算故事，别把流水账排成七页。",
+      "roles": [
+        {
+          "id": "story-cover",
+          "label": "故事封面",
+          "group": "cover",
+          "layout": "rule-serif",
+          "brief": "标题写这件事里最反常的那一幕，副句给一个能数出来的细节。故事封面不写结论，结论留到后面。",
+          "fields": [
+            "title",
+            "echo",
+            "kicker",
+            "items"
+          ],
+          "sample": {
+            "title": [
+              [
+                "搬了三次家",
+                "hot"
+              ],
+              [
+                "我不再买收纳盒"
+              ]
+            ],
+            "echo": "东西变少之后，**决定变轻了**",
+            "kicker": "生活 · 观点",
+            "items": [
+              {
+                "zh": "三次搬家，八个纸箱"
+              },
+              {
+                "zh": "最后只留下两只常用抽屉"
+              }
+            ]
+          }
+        },
+        {
+          "id": "story-open",
+          "label": "故事开场",
+          "group": "body",
+          "layout": "note-shot",
+          "brief": "仿随手记的样子交代时间地点，写具体到能数出来的东西，不下判断。kicker 是返回行，src 是日期行。",
+          "fields": [
+            "kicker",
+            "src",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "三年前",
+            "src": "第一次搬家",
+            "title": [
+              [
+                "八个纸箱，六个是没拆过的"
+              ]
+            ],
+            "echo": "搬完那天**原样**码在阳台",
+            "items": [
+              {
+                "zh": "六个箱子从上一次搬家就没开过"
+              },
+              {
+                "zh": "里面是备用的线、空盒、说明书"
+              },
+              {
+                "zh": "当时想的是「以后可能用得上」"
+              }
+            ]
+          }
+        },
+        {
+          "id": "narrate",
+          "label": "故事叙述",
+          "group": "body",
+          "layout": "story-beat",
+          "brief": "大段叙述只给一到两段，echo 写那一句最扎人的观察，items 写支撑它的三个具体动作。",
+          "fields": [
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "kicker": "第二次搬家",
+            "title": [
+              [
+                "同一批箱子，又跟着上了车"
+              ]
+            ],
+            "echo": "**没拆过**这件事，比东西本身更沉",
+            "items": [
+              {
+                "zh": "搬家公司按箱计费，六个箱子多算了一趟"
+              },
+              {
+                "zh": "新家阳台更小，箱子只能叠到天花板"
+              },
+              {
+                "zh": "清点的时候，我一个都想不起来里面是什么"
+              }
+            ]
+          }
+        },
+        {
+          "id": "turn",
+          "label": "情绪转折",
+          "group": "body",
+          "layout": "story-turn",
+          "brief": "上下两栏写「之前怎么做/之后怎么做」，verdict 写那句把两边连起来的变化，不写感想。",
+          "fields": [
+            "left",
+            "right",
+            "verdict"
+          ],
+          "sample": {
+            "left": {
+              "name": "之前",
+              "nameEn": "Before",
+              "tone": "pale",
+              "items": [
+                {
+                  "zh": "看见空盒子就想着先收着"
+                },
+                {
+                  "zh": "每搬一次多两个箱子"
+                }
+              ]
+            },
+            "right": {
+              "name": "之后",
+              "nameEn": "After",
+              "tone": "hot",
+              "items": [
+                {
+                  "zh": "超过一年没用就处理掉"
+                },
+                {
+                  "zh": "空出来的地方不立刻填满"
+                }
+              ]
+            },
+            "verdict": "变化不是扔东西，是不再替还没来的日子囤位置"
+          }
+        },
+        {
+          "id": "meaning",
+          "label": "这件事的意味",
+          "group": "body",
+          "layout": "points",
+          "brief": "到这里才允许下判断：一句判断加三条理由，每条都要回扣前面写过的细节。",
+          "fields": [
+            "title",
+            "items",
+            "src"
+          ],
+          "sample": {
+            "title": [
+              [
+                "观点：空间是",
+                "hot"
+              ],
+              [
+                "被决定耗掉的"
+              ]
+            ],
+            "src": "三次搬家的清点记录",
+            "items": [
+              {
+                "zh": "每留一件，就多留一次「要不要留」的决定"
+              },
+              {
+                "zh": "纸箱不占地板，占的是每次路过时那一下犹豫"
+              },
+              {
+                "zh": "清掉之后，最容易变的不是面积，是做决定的速度"
+              }
+            ]
+          }
+        },
+        {
+          "id": "quote",
+          "label": "一句金句",
+          "group": "body",
+          "layout": "quote",
+          "optional": true,
+          "brief": "整页只放一句，hl 必须逐字出现在 quote 的「」里；不解释、不加出处之外的文字。",
+          "fields": [
+            "quote",
+            "hl",
+            "quoteEn",
+            "who",
+            "role"
+          ],
+          "sample": {
+            "quote": "说到底，「不想再做一次决定」才是留着的理由。",
+            "hl": "不想再做一次决定",
+            "quoteEn": "Keeping is often just postponing a decision.",
+            "who": "搬家清点笔记",
+            "role": "第 3 次搬完那天"
+          }
+        },
+        {
+          "id": "summary",
+          "label": "观点总结",
+          "group": "closing",
+          "layout": "frame-quote",
+          "brief": "书封式收尾，粗框里只放一句能被单独截图的话，who/role 写它出自哪段记录。",
+          "fields": [
+            "quote",
+            "hl",
+            "quoteEn",
+            "who",
+            "role"
+          ],
+          "sample": {
+            "quote": "少一点东西，就「少一点要照顾的以后」。",
+            "hl": "少一点要照顾的以后",
+            "quoteEn": "Fewer things, fewer futures to maintain.",
+            "who": "搬家清点笔记",
+            "role": "写在最后一次搬完那天"
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "closing",
+          "brief": "收尾给一个范围极小的动作，让读者今晚就能试一次。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "写给你",
+            "head": [
+              [
+                "从一只抽屉开始"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "只清一层，不扩大范围"
+              },
+              {
+                "zh": "超过一年没用过的，单独放一边"
+              },
+              {
+                "zh": "空出来的地方先留三天"
+              }
+            ],
+            "cta": "今晚只清一层"
+          }
+        }
+      ],
+      "sequence": [
+        "story-cover",
+        "story-open",
+        "narrate",
+        "turn",
+        "meaning",
+        "summary",
+        "action"
+      ],
+      "design": "design/card-packs/story/DESIGN.md",
+      "skill": ".agents/skills/card-pack-story/SKILL.md"
+    },
+    {
+      "key": "data",
+      "label": "案例数据",
+      "order": 8,
+      "theme": "charcoal-luxe",
+      "intent": "value",
+      "audience": [
+        "商业",
+        "财经",
+        "行业分析",
+        "运营复盘"
+      ],
+      "summary": "让数字先说话：封面给关键数，正文给图表和对比，再把数字翻成洞察与结论。",
+      "rule": "每个数字都要带口径与来源；图表页 cells[].value 写纯数值，条长由它算，不许手画高度；洞察页必须回答「所以呢」；结论页只写数据支持的那一句。",
+      "roles": [
+        {
+          "id": "data-cover",
+          "label": "数据封面",
+          "group": "cover",
+          "layout": "data-cover",
+          "brief": "一个关键数吃掉半屏，kicker 写统计周期，echo 写这个数意味着什么，items 给两条口径说明。",
+          "fields": [
+            "tag",
+            "kicker",
+            "title",
+            "echo",
+            "items"
+          ],
+          "sample": {
+            "tag": "42",
+            "kicker": "一周时间记录 · 7 天",
+            "title": [
+              [
+                "一周 42 小时",
+                "hot"
+              ],
+              [
+                "去了哪里"
+              ]
+            ],
+            "echo": "记满 7 天之后，**最意外的是碎片时间**",
+            "items": [
+              {
+                "zh": "按 30 分钟一格记录"
+              },
+              {
+                "zh": "睡眠与通勤单独剔除"
+              }
+            ]
+          }
+        },
+        {
+          "id": "report-cover",
+          "label": "报告标题封面",
+          "group": "cover",
+          "layout": "block-cover",
+          "optional": true,
+          "brief": "不亮数字、只报题目与周期，适合系列报告的封面或第二辑。",
+          "fields": [
+            "title",
+            "echo",
+            "kicker"
+          ],
+          "sample": {
+            "title": [
+              [
+                "一周时间",
+                "hot"
+              ],
+              [
+                "都花在哪"
+              ]
+            ],
+            "echo": "一份只记了 7 天、但够用一年的记录",
+            "kicker": "个人时间复盘 · 第 1 期"
+          }
+        },
+        {
+          "id": "chart",
+          "label": "图表",
+          "group": "body",
+          "layout": "chart-bars",
+          "brief": "cells[].value 只写纯数字，name 写分类，meta 写单位或口径；caption 写统计方式，src 写来源，不许省。",
+          "fields": [
+            "title",
+            "kicker",
+            "cells",
+            "caption",
+            "src"
+          ],
+          "sample": {
+            "title": [
+              [
+                "42 小时，分成了 5 块"
+              ]
+            ],
+            "kicker": "按用途归类",
+            "cells": [
+              {
+                "name": "深度工作",
+                "meta": "不被打断的整块",
+                "value": 14,
+                "tone": "t1"
+              },
+              {
+                "name": "会议沟通",
+                "meta": "含线上与线下",
+                "value": 10,
+                "tone": "t2"
+              },
+              {
+                "name": "零散处理",
+                "meta": "每次不足 30 分钟",
+                "value": 9,
+                "tone": "t3"
+              },
+              {
+                "name": "阅读整理",
+                "meta": "含写卡片",
+                "value": 6,
+                "tone": "t4"
+              },
+              {
+                "name": "其他",
+                "meta": "未归类的整块",
+                "value": 3,
+                "tone": "t5"
+              }
+            ],
+            "caption": "单位：小时。按 30 分钟一格记录，四舍五入到整小时。",
+            "src": "7 天手工时间记录"
+          }
+        },
+        {
+          "id": "compare",
+          "label": "数据对比",
+          "group": "body",
+          "layout": "compare-table",
+          "brief": "同一指标摆两个周期对照，meta 写「上期 / 本期」，verdict 写变化幅度而不是「有所提升」。",
+          "fields": [
+            "kicker",
+            "title",
+            "cells",
+            "verdict"
+          ],
+          "sample": {
+            "kicker": "第 1 周 / 第 2 周",
+            "title": [
+              [
+                "两周摆在一起看"
+              ]
+            ],
+            "cells": [
+              {
+                "name": "深度工作",
+                "meta": "11h → 14h",
+                "tone": "t1"
+              },
+              {
+                "name": "零散处理",
+                "meta": "13h → 9h",
+                "tone": "t2"
+              },
+              {
+                "name": "会议沟通",
+                "meta": "10h → 10h",
+                "tone": "t3"
+              },
+              {
+                "name": "阅读整理",
+                "meta": "5h → 6h",
+                "tone": "t4"
+              }
+            ],
+            "verdict": "零散处理少了 4 小时，深度工作多了 3 小时，基本是同一段时间挪了位置"
+          }
+        },
+        {
+          "id": "stat",
+          "label": "关键数字",
+          "group": "body",
+          "layout": "stat-poster",
+          "brief": "一个数吃半屏，caption 写它怎么算出来的，src 写来源。其余都是它的注脚，别再塞第二条结论。",
+          "fields": [
+            "kicker",
+            "quote",
+            "quoteEn",
+            "caption",
+            "src",
+            "srcEn"
+          ],
+          "sample": {
+            "kicker": "最该盯的一个数",
+            "quote": "21%",
+            "quoteEn": "21 percent of the week",
+            "caption": "零散处理占掉 42 小时里的 9 小时，是这张表里最容易被低估的一块",
+            "src": "7 天手工时间记录",
+            "srcEn": "Manual time log, 7 days"
+          }
+        },
+        {
+          "id": "insight",
+          "label": "洞察",
+          "group": "body",
+          "layout": "insight",
+          "brief": "一句洞察压在引号位，下面三条只放支撑它的证据，不写建议——建议留给收尾页。",
+          "fields": [
+            "quote",
+            "hl",
+            "items",
+            "kicker"
+          ],
+          "sample": {
+            "kicker": "所以呢",
+            "quote": "被切碎的时间没有消失，是「变成了另一种支出」。",
+            "hl": "变成了另一种支出",
+            "items": [
+              {
+                "zh": "9 小时零散处理分散在 21 个时段里"
+              },
+              {
+                "zh": "每段结束后平均要 12 分钟才回到原来的事"
+              },
+              {
+                "zh": "这两周会议时长没变，变的是整块的位置"
+              }
+            ]
+          }
+        },
+        {
+          "id": "conclusion",
+          "label": "结论",
+          "group": "closing",
+          "layout": "closing-strip",
+          "brief": "只写数据支持的那一句结论和它的边界，不写超出样本的推断。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "结论",
+            "head": [
+              [
+                "先把整块守住"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "这 7 天里，深度工作多的那天零散处理都少"
+              },
+              {
+                "zh": "样本只有两周，不足以推到别的季节"
+              },
+              {
+                "zh": "下一轮只改一件事：上午不排零散任务"
+              }
+            ],
+            "cta": "下一轮仍旧按 30 分钟记"
+          }
+        },
+        {
+          "id": "action",
+          "label": "行动建议",
+          "group": "closing",
+          "layout": "arrow-strip",
+          "optional": true,
+          "brief": "把结论翻成一次可复现的记录动作，写清下一轮怎么记、记多久。",
+          "fields": [
+            "kicker",
+            "head",
+            "lines",
+            "cta"
+          ],
+          "sample": {
+            "kicker": "下一轮",
+            "head": [
+              [
+                "照同一把尺子再记一周"
+              ]
+            ],
+            "lines": [
+              {
+                "zh": "口径不变，仍是 30 分钟一格"
+              },
+              {
+                "zh": "只额外标一次「被打断」"
+              },
+              {
+                "zh": "一周后对比两张表"
+              }
+            ],
+            "cta": "从周一早上开始"
+          }
+        }
+      ],
+      "sequence": [
+        "data-cover",
+        "chart",
+        "compare",
+        "stat",
+        "insight",
+        "conclusion"
+      ],
+      "design": "design/card-packs/data/DESIGN.md",
+      "skill": ".agents/skills/card-pack-data/SKILL.md"
+    }
+  ]
+}

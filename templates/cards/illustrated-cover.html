@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #111);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+  }
+
+  /* 上半幅整张是插画，通边、不留框：画面负责第一眼，字负责第二眼 */
+  .art { width: 1242px; height: 700px; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+
+  .wrap { padding: 74px 104px 0; }
+
+  /* 英文题走衬线、居中、压在中文题上面——两行题一英一中是这一版的骨架 */
+  .entitle {
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: var(--ink, #111);
+  }
+  .entitle .ln { display: block; }
+
+  /* 中文题是全场唯一的重量位：黑体极粗、居中，不压色块。
+     字体在这里写死——「中文黑体 + 英文衬线」这一组反差就是这版的样子，
+     跟着主题的 --font 走就会整页糊成一种字体。色值仍然全吃主题。 */
+  .title { margin-top: 28px; text-align: center; }
+  .title .ln { display: block; }
+  .title b {
+    display: inline-block;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: 1px;
+  }
+  /* 色块是可选的强调位，默认不用；用了也只给一行，两行都压色块就回到大字报了 */
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { background: var(--surface-2, #F2EADA); padding: 2px 16px; }
+
+  /* 正文：圆点 + 衬线中英各一段，行距放开。高级感来自这里不出现色块和荧光笔 */
+  .rows { margin-top: 60px; }
+  .item { position: relative; padding-left: 46px; }
+  .item + .item { margin-top: 46px; }
+  .item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--rule, #111);
+  }
+  .item .zh {
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 39px;
+    font-weight: 600;
+    line-height: 1.62;
+  }
+  .item .zh .src { font-weight: 400; color: var(--ink-2, #6B6350); }
+  .item .zh b.em { font-weight: 700; }
+  .item .en {
+    margin-top: 12px;
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink-2, #6B6350);
+  }
+</style>
+</head>
+<body>
+  <div class="art"><img src="__IMG__" alt=""></div>
+  <div class="wrap">
+    <div class="entitle">__TITLEEN__</div>
+    <div class="title">__TITLE__</div>
+    <div class="rows">__ROWS__</div>
+  </div>
+</body>
+</html>

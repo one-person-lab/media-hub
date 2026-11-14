@@ -1,0 +1,874 @@
+{
+  "_说明": "图文版式清单：把散在 .agents/skills/reverse-copy/SKILL.md 里的一段话变成机器可读的事实，供三处消费——渲染器（判断某版式能不能接主题）、创作台（列给用户看的合法选项）、以及后续策划 Agent 的输出空间（Agent 只能从这里的枚举里选版式、填这里的字段，不许自由发挥）。used 是 content/Projects/卡片/*.json 的真实页数统计（23 份 / 198 页），不是设计意图：4 个版式吃掉 93%，其余 14 个合计 13 页。gaps=还缺的结构，一旦建成就从 gaps 删掉、在 layouts 里加一条 status=new / used=0，不许留着当装饰。末尾 14 条 status=new 的是 2026-11-12 按内容类型包补的页面角色（见 config/card-packs.json）：六个包共用这批版式，used=0 表示还没有正式稿子用过，不是没实现。",
+  "_字段": "layout=templates/cards/<layout>.html；label=界面名；family=value 纯提供价值 / commercial 产品植入位 / promo 纯推广，决定这套版式在产品词核查里的默认待遇；status=live 在用 / oneoff 一次性产物 / dead 零使用 / new 刚添加、还没在任何一稿里用过；themeReady=有没有把色值抽成 CSS 变量，false 表示给它选主题不会生效；offTemplate=true 只给 prod-*/promo-* 那两族，意思是「这一页不归账号模板管」——模板只套了一半那道检查跳过它，跟换不换皮无关；fields=这版式真正读的页级字段；requires=机械核查的硬条件；maxItems=条目上限（渲染器统一 ≤5，closing 走 lines 不查，split 的左右两栏各查一次）。",
+  "_用法": "卡片 json 顶层 \"intent\": \"value\" | \"mixed\" | \"promo\"。缺省时按 product 推导（填了品牌=promo，没填=value），与改造前行为一致。mixed=提供价值的同时推广品牌，品牌词只允许出现在标了 \"commercial\": true 的那几页，价值页出现照样打回。",
+  "_prod与promo两族的皮怎么算": "2026-11-07 改口：这两族现在跟随主题与品牌。色值已经全部抽成 var(--token, 原字面量)，带透明度的描边与光晕写成 rgb(from var(--token, 原色) r g b / N%)，所以一个字都不注入时逐像素还是原来那张图。品牌详情（config/products.json 的 colors/font）填了哪几格就盖哪几格，没填的继续走版式自带的那层深色皮。两处例外不参与换色：promo-entry 里那张浅色卡画的是 App 自己的搜索界面，promo-grid 的 t1–t8 是八条并列的装饰色，它们保持原样。 带透明度那一层为什么不用 color-mix：实测它把色值重新算一遍，渲出来与原图最大差 26/255；rgb(from …) 只换 alpha、通道原样带过，实测差 0～1，剩下的那点是渲染器本身的抖动（同一份旧模板重渲两次也差这么多）。",
+  "defaultIntent": "value",
+  "maxItems": 5,
+  "size": {
+    "width": 1242,
+    "height": 1660,
+    "ratio": "3:4"
+  },
+  "layouts": [
+    {
+      "layout": "cover",
+      "label": "封面",
+      "family": "value",
+      "status": "live",
+      "used": 21,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "echo",
+        "echoZh",
+        "items",
+        "zh",
+        "en",
+        "gap"
+      ],
+      "requires": [
+        "title",
+        "echo",
+        "items"
+      ],
+      "notes": "标题压在色块上、上下各一条描边线；title 每项可写 [文字, hot|pale] 选色块；echo 里包 **…** 的那段顶成色块句"
+    },
+    {
+      "layout": "items",
+      "label": "清单页",
+      "family": "value",
+      "status": "live",
+      "used": 44,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "每页一句核心判断（title）+ ≤5 条中英对照；不写 title 时整块不占位"
+    },
+    {
+      "layout": "points",
+      "label": "观点页",
+      "family": "value",
+      "status": "live",
+      "used": 99,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "src",
+        "srcEn",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "用得最多的一版。思维名压色块 + 金色权威出处 + 正文只加粗关键词；没写 src 时整行出处被删掉，不留空壳"
+    },
+    {
+      "layout": "closing",
+      "label": "收尾页",
+      "family": "value",
+      "status": "live",
+      "used": 21,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "head",
+        "lines",
+        "cta",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "条目走 lines 不是 items（不查 ≤5）；cta 是行动位，也是 mixed 意图下最自然的植入页"
+    },
+    {
+      "layout": "steps",
+      "label": "步骤页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [
+        "items"
+      ],
+      "notes": "编号时间线：一条贯通的左轴线 + accent 圆底序号（CSS counter 现算，json 里不写编号）。原来「如何把清晰的脑子养回来」这类系列内容只能塞进 items，顺序感丢了；≤5 步一步一条"
+    },
+    {
+      "layout": "split",
+      "label": "对比页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "left",
+        "right",
+        "verdict",
+        "verdictZh",
+        "zh",
+        "en",
+        "brand"
+      ],
+      "requires": [
+        "left",
+        "right",
+        "verdict"
+      ],
+      "notes": "左右分栏：left/right 各 { name, nameEn, tone: hot|pale, items: [{zh, en}] }，tone=hot 的那栏描边浮出来当被推荐的一侧；verdict 是必填的结论条，没有结论就只是两张清单。两栏各查 ≤5，文字全进机械核查"
+    },
+    {
+      "layout": "quote",
+      "label": "金句页",
+      "family": "value",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "quote",
+        "hl",
+        "quoteEn",
+        "who",
+        "role"
+      ],
+      "requires": [],
+      "notes": "hl 是被包进「」里高亮的那段原文，必须逐字出现在 quote 中；10-28 起色值抽成变量，吃全部皮肤"
+    },
+    {
+      "layout": "shot",
+      "label": "截图页",
+      "family": "value",
+      "status": "dead",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "img",
+        "caption",
+        "brand"
+      ],
+      "requires": [
+        "img"
+      ],
+      "notes": "硬黑描边 + 偏移实心投影，账号里最「粗野」的一版；零使用但已接皮肤层。它是唯一放真机截图的价值版式，产品页走 prod-* 那一族不用它"
+    },
+    {
+      "layout": "prod-cover",
+      "label": "产品封面",
+      "family": "commercial",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "echo",
+        "kicker",
+        "img",
+        "items",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "深色紫金阶，只在 huohua.json 用过一次；SKILL.md 与 playbooks.json 都没成文说明这一族",
+      "offTemplate": true
+    },
+    {
+      "layout": "prod-screen",
+      "label": "产品单图页",
+      "family": "commercial",
+      "status": "oneoff",
+      "used": 3,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "kicker",
+        "img",
+        "caption",
+        "items",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "prod-* 里唯一被用过 3 次的一版",
+      "offTemplate": true
+    },
+    {
+      "layout": "prod-screens",
+      "label": "产品双图页",
+      "family": "commercial",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "kicker",
+        "img",
+        "img2",
+        "caption",
+        "items",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "两张真截图并排，走 img/img2",
+      "offTemplate": true
+    },
+    {
+      "layout": "prod-quote",
+      "label": "产品金句页",
+      "family": "commercial",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "kicker",
+        "src",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "",
+      "offTemplate": true
+    },
+    {
+      "layout": "prod-closing",
+      "label": "产品收尾页",
+      "family": "commercial",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "title",
+        "echo",
+        "src",
+        "cta",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "获取方式/CTA 位，mixed 意图下的天然植入页",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-hook",
+      "label": "推广钩子页",
+      "family": "promo",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "echo",
+        "img",
+        "zh",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "promo-* 整族是 media-hub 宣传片的一次性产物，playbooks.json 三条配方都从它起页",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-shot",
+      "label": "推广截图页",
+      "family": "promo",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "kicker",
+        "img",
+        "caption",
+        "items",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-grid",
+      "label": "推广宫格页",
+      "family": "promo",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "echo",
+        "kicker",
+        "cells",
+        "zh",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "唯一已经用了 CSS 变量的版式：cells[].tone 选 t1–t8 八个 --accent 颜色项，是接主题层的现成参照",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-duo",
+      "label": "推广双图页",
+      "family": "promo",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "kicker",
+        "img",
+        "img2",
+        "caption",
+        "zh",
+        "gap",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-cta",
+      "label": "推广行动页",
+      "family": "promo",
+      "status": "oneoff",
+      "used": 1,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "kicker",
+        "img",
+        "caption",
+        "cta",
+        "proof",
+        "names",
+        "items",
+        "zh",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "playbooks.json 的 why：获取方式留到最后一页、全组只出现一次",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-hero",
+      "label": "推广主视觉页",
+      "family": "promo",
+      "status": "dead",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "echo",
+        "kicker",
+        "img",
+        "items",
+        "zh",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "零使用",
+      "offTemplate": true
+    },
+    {
+      "layout": "promo-entry",
+      "label": "推广获取方式页",
+      "family": "promo",
+      "status": "dead",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "echo",
+        "kicker",
+        "caption",
+        "label1",
+        "lead1",
+        "label2",
+        "lead2",
+        "badge",
+        "brand"
+      ],
+      "requires": [],
+      "notes": "零使用。双端获取方式（微信小程序 / 安卓 App）+ 已上架徽标，是给多产品两端并存准备的一版",
+      "offTemplate": true
+    },
+    {
+      "layout": "poster-marker",
+      "label": "荧光大字封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "tag",
+        "title",
+        "echo",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [
+        "title",
+        "echo",
+        "items"
+      ],
+      "notes": "采集到的爆款封面里最常见的一版：左上角一枚连载编号片 + 两行顶到画面边缘的大字（其中一行压在色块上）+ 荧光笔只划过字下半截 + 底部满幅色带把空着的下三分之一填住。编号片不是装饰，它让人以为后面还有，收藏和关注都吃这一口。tag 写编号，没写就不占位"
+    },
+    {
+      "layout": "note-shot",
+      "label": "仿备忘录截图",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "src",
+        "title",
+        "echo",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [
+        "title",
+        "items"
+      ],
+      "notes": "状态栏、返回行、日期三样把「这是一篇随手记下来的东西」撑起来，灰底段落块是最像真的一处。kicker=返回行那个名字，src=日期行。这一类的完读率高在它不像排版作品，像别人真的写下来的稿子；沈稳那条「如何练一身赚钱的本事」就是这个样式"
+    },
+    {
+      "layout": "checklist-mark",
+      "label": "打勾清单页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [
+        "items"
+      ],
+      "notes": "每条前面一枚带硬阴影的方框，勾是两笔 CSS 画出来的，行与行之间压一条粗线。清单类用它的理由是口气：打勾这个动作让读者先假设「照做就行」，比同一段文字排在圆点后面更容易被收藏"
+    },
+    {
+      "layout": "sticky-note",
+      "label": "便签拼贴页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "items",
+        "zh",
+        "en",
+        "brand"
+      ],
+      "requires": [
+        "items"
+      ],
+      "notes": "双列小卡，每张歪一点、底色按 accent/surface/surface-2/page 轮换、硬阴影不带模糊；单数页最后一条自动占满整行。观感来自「手工贴上去」——信息像被挑出来的，不像被写出来的。gap 字段对它无效（间距写死在 flex gap）"
+    },
+    {
+      "layout": "stat-poster",
+      "label": "数据大字页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "quote",
+        "quoteEn",
+        "caption",
+        "src",
+        "srcEn",
+        "brand"
+      ],
+      "requires": [
+        "quote"
+      ],
+      "notes": "一个数吃掉半屏（340px），其余全是它的注脚：quote 写数，caption 写这句解释，src 写来源。钩子来自具体数——「87% 的人」比「很多人」的点击高一档。注意这条页在形态判定里会被认成金句（整页一句引文），配模板时按金句挂"
+    },
+    {
+      "layout": "closing-strip",
+      "label": "反色收尾页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "head",
+        "lines",
+        "cta",
+        "brand"
+      ],
+      "requires": [
+        "lines"
+      ],
+      "notes": "整页反色（底吃 --ink、字吃 --page），前面几页是内容、这一页是「记住这个账号」。行动条压在页面下缘，是这一页唯一的按钮状物体，别处不许再出现第二个。跟 closing 一样读 lines 不读 items，渲染器那条判据已放宽成「这页带了 lines 就走 lines」"
+    },
+    {
+      "layout": "toc-grid",
+      "label": "目录清单",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "items",
+        "zh",
+        "en",
+        "gap",
+        "brand"
+      ],
+      "requires": [
+        "items"
+      ],
+      "notes": "杂志目录那种编号行：序号单独一栏、中英上下叠、行间一条细线；首行序号取强调色，一眼知道从哪条读起"
+    },
+    {
+      "layout": "rule-serif",
+      "label": "杂志封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "echo",
+        "echoZh",
+        "items",
+        "zh",
+        "en",
+        "kicker",
+        "brand"
+      ],
+      "requires": [
+        "title",
+        "echo"
+      ],
+      "notes": "衬线巨字压左对齐、标题下一条断行粗线把封面切成两段，要点摊成两栏方块点；hot 走色块、pale 走退灰"
+    },
+    {
+      "layout": "tile-mosaic",
+      "label": "四格矩阵",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "cells",
+        "kicker",
+        "brand"
+      ],
+      "requires": [
+        "cells"
+      ],
+      "notes": "2×2 色块矩阵，底色按位置轮转（强调/淡底/淡底/墨底），每格一句短判断；格子超过 4 个不许用这条"
+    },
+    {
+      "layout": "frame-quote",
+      "label": "书封金句",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "quote",
+        "hl",
+        "quoteEn",
+        "who",
+        "role"
+      ],
+      "requires": [
+        "quote",
+        "hl"
+      ],
+      "notes": "整圈粗框 + 框内一条细线做成书封，衬线金句压超大引号位，hl 词走色块；英文退成小字，出处落框底"
+    },
+    {
+      "layout": "arrow-strip",
+      "label": "竖带收尾",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "kicker",
+        "head",
+        "lines",
+        "cta",
+        "brand"
+      ],
+      "requires": [
+        "head",
+        "lines"
+      ],
+      "notes": "左侧一条竖色带把 kicker 竖排压住，右侧衬线大标题 + 箭头前缀的收尾句 + 一颗墨底 CTA"
+    },
+    {
+      "layout": "block-cover",
+      "label": "色场封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "echo",
+        "echoZh",
+        "kicker",
+        "brand"
+      ],
+      "requires": [
+        "title"
+      ],
+      "notes": "整片 accent 当底、衬线巨字反白压在上面，下面一条纸色横带接副句；hot 走反白色块、pale 走淡色下划线"
+    },
+    {
+      "layout": "illustrated-cover",
+      "label": "插画封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": [
+        "title",
+        "titleEn",
+        "img",
+        "items",
+        "brand"
+      ],
+      "requires": [
+        "title",
+        "img",
+        "items"
+      ],
+      "notes": "上半幅 700px（16:9，正好是出图的默认比例）通边铺一张插画，下半幅才是字：英文衬线题居中、中文黑体题压它下面、两条要点收尾。它把钩子交给画面而不是交给色块和荧光笔，是这一批封面里唯一不带任何强调块的版式。zh/en/gap 三个字段对它无效（字号按 2 条要点定过：中文 39、英文 32）；titleEn 是英文题的逐行数组，只许纯文字，色块留给中文那一行。字体整版写死（中文黑体 + 英文与正文衬线），主题的 --font 对它无效，但底色墨色强调色全吃主题——「黑体配衬线」这组反差就是这版的样子，换一种字体就不是它了。插画走 /__image-gen 出图落 public/materials/，同一账号要锁同一套画风，画风一飘这套版式的高级感就没了"
+    },
+    {
+      "layout": "collage-cover",
+      "label": "拼贴封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["title", "titleEn", "echo", "brand"],
+      "requires": ["title"],
+      "notes": "米白拼贴风封面：暖米纸底 + 内嵌的复古照片（SVG 画的摊开的书与雏菊，叠加胶片颗粒滤镜）+ 白胶片框 + 半透明胶带 + 右下撕纸卷角 + 手绘枝叶 + 衬线大标题（咖啡墨）+ 金棕手写英文 + 钩子副句。照片是版式内 SVG 现画，不需要外部图，整版吃主题（--page/--ink/--accent/--accent-deep），重渲不丢；衬线大标题走主题的 --font。"
+    },
+    {
+      "layout": "number-cover",
+      "label": "数字标题封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["tag", "kicker", "title", "echo", "items", "brand"],
+      "requires": ["title", "tag"],
+      "notes": "数字压在整条强调色带上当画面主体，标题必须兑现这个条数；知识型、教程型、清单型三类共用"
+    },
+    {
+      "layout": "question-cover",
+      "label": "问题标题封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "echo", "items", "brand"],
+      "requires": ["title"],
+      "notes": "一个超大问号退到背景层，标题用读者心里那句原话，副句给反直觉的短答案"
+    },
+    {
+      "layout": "case-study",
+      "label": "案例页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "echo", "items", "brand"],
+      "requires": ["title", "items"],
+      "notes": "背景 / 做法 / 结果三段，编号由 CSS counter 现算，json 里不写序号；给前面那条判断作证，不另起观点"
+    },
+    {
+      "layout": "site-cover",
+      "label": "站点封面",
+      "family": "commercial",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["tag", "kicker", "title", "echo", "img", "brand"],
+      "requires": ["title", "echo"],
+      "notes": "网页产品封面：居中渐变（page→surface→accent→accent-soft），编号＋系列名＋白底 logo＋品名巨字＋一句话点评，构图照爆款原帖封面；img 放品牌 logo，网页截图走 product-hero，不套手机壳",
+      "offTemplate": true
+    },
+    {
+      "layout": "product-hero",
+      "label": "产品展示页",
+      "family": "commercial",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["tag", "title", "echo", "img", "caption", "brand"],
+      "requires": ["title", "img"],
+      "notes": "价值大字头＋整幅网页截图＋一行注脚：截图位 776px，1280×800 的源图按 1242 宽铺满正好不裁；字只许一句价值大字加一句解释，长正文不进这一版。网页产品用这一版，不套手机壳"
+    },
+    {
+      "layout": "compare-table",
+      "label": "多产品 / 数据对比表",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "cells", "verdict", "brand"],
+      "requires": ["cells", "verdict"],
+      "notes": "cells 每行一个指标：name 写指标名、meta 写各家数值；verdict 必填，写「按什么需求选哪个」或变化幅度，不许只把两栏并排摆着"
+    },
+    {
+      "layout": "pros-cons",
+      "label": "优缺点页",
+      "family": "commercial",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["left", "right", "verdict", "brand"],
+      "requires": ["left", "right", "verdict"],
+      "notes": "左右两栏靠 colHtml 的 hot/pale 分主次，verdict 压成整页反色条；两栏都必须有料，不能只写优点"
+    },
+    {
+      "layout": "flow-diagram",
+      "label": "流程图页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "cells", "verdict", "brand"],
+      "requires": ["cells", "verdict"],
+      "notes": "cells 竖排成主干节点，节点之间的箭头是 ::after 画的，末节点不画；verdict 写「哪一步不能跳」"
+    },
+    {
+      "layout": "rank-list",
+      "label": "Top N 榜单",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "echo", "items", "brand"],
+      "requires": ["title", "items"],
+      "notes": "序号由 CSS counter 现算（decimal-leading-zero），首行序号压强调色块；echo 写排名依据，条目一行一个名字加一句理由"
+    },
+    {
+      "layout": "resource-grid",
+      "label": "资源 / 工具卡片网格",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "cells", "brand"],
+      "requires": ["cells"],
+      "notes": "2 列 × N 行，六条也排得下；底色按 4n+1 / 4n+4 轮到强调与墨底，cells[].emoji 放序号"
+    },
+    {
+      "layout": "story-beat",
+      "label": "故事叙述页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "echo", "items", "brand"],
+      "requires": ["title", "echo", "items"],
+      "notes": "衬线大字 + 大留白，echo 是那一句最扎人的观察，items 是支撑它的三个具体动作；细节要具体到时间、数量"
+    },
+    {
+      "layout": "story-turn",
+      "label": "情绪转折页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["left", "right", "verdict", "kicker", "brand"],
+      "requires": ["left", "right", "verdict"],
+      "notes": "上半淡底写「之前」、下半墨底反色写「之后」，中间一条强调色铰链放 verdict；两栏都写做法，不写感想"
+    },
+    {
+      "layout": "data-cover",
+      "label": "数据封面",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["tag", "kicker", "title", "echo", "items", "brand"],
+      "requires": ["title", "tag"],
+      "notes": "tag 是巨型关键数，kicker 写统计周期，items 写两条口径；数字必须带口径，标题不许写「很多」「大幅」"
+    },
+    {
+      "layout": "chart-bars",
+      "label": "柱状图页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "title", "cells", "caption", "src", "srcEn", "brand"],
+      "requires": ["cells", "caption", "src"],
+      "notes": "cells[].value 只写纯数值，条长由 __CELLS__ 注入的 --v 算（58px/单位），数值由 data-value 显示；caption 写统计方式、src 写来源，都不许省。这里用 class=source 而不是 class=cite，避免被 card-core 那道「没挂出处就删掉 cite 行」的逻辑误删"
+    },
+    {
+      "layout": "insight",
+      "label": "洞察页",
+      "family": "value",
+      "status": "new",
+      "used": 0,
+      "themeReady": true,
+      "fields": ["kicker", "quote", "hl", "items", "brand"],
+      "requires": ["quote", "hl", "items"],
+      "notes": "一句洞察压超大引号位，hl 必须逐字出现在 quote 的「」里；下面三条只放证据，建议留给收尾页"
+    }
+  ],
+  "gaps": []
+}

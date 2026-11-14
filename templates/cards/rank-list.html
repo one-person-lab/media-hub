@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); }
+  .kicker { margin-top: 62px; font-size: 28px; font-weight: 700; letter-spacing: .22em; color: var(--accent-deep, #A08A5A); }
+  .kicker:empty { display: none; }
+  .title { margin-top: 26px; }
+  .title .ln { display: block; }
+  .title b { font-size: 96px; font-weight: 800; line-height: 1.26; letter-spacing: -.02em; }
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { box-shadow: inset 0 -14px 0 var(--surface-2, #F2EADA); }
+  .echo { margin-top: 28px; font-size: __ECHOSIZE__; font-weight: 600; line-height: 1.5; color: var(--ink-2, #6B6350); }
+  .echo .em { color: var(--accent-deep, #A08A5A); font-weight: 800; }
+  /* 序号由 CSS counter 现算：json 里写编号，改顺序时就会露出手改的破绽 */
+  .rows { margin-top: 54px; counter-reset: rank; display: flex; flex-direction: column; }
+  .item {
+    counter-increment: rank;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 26px;
+    padding: 30px 6px;
+    border-bottom: 3px solid var(--rule, #14120F);
+  }
+  .item::before {
+    content: counter(rank, decimal-leading-zero);
+    flex: none; width: 110px;
+    font-family: Georgia, serif;
+    font-size: 62px; font-weight: 700; line-height: 1;
+    color: var(--accent-deep, #A08A5A);
+  }
+  .item:first-child::before { background: var(--accent, #FAE79B); color: var(--accent-ink, #111); text-align: center; padding: 6px 0; }
+  .zh { flex: 1; font-size: 40px; font-weight: 700; line-height: 1.45; }
+  .zh .em { color: var(--accent-deep, #A08A5A); }
+  .en { flex-basis: 100%; margin: 6px 0 0 136px; font-family: Georgia, serif; font-size: 24px; color: var(--ink-3, #9A917C); }
+  .src { color: var(--ink-4, #7C7360); font-size: .7em; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 22px; letter-spacing: .22em; color: var(--ink-3, #9A917C); }
+</style>
+</head>
+<body>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="echo">__ECHO__</div>
+  <div class="rows">__ROWS__</div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

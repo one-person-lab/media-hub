@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); flex: none; }
+  /* kicker 是「这一页在证什么」的标签，压在强调色带上，别混进标题里 */
+  .kicker {
+    align-self: flex-start;
+    margin-top: 66px;
+    padding: 12px 26px;
+    background: var(--accent, #FAE79B);
+    color: var(--accent-ink, #111);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+  .kicker:empty { display: none; }
+  .title { margin-top: 48px; }
+  .title .ln { display: block; }
+  .title b { font-size: 112px; font-weight: 800; line-height: 1.24; letter-spacing: -.02em; }
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { box-shadow: inset 0 -16px 0 var(--surface-2, #F2EADA); }
+  .echo {
+    margin-top: 42px;
+    padding: 30px 34px;
+    background: var(--surface, #FAF3E3);
+    border-left: 10px solid var(--accent-deep, #A08A5A);
+    font-size: __ECHOSIZE__;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .echo .em { color: var(--accent-deep, #A08A5A); font-weight: 800; }
+  /* 背景 / 做法 / 结果三段靠 CSS counter 现算编号，json 里不用写「01」 */
+  .rows { margin-top: 58px; display: flex; flex-direction: column; gap: 30px; counter-reset: stage; }
+  .item {
+    counter-increment: stage;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--rule, #14120F);
+  }
+  .item::before {
+    content: "0" counter(stage);
+    flex: none;
+    width: 92px;
+    font-family: Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent-deep, #A08A5A);
+  }
+  .zh { font-size: 40px; font-weight: 600; line-height: 1.5; }
+  .zh .em { color: var(--accent-deep, #A08A5A); }
+  .en { display: none; }
+  .src { color: var(--ink-4, #7C7360); font-size: .7em; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 22px; letter-spacing: .22em; color: var(--ink-3, #9A917C); }
+</style>
+</head>
+<body>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="echo">__ECHO__</div>
+  <div class="rows">__ROWS__</div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

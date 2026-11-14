@@ -1,0 +1,14 @@
+{
+  "note": "创作评测的固定真实案子（4 图文 + 4 视频，都带原文脚本）。改这里等于换尺：历史结果要全部重跑才可比。留出切分按 id 散列，不随运行顺序变；开发集用来调配置，留出集只在定稿后验一次，防过拟合。",
+  "holdoutRatio": 0.3,
+  "cases": [
+    { "id": "xhs-life-organize", "label": "一晚上整理自己的人生", "file": "content/Inbox/爆款采集/xiaohongshu/68d0029b0000000013028db8.md", "form": "image" },
+    { "id": "xhs-money-skill", "label": "花点时间练一身赚钱的本事", "file": "content/Inbox/爆款采集/xiaohongshu/694e35cf000000001e025381.md", "form": "image" },
+    { "id": "xhs-bored-life", "label": "生活无聊怎么办", "file": "content/Inbox/爆款采集/xiaohongshu/6a4e4eaf0000000016025810.md", "form": "image" },
+    { "id": "xhs-life-value", "label": "一个小时之后我找到了人生价值", "file": "content/Inbox/爆款采集/xiaohongshu/6a584c5a000000001002835c.md", "form": "image" },
+    { "id": "dy-economics", "label": "20分钟硬核拆解《经济学原理》", "file": "content/Inbox/爆款采集/douyin/7660663548414151946.md", "form": "video" },
+    { "id": "dy-brain-rot", "label": "别把脑子刷废", "file": "content/Inbox/爆款采集/douyin/7663880554709896443.md", "form": "video" },
+    { "id": "dy-awakening", "label": "人一旦觉醒，命运就开始反转", "file": "content/Inbox/爆款采集/douyin/7676913455596604722.md", "form": "video" },
+    { "id": "dy-body-entry", "label": "有野心却重度拖延：身体入场", "file": "content/Inbox/爆款采集/douyin/7669692425359359667.md", "form": "video" }
+  ]
+}

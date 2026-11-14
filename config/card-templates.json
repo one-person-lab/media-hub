@@ -1,0 +1,1200 @@
+{
+  "_说明": "模板库：全部来自 Canva 可画的小红书模板（canva.cn/rednote/templates/posts 及其搜索），kind=reference 表示只有封面参考图，选中后按这张图复刻成可生成版式。cover 是本地副本，source.url 是原页。",
+  "_来源": "https://www.canva.cn/rednote/templates/posts/",
+  "default": "n-view",
+  "maxActive": 60,
+  "templates": [
+    {
+      "key": "cv-eaguy7anz6g",
+      "label": "蓝油画 · 文案",
+      "contentType": "view",
+      "style": "creative",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGuy7aNZ6g",
+        "name": "蓝色油画风文案分享小红书封面",
+        "url": "https://www.canva.cn/templates/EAGuy7aNZ6g/"
+      },
+      "cover": "cards/_canva/cv-eaguy7anz6g.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 1
+    },
+    {
+      "key": "cv-eahy0xahrfg",
+      "label": "黑白灰 · 金句",
+      "contentType": "view",
+      "style": "bw",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHY0XAHrfg",
+        "name": "黑白灰高级简约风金句摘抄文案分享小红书笔记",
+        "url": "https://www.canva.cn/templates/EAHY0XAHrfg/"
+      },
+      "cover": "cards/_canva/cv-eahy0xahrfg.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 2
+    },
+    {
+      "key": "cv-eaf9heyjhho",
+      "label": "米白拼贴 · 文案",
+      "contentType": "view",
+      "style": "creative",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAF9HeYjHHo",
+        "name": "米白色图文拼贴文案分享小红书封面",
+        "url": "https://www.canva.cn/templates/EAF9HeYjHHo/"
+      },
+      "cover": "cards/_canva/cv-eaf9heyjhho.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 3
+    },
+    {
+      "key": "cv-eahramj3pao",
+      "label": "黑灰报纸 · 治愈",
+      "contentType": "view",
+      "style": "retro",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHRaMj3PAo",
+        "name": "黑灰色文艺报纸风治愈文案小红书封面",
+        "url": "https://www.canva.cn/templates/EAHRaMj3PAo/"
+      },
+      "cover": "cards/_canva/cv-eahramj3pao.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 4
+    },
+    {
+      "key": "cv-eagmcjrybak",
+      "label": "灰褐简约 · 文案",
+      "contentType": "view",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGMCJRyBAk",
+        "name": "白灰褐色简约文案分享小红书封面",
+        "url": "https://www.canva.cn/templates/EAGMCJRyBAk/"
+      },
+      "cover": "cards/_canva/cv-eagmcjrybak.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 5
+    },
+    {
+      "key": "cv-eahqqftm8to",
+      "label": "红极简 · 语录",
+      "contentType": "view",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQqftM8to",
+        "name": "红色极简风治愈语录文案分享小红书封面",
+        "url": "https://www.canva.cn/templates/EAHQqftM8to/"
+      },
+      "cover": "cards/_canva/cv-eahqqftm8to.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 6
+    },
+    {
+      "key": "cv-eagoksj-aae",
+      "label": "灰蓝插画 · FIRE 计划",
+      "contentType": "knowledge",
+      "style": "handdrawn",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGOKSJ-aAE",
+        "name": "灰蓝色简约插画风躺平FIRE计划知识科普小红书详情页",
+        "url": "https://www.canva.cn/templates/EAGOKSJ-aAE/"
+      },
+      "cover": "cards/_canva/cv-eagoksj-aae.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 7
+    },
+    {
+      "key": "cv-eahir3hbufy",
+      "label": "蓝色简约 · 口腔科普",
+      "contentType": "knowledge",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHIr3hBUFY",
+        "name": "蓝色简约风口腔科普知识小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHIr3hBUFY/"
+      },
+      "cover": "cards/_canva/cv-eahir3hbufy.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 8
+    },
+    {
+      "key": "cv-eag_4bunnlq",
+      "label": "蓝色文字 · 备考知识",
+      "contentType": "knowledge",
+      "style": "headline",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAG_4BUnNLQ",
+        "name": "蓝色文字风备考知识科普小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAG_4BUnNLQ/"
+      },
+      "cover": "cards/_canva/cv-eag_4bunnlq.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 9
+    },
+    {
+      "key": "cv-eahsvxmp_ii",
+      "label": "蓝白文字 · 医疗科普",
+      "contentType": "knowledge",
+      "style": "headline",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHSvXmp_iI",
+        "name": "蓝白色简约文字风医疗知识科普小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHSvXmp_iI/"
+      },
+      "cover": "cards/_canva/cv-eahsvxmp_ii.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 10
+    },
+    {
+      "key": "cv-eagfwgmgo-w",
+      "label": "蓝白简约 · 理财知识",
+      "contentType": "knowledge",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGFWgMGo-w",
+        "name": "蓝白色简约金融理财知识分享小红书详情页",
+        "url": "https://www.canva.cn/templates/EAGFWgMGo-w/"
+      },
+      "cover": "cards/_canva/cv-eagfwgmgo-w.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 11
+    },
+    {
+      "key": "cv-eag7vygevkc",
+      "label": "黑白现代 · 知识科普",
+      "contentType": "knowledge",
+      "style": "bw",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAG7vyGeVkc",
+        "name": "黑白色现代简约风格知识科普小红书全屏图",
+        "url": "https://www.canva.cn/templates/EAG7vyGeVkc/"
+      },
+      "cover": "cards/_canva/cv-eag7vygevkc.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 12
+    },
+    {
+      "key": "cv-eag5uix-hni",
+      "label": "橙色备忘录 · 考研攻略",
+      "contentType": "tutorial",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAG5UIx-hNI",
+        "name": "橙色简约风备忘录考研攻略教育培训小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAG5UIx-hNI/"
+      },
+      "cover": "cards/_canva/cv-eag5uix-hni.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 13
+    },
+    {
+      "key": "cv-eagsde2v-gu",
+      "label": "蓝绿拼贴 · 城市攻略",
+      "contentType": "tutorial",
+      "style": "creative",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGsde2v-GU",
+        "name": "蓝绿色拼贴风上海旅游攻略小红书封面",
+        "url": "https://www.canva.cn/templates/EAGsde2v-GU/"
+      },
+      "cover": "cards/_canva/cv-eagsde2v-gu.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 14
+    },
+    {
+      "key": "cv-eahfyj4is-e",
+      "label": "绿色简约 · 季节攻略",
+      "contentType": "tutorial",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHFyj4IS-E",
+        "name": "绿色简约春季旅游攻略多页小红书",
+        "url": "https://www.canva.cn/templates/EAHFyj4IS-E/"
+      },
+      "cover": "cards/_canva/cv-eahfyj4is-e.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 15
+    },
+    {
+      "key": "cv-eahqx7itjsc",
+      "label": "红白文字 · 攻略",
+      "contentType": "tutorial",
+      "style": "headline",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQx7ITJSc",
+        "name": "红白色文字风攻略指南小红书内页",
+        "url": "https://www.canva.cn/templates/EAHQx7ITJSc/"
+      },
+      "cover": "cards/_canva/cv-eahqx7itjsc.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 16
+    },
+    {
+      "key": "cv-eag79plszh8",
+      "label": "蓝色插画 · AI 教程",
+      "contentType": "tutorial",
+      "style": "handdrawn",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAG79pLszH8",
+        "name": "蓝色插画风AI实用教程多页小红书",
+        "url": "https://www.canva.cn/templates/EAG79pLszH8/"
+      },
+      "cover": "cards/_canva/cv-eag79plszh8.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 17
+    },
+    {
+      "key": "cv-eahewk7tycg",
+      "label": "绿色简约 · 剪辑教程",
+      "contentType": "tutorial",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHEwK7tYCg",
+        "name": "绿色简约风剪辑教程小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHEwK7tYCg/"
+      },
+      "cover": "cards/_canva/cv-eahewk7tycg.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 18
+    },
+    {
+      "key": "cv-eahdj_d8oec",
+      "label": "棕色复古 · 作品集",
+      "contentType": "listicle",
+      "style": "retro",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHDJ_d8oEc",
+        "name": "棕色复古拼贴风作品展示多页小红书",
+        "url": "https://www.canva.cn/templates/EAHDJ_d8oEc/"
+      },
+      "cover": "cards/_canva/cv-eahdj_d8oec.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 19
+    },
+    {
+      "key": "cv-eahsu2pelzk",
+      "label": "米白清新 · 礼品清单",
+      "contentType": "listicle",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHSU2PElZk",
+        "name": "米白色清新风礼品推荐清单小红书封面",
+        "url": "https://www.canva.cn/templates/EAHSU2PElZk/"
+      },
+      "cover": "cards/_canva/cv-eahsu2pelzk.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 20
+    },
+    {
+      "key": "cv-eahdo0aquwa",
+      "label": "黑色高级 · 作品集",
+      "contentType": "listicle",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHDo0aQuwA",
+        "name": "黑色简约高级风作品展示多页小红书",
+        "url": "https://www.canva.cn/templates/EAHDo0aQuwA/"
+      },
+      "cover": "cards/_canva/cv-eahdo0aquwa.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 21
+    },
+    {
+      "key": "cv-eahqwbkv3q8",
+      "label": "米白简约 · 好物合集",
+      "contentType": "listicle",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQWbkV3q8",
+        "name": "米白色简约风浴室好物合集小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHQWbkV3q8/"
+      },
+      "cover": "cards/_canva/cv-eahqwbkv3q8.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 22
+    },
+    {
+      "key": "cv-eahqqmx9dms",
+      "label": "米棕简约 · 改造清单",
+      "contentType": "listicle",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQQmx9Dms",
+        "name": "米棕色简约风租房改造清单小红书内页",
+        "url": "https://www.canva.cn/templates/EAHQQmx9Dms/"
+      },
+      "cover": "cards/_canva/cv-eahqqmx9dms.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 23
+    },
+    {
+      "key": "cv-eahgvxb27tw",
+      "label": "黄色文字 · 旅行清单",
+      "contentType": "listicle",
+      "style": "headline",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHGVxb27Tw",
+        "name": "黄色文字风旅游清单小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHGVxb27Tw/"
+      },
+      "cover": "cards/_canva/cv-eahgvxb27tw.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 24
+    },
+    {
+      "key": "cv-eahpciu6h9w",
+      "label": "紫白表格 · 选购对比",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHPcIu6h9w",
+        "name": "紫白色表格风奶瓶选购对比小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHPcIu6h9w/"
+      },
+      "cover": "cards/_canva/cv-eahpciu6h9w.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 25
+    },
+    {
+      "key": "cv-eahqgrggl5u",
+      "label": "黄灰简约 · 对比测评",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQgrggL5U",
+        "name": "黄灰色简约风猫粮对比测评小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHQgrggL5U/"
+      },
+      "cover": "cards/_canva/cv-eahqgrggl5u.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 26
+    },
+    {
+      "key": "cv-eahetnzq_m8",
+      "label": "蓝色表格 · 对比测评",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHETNZq_m8",
+        "name": "蓝色表格纸尿裤对比测评小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHETNZq_m8/"
+      },
+      "cover": "cards/_canva/cv-eahetnzq_m8.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 27
+    },
+    {
+      "key": "cv-eahgtofygtm",
+      "label": "黑灰现代 · 单品测评",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHGtOfygTM",
+        "name": "黑灰色现代风手机测评对比小红书封面",
+        "url": "https://www.canva.cn/templates/EAHGtOfygTM/"
+      },
+      "cover": "cards/_canva/cv-eahgtofygtm.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 28
+    },
+    {
+      "key": "cv-eagdampsak8",
+      "label": "灰白简约 · 红黑榜",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGdAMpSaK8",
+        "name": "灰白色现代简约装修红黑榜小红书封面",
+        "url": "https://www.canva.cn/templates/EAGdAMpSaK8/"
+      },
+      "cover": "cards/_canva/cv-eagdampsak8.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 29
+    },
+    {
+      "key": "cv-eahqig-bia0",
+      "label": "米白简约 · 开箱测评",
+      "contentType": "review",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQiG-bIa0",
+        "name": "米白色简约风家电测评开箱小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHQiG-bIa0/"
+      },
+      "cover": "cards/_canva/cv-eahqig-bia0.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 30
+    },
+    {
+      "key": "cv-eahqelr59zu",
+      "label": "米白简约 · 厨房好物",
+      "contentType": "recommend",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQElR59ZU",
+        "name": "米白色简约风厨房好物分享小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHQElR59ZU/"
+      },
+      "cover": "cards/_canva/cv-eahqelr59zu.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 31
+    },
+    {
+      "key": "cv-eahqrlzrfnk",
+      "label": "米黄简约 · 居家好物",
+      "contentType": "recommend",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQRLZrfnk",
+        "name": "米黄色简约风居家好物小红书内页",
+        "url": "https://www.canva.cn/templates/EAHQRLZrfnk/"
+      },
+      "cover": "cards/_canva/cv-eahqrlzrfnk.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 32
+    },
+    {
+      "key": "cv-eahsilfbowu",
+      "label": "棕色时尚 · 家居推荐",
+      "contentType": "recommend",
+      "style": "fashion",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHSiLfBoWU",
+        "name": "棕色时尚图文风家居好物推荐小红书封面",
+        "url": "https://www.canva.cn/templates/EAHSiLfBoWU/"
+      },
+      "cover": "cards/_canva/cv-eahsilfbowu.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 33
+    },
+    {
+      "key": "cv-eahyblo3vgs",
+      "label": "灰白 3D · 家居生活",
+      "contentType": "recommend",
+      "style": "creative",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHYblO3Vgs",
+        "name": "灰白色高级3D风家居生活小红书帖子",
+        "url": "https://www.canva.cn/templates/EAHYblO3Vgs/"
+      },
+      "cover": "cards/_canva/cv-eahyblo3vgs.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 34
+    },
+    {
+      "key": "cv-eahqsseciea",
+      "label": "棕色照片 · 厨房好物",
+      "contentType": "recommend",
+      "style": "photo",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHQSSECIeA",
+        "name": "棕色照片风厨房好物小红书内页",
+        "url": "https://www.canva.cn/templates/EAHQSSECIeA/"
+      },
+      "cover": "cards/_canva/cv-eahqsseciea.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 35
+    },
+    {
+      "key": "cv-eahnmefv2hy",
+      "label": "米白拼图 · 家居好物",
+      "contentType": "recommend",
+      "style": "creative",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHNMEfv2hY",
+        "name": "米白色现代简约家居好物拼图小红书封面",
+        "url": "https://www.canva.cn/templates/EAHNMEfv2hY/"
+      },
+      "cover": "cards/_canva/cv-eahnmefv2hy.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 36
+    },
+    {
+      "key": "cv-eahumjl4lhg",
+      "label": "灰黑杂志 · 职场故事",
+      "contentType": "story",
+      "style": "fashion",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHUMJL4LHg",
+        "name": "灰黑色时尚杂志风职场女性故事小红书封面",
+        "url": "https://www.canva.cn/templates/EAHUMJL4LHg/"
+      },
+      "cover": "cards/_canva/cv-eahumjl4lhg.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 37
+    },
+    {
+      "key": "cv-eahn8cxtq0w",
+      "label": "绿色文艺 · 生活记录",
+      "contentType": "story",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHN8cXTq0w",
+        "name": "绿色文艺风治愈系生活记录小红书Plog",
+        "url": "https://www.canva.cn/templates/EAHN8cXTq0w/"
+      },
+      "cover": "cards/_canva/cv-eahn8cxtq0w.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 38
+    },
+    {
+      "key": "cv-eagqnuadnte",
+      "label": "灰褐高级 · 生活记录",
+      "contentType": "story",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGQnuaDNTE",
+        "name": "灰褐色高级感生活记录小红书Plog",
+        "url": "https://www.canva.cn/templates/EAGQnuaDNTE/"
+      },
+      "cover": "cards/_canva/cv-eagqnuadnte.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 39
+    },
+    {
+      "key": "cv-eagplonl-3k",
+      "label": "卡其高级 · 生活记录",
+      "contentType": "story",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGPlOnL-3k",
+        "name": "卡其色高级感生活记录小红书Plog",
+        "url": "https://www.canva.cn/templates/EAGPlOnL-3k/"
+      },
+      "cover": "cards/_canva/cv-eagplonl-3k.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 40
+    },
+    {
+      "key": "cv-eagplanj3ps",
+      "label": "红褐秋天 · 生活记录",
+      "contentType": "story",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGPlANj3ps",
+        "name": "红褐色文艺秋天生活记录小红书Plog",
+        "url": "https://www.canva.cn/templates/EAGPlANj3ps/"
+      },
+      "cover": "cards/_canva/cv-eagplanj3ps.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 41
+    },
+    {
+      "key": "cv-eagyajj3pxw",
+      "label": "卡其温馨 · 宅家记录",
+      "contentType": "story",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAGyaJj3pxw",
+        "name": "卡其色温馨治愈宅家记录小红书Plog",
+        "url": "https://www.canva.cn/templates/EAGyaJj3pxw/"
+      },
+      "cover": "cards/_canva/cv-eagyajj3pxw.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 42
+    },
+    {
+      "key": "cv-eahvgys4enq",
+      "label": "米白简约 · 错题复盘",
+      "contentType": "data",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHVgyS4eNQ",
+        "name": "米白色简约风错题复盘小红书笔记",
+        "url": "https://www.canva.cn/templates/EAHVgyS4eNQ/"
+      },
+      "cover": "cards/_canva/cv-eahvgys4enq.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 43
+    },
+    {
+      "key": "cv-eag8mucqnc0",
+      "label": "蓝白文字 · 备考复盘",
+      "contentType": "data",
+      "style": "headline",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAG8MucqNc0",
+        "name": "蓝白色简约文字省考教育小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAG8MucqNc0/"
+      },
+      "cover": "cards/_canva/cv-eag8mucqnc0.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 44
+    },
+    {
+      "key": "cv-eahzl3mmmpu",
+      "label": "蓝白插画 · 复盘干货",
+      "contentType": "data",
+      "style": "handdrawn",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHZL3mmMPU",
+        "name": "蓝白插画风考研复盘求职干货小红书封面",
+        "url": "https://www.canva.cn/templates/EAHZL3mmMPU/"
+      },
+      "cover": "cards/_canva/cv-eahzl3mmmpu.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 45
+    },
+    {
+      "key": "cv-eahvg9ojblu",
+      "label": "米白手绘 · 每日复盘",
+      "contentType": "data",
+      "style": "handdrawn",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHVg9ojbLU",
+        "name": "米白色手绘风每日复盘小红书帖子",
+        "url": "https://www.canva.cn/templates/EAHVg9ojbLU/"
+      },
+      "cover": "cards/_canva/cv-eahvg9ojblu.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 46
+    },
+    {
+      "key": "cv-eahmy9bj7zq",
+      "label": "棕色复古 · 运营复盘",
+      "contentType": "data",
+      "style": "retro",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHMy9BJ7ZQ",
+        "name": "棕色复古风自媒体运营小红书图文内页",
+        "url": "https://www.canva.cn/templates/EAHMy9BJ7ZQ/"
+      },
+      "cover": "cards/_canva/cv-eahmy9bj7zq.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 47
+    },
+    {
+      "key": "cv-eahi2ct_cqy",
+      "label": "黄粉可视化 · 四象限",
+      "contentType": "data",
+      "style": "minimal",
+      "kind": "reference",
+      "source": {
+        "site": "canva",
+        "id": "EAHI2cT_CQY",
+        "name": "黄粉色可视化情绪管理四象限小红书封面",
+        "url": "https://www.canva.cn/templates/EAHI2cT_CQY/"
+      },
+      "cover": "cards/_canva/cv-eahi2ct_cqy.jpg",
+      "pages": 1,
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "status": "active",
+      "order": 48
+    },
+    {
+      "key": "n-view",
+      "label": "观点表达·细线",
+      "contentType": "view",
+      "theme": "ivory-line",
+      "layouts": {
+        "cover": "rule-serif",
+        "body": "points",
+        "closing": "frame-quote"
+      },
+      "shape": [
+        "观点"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 6,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 49,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-knowledge",
+      "label": "知识科普·编号",
+      "contentType": "knowledge",
+      "theme": "mist-line",
+      "layouts": {
+        "cover": "cover",
+        "body": "items",
+        "closing": "closing"
+      },
+      "shape": [
+        "知识"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 7,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 50,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-tutorial",
+      "label": "教程攻略·色场",
+      "contentType": "tutorial",
+      "theme": "cool-print",
+      "layouts": {
+        "cover": "block-cover",
+        "body": "steps",
+        "closing": "arrow-strip"
+      },
+      "shape": [
+        "步骤"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 7,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 51,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-listicle",
+      "label": "清单合集·目录",
+      "contentType": "listicle",
+      "theme": "old-paper",
+      "layouts": {
+        "cover": "toc-grid",
+        "body": "checklist-mark",
+        "closing": "closing-strip"
+      },
+      "shape": [
+        "清单"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 6,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 52,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-review",
+      "label": "测评对比·表格",
+      "contentType": "review",
+      "theme": "mono-hard",
+      "layouts": {
+        "cover": "compare-table",
+        "body": "split",
+        "closing": "closing"
+      },
+      "shape": [
+        "测评"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 6,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 53,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-recommend",
+      "label": "种草推荐·插画",
+      "contentType": "recommend",
+      "theme": "mag-editorial",
+      "layouts": {
+        "cover": "illustrated-cover",
+        "body": "tile-mosaic",
+        "closing": "closing-strip"
+      },
+      "shape": [
+        "种草"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 6,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 54,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-story",
+      "label": "故事经历·备忘录",
+      "contentType": "story",
+      "theme": "charcoal-luxe",
+      "layouts": {
+        "cover": "note-shot",
+        "body": "story-beat",
+        "closing": "closing-strip"
+      },
+      "shape": [
+        "故事"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 7,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 55,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    },
+    {
+      "key": "n-data",
+      "label": "案例数据·图表",
+      "contentType": "data",
+      "theme": "old-paper",
+      "layouts": {
+        "cover": "cover",
+        "body": "stat-poster",
+        "closing": "insight"
+      },
+      "shape": [
+        "数据"
+      ],
+      "kind": "native",
+      "intents": [
+        "value"
+      ],
+      "pages": 6,
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "mp",
+        "kuaishou"
+      ],
+      "status": "active",
+      "order": 56,
+      "pick": "自己写的版式，换皮不换结构：适合直接套文案出图。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "signupGrant": 100,
+  "dailyGrant": 20,
+  "packValidDays": 180,
+  "expiringSoonDays": 7,
+  "ledgerLimit": 300,
+  "scenes": {
+    "chat": { "label": "AI 对话", "cost": 2 },
+    "create": { "label": "图文创作", "cost": 30 },
+    "video": { "label": "视频创作", "cost": 50 },
+    "teardown": { "label": "爆款拆解", "cost": 5 },
+    "gate": { "label": "选题自检", "cost": 2 },
+    "clone": { "label": "一键同款", "cost": 8 },
+    "refine": { "label": "优化改稿", "cost": 5 },
+    "review": { "label": "复盘预答", "cost": 3 },
+    "vision": { "label": "图片理解", "cost": 1 },
+    "image": { "label": "图片生成", "cost": 4 }
+  },
+  "plans": [
+    { "id": "standard", "name": "标准版", "monthlyPrice": 59, "yearlyPrice": 599, "monthlyCredits": 2000 },
+    { "id": "advanced", "name": "高级版", "monthlyPrice": 199, "yearlyPrice": 1999, "monthlyCredits": 8000 },
+    { "id": "supreme", "name": "至尊版", "monthlyPrice": 499, "yearlyPrice": 4999, "monthlyCredits": 24000 }
+  ],
+  "packs": [
+    { "id": "pack-1000", "credits": 1000, "price": 10 },
+    { "id": "pack-3500", "credits": 3500, "price": 30 },
+    { "id": "pack-13000", "credits": 13000, "price": 100 }
+  ]
+}
