@@ -1,0 +1,22 @@
+export default {
+  intentModal: {
+    dialogLabel: '内容目标',
+    title: '内容目标',
+    close: '关闭',
+    closeEsc: '关闭（Esc）',
+    brandQuestion: '是否提及品牌',
+    brandLabel: '品牌',
+    brandNone: '不指定',
+    noProducts: '还没有品牌',
+    pagesTitle: '在哪些页面提到品牌',
+    pagesSelected: '已选第 {pages} 页',
+    pagesNone: '还没选',
+    pageAria: '第 {n} 页 · {layout}',
+    needOnePage: '至少选一页',
+    unknownLayout: '未识别的版式',
+    save: '保存并重新生成',
+    intentValue: '不提品牌',
+    intentMixed: '部分页面提品牌',
+    intentPromo: '整篇讲品牌',
+  },
+}

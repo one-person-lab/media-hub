@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; background: var(--page, #FAF6EA); }
+  body {
+    color: var(--ink, #171717);
+    font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+    overflow: hidden;
+  }
+  .page { position: relative; width: 1242px; height: 1656px; background: var(--page, #FAF6EA); }
+  .wrap { position: relative; padding: 84px 96px 0; min-height: 1480px; }
+
+  /* 章节题（可选）：小号大写字距，陶土橙 */
+  .kicker {
+    font-family: "Libre Baskerville", "Baskerville", "Georgia", serif;
+    font-size: 26px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent, #B95524);
+    margin-bottom: 20px;
+  }
+  .kicker:empty { display: none; }
+
+  /* 中文标题：宋体 Heavy；hot 行=强调标题，走陶土橙 */
+  .title { margin-bottom: 22px; }
+  .title .ln { display: block; }
+  .title b {
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: var(--ink, #171717);
+  }
+  .title b.hot { color: var(--accent, #B95524); }
+  .title:empty { display: none; }
+  .title b.pale { background: var(--surface-2, #EFE7D3); padding: 2px 14px; }
+
+  /* 英文标题：衬线、灰阶次要色 */
+  .entitle {
+    font-family: "Libre Baskerville", "Baskerville", "Georgia", serif;
+    font-size: 29px;
+    font-style: italic;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    color: var(--ink-2, #635C51);
+    margin-bottom: 44px;
+  }
+  .entitle .ln { display: block; }
+  .entitle:empty { display: none; }
+  .title:empty + .entitle { margin-top: 0; }
+
+  /* 多组中英文正文：中文宋体 Medium 在上、英文衬线在下，细线分段 */
+  .item { padding-bottom: 38px; }
+  .item + .item { padding-top: 38px; border-top: 1px solid var(--rule, #171717); }
+  .item .zh {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.85;
+    text-align: justify;
+    color: var(--ink, #171717);
+  }
+  .item .zh .em { font-weight: 700; }
+  .item .src { font-size: .72em; color: var(--ink-4, #7A715C); }
+  .item .en {
+    margin-top: 16px;
+    font-family: "Libre Baskerville", "Baskerville", "Georgia", serif;
+    font-size: 27px;
+    line-height: 1.68;
+    color: var(--ink-2, #635C51);
+  }
+  .item .en .em { font-weight: 700; color: var(--ink-2b, #3A352C); }
+
+  /* 品牌 IP 装饰（可选）：右下角小图，不抢正文 */
+  .deco { position: absolute; right: 96px; bottom: 150px; width: 190px; }
+  .deco img { width: 100%; display: block; }
+  .deco img[src=""] { display: none; }
+  .deco:has(img[src=""]) { display: block; }
+  .deco:not(:has(img[src]:not([src=""]))) { display: none; }
+
+  /* 页脚固定对齐：左署名、右页码 */
+  .foot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule, #171717);
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--ink-3, #948A79);
+  }
+  .foot .no { font-family: "Libre Baskerville", "Baskerville", "Georgia", serif; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wrap">
+    <div class="kicker">__KICKER__</div>
+    <div class="title">__TITLE__</div>
+    <div class="entitle">__TITLEEN__</div>
+    __ROWS__
+    <div class="deco"><img src="__IMG2__" alt=""></div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span class="no">__PAGENO__</span></div>
+</div>
+</body>
+</html>

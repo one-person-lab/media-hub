@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #17130E);
+    color: var(--ink, #FFF6E6);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .wrap { flex: 1; padding: 112px 96px 168px; display: flex; flex-direction: column; }
+
+  .head { display: flex; align-items: baseline; gap: 20px; }
+  .head .k { font-size: 50px; font-weight: 900; letter-spacing: 1px; color: #FFD84D; }
+  .head .sub { font-size: 28px; color: rgba(255, 246, 230, .55); letter-spacing: .06em; }
+
+  .list {
+    flex: 1;
+    margin-top: 54px;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+    counter-reset: q __START__;
+  }
+  .item {
+    position: relative;
+    background: #FFF6E6;
+    color: #17130E;
+    border-radius: 22px;
+    padding: 40px 46px 40px 132px;
+    margin-bottom: 0;
+    transform: rotate(-0.7deg);
+    box-shadow: 0 10px 0 rgba(0, 0, 0, .28);
+  }
+  .item:nth-child(2n) { transform: rotate(0.6deg); }
+  .item::before {
+    counter-increment: q;
+    content: counter(q, decimal-leading-zero);
+    position: absolute; left: 40px; top: 34px;
+    font-size: 54px; font-weight: 900;
+    color: #E4502A;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .item .zh {
+    font-size: __ZH__;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.5px;
+  }
+  .item .en:empty { display: none; }
+
+  .echo:empty { display: none; }
+  .echo {
+    margin-top: 62px;
+    font-family: "Hannotate SC", "Kaiti SC", var(--font, sans-serif);
+    font-size: 46px;
+    line-height: 1.5;
+    color: rgba(255, 246, 230, .82);
+  }
+
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 66px;
+    display: flex; justify-content: space-between;
+    font-size: 26px; color: rgba(255, 246, 230, .38);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head"><span class="k">__KICKER__</span><span class="sub">__TAG__</span></div>
+    <div class="list">__ROWS__</div>
+    <div class="echo">__ECHO__</div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

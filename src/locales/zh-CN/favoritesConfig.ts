@@ -1,0 +1,22 @@
+export default {
+  favoritesConfig: {
+    dialogLabel: '采集配置',
+    title: '采集配置',
+    close: '关闭',
+    closeEsc: '关闭（Esc）',
+    loading: '读取中…',
+    platforms: '平台',
+    albums: '收藏专辑',
+    removeAlbum: '删除这个专辑',
+    noAlbums: '还没有专辑名',
+    namePlaceholder: '回车添加',
+    add: '添加',
+    saving: '保存中…',
+    save: '保存',
+    saved: '已保存',
+    errRead: '配置读取失败',
+    errReadShort: '读取失败',
+    errSave: '保存失败，请重试',
+    errSaveShort: '保存失败',
+  },
+}

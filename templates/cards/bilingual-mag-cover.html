@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; background: var(--page, #FAF6EA); }
+  body {
+    color: var(--ink, #171717);
+    font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+    overflow: hidden;
+  }
+  .page { position: relative; width: 1242px; height: 1656px; background: var(--page, #FAF6EA); }
+
+  /* 顶部通栏插画：约占全页 42%，配图按主题每次另配 */
+  .art { width: 1242px; height: 695px; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .art img[src=""] { display: none; }
+  .art:has(img[src=""]) { background: var(--surface-2, #EFE7D3); }
+  .art:not(:has(img[src]:not([src=""]))) { background: var(--surface-2, #EFE7D3); }
+
+  .body { padding: 72px 96px 0; text-align: center; }
+
+  /* 英文题：Libre Baskerville 衬线、加宽字距，压在中文题上面 */
+  .entitle {
+    font-family: "Libre Baskerville", "Baskerville", "Georgia", serif;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 3px;
+    color: var(--ink-2, #635C51);
+  }
+  .entitle .ln { display: block; }
+  .entitle:empty { display: none; }
+
+  /* 中文主标题：思源黑体 Heavy，唯一的重量位；hot 行=中文强调标题，走陶土橙 */
+  .title { margin-top: 30px; }
+  .title .ln { display: block; }
+  .title b {
+    display: inline-block;
+    font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: 2px;
+    color: var(--ink, #171717);
+  }
+  .title b.hot { color: var(--accent, #B95524); }
+  .title b.pale { background: var(--surface-2, #EFE7D3); padding: 2px 18px; }
+
+  /* 中文摘要：宋体 Medium，限宽居中 */
+  .sum-zh {
+    margin: 44px auto 0;
+    max-width: 920px;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.9;
+    color: var(--ink-2, #635C51);
+    text-align: justify;
+  }
+  .sum-zh .em { font-weight: 700; color: var(--ink, #171717); }
+  .sum-zh:empty { display: none; }
+
+  /* 英文摘要：衬线斜体感，灰阶次要色 */
+  .sum-en {
+    margin: 30px auto 0;
+    max-width: 860px;
+    font-family: "Libre Baskerville", "Baskerville", "Georgia", serif;
+    font-size: 27px;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--ink-3, #948A79);
+  }
+  .sum-en:empty { display: none; }
+
+  /* 页脚固定对齐：左署名、右页码 */
+  .foot {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    bottom: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule, #171717);
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--ink-3, #948A79);
+  }
+  .foot .no { font-family: "Libre Baskerville", "Baskerville", "Georgia", serif; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="art"><img src="__IMG__" alt=""></div>
+  <div class="body">
+    <div class="entitle">__TITLEEN__</div>
+    <div class="title">__TITLE__</div>
+    <div class="sum-zh">__ECHO__</div>
+    <div class="sum-en">__QUOTE_EN__</div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span class="no">__PAGENO__</span></div>
+</div>
+</body>
+</html>

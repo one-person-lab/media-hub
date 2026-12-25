@@ -1,0 +1,32 @@
+{
+  "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen3.8-flash",
+  "models": [
+    "qwen3.8-flash"
+  ],
+  "agent": {
+    "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic",
+    "model": "qwen3.8-flash",
+    "models": [
+      "qwen3.8-flash"
+    ],
+    "command": "claude",
+    "args": [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--dangerously-skip-permissions"
+    ]
+  },
+  "vision": {
+    "baseUrl": "",
+    "model": "",
+    "models": []
+  },
+  "image": {
+    "baseUrl": "",
+    "model": "",
+    "models": []
+  }
+}

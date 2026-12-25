@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1242px; height:1660px; overflow:hidden; }
+  body { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; color:var(--ink,#3b4a63); }
+  .page { position:relative; width:1242px; height:1660px; overflow:hidden; background:var(--page,#f4f3ee); }
+  .page::before {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(90,90,80,.022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(90,90,80,.018) 0 1px, transparent 1px 4px);
+    mix-blend-mode:multiply;
+  }
+  .page::after {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+    background:radial-gradient(circle at 14% 10%, rgba(255,255,255,.5), transparent 40%),
+               radial-gradient(circle at 88% 90%, rgba(120,116,96,.09), transparent 44%);
+  }
+  /* 右侧淡竖排「尼采」水印，纯装饰 */
+  .wm { position:absolute; right:60px; top:250px; writing-mode:vertical-rl; font-size:300px;
+        letter-spacing:40px; color:rgba(59,74,99,.055); z-index:1; font-weight:700; }
+  .sig { position:absolute; top:58px; right:66px; font-size:29px; letter-spacing:1px; color:#9aa0aa; z-index:8; }
+  .body { position:absolute; inset:0; z-index:3; }
+  .item { position:relative; width:100%; height:100%; }
+  .item .zh { position:absolute; left:96px; top:268px; right:96px;
+              font-size:__ZH__; line-height:1.55; letter-spacing:2px; white-space:pre-line; }
+  .item .en { position:absolute; left:100px; right:100px; bottom:236px;
+              font-family:Georgia,"Times New Roman",serif; font-size:__EN__;
+              line-height:1.5; letter-spacing:.3px; color:#46536a; text-align:justify; }
+  .by { position:absolute; right:120px; top:740px; font-size:48px; color:#5b6879; letter-spacing:5px; z-index:4; }
+  .tags { position:absolute; left:96px; bottom:60px; z-index:8; font-size:29px; letter-spacing:2px; color:#9aa0aa; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wm">尼采</div>
+  <div class="sig">__BRAND__</div>
+  <div class="body">__ROWS__</div>
+  <div class="by">—— 尼采</div>
+  <div class="tags">__TAG__</div>
+</div>
+</body>
+</html>

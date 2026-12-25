@@ -1,0 +1,730 @@
+{
+  "_说明": "视频封面模板库：一条 = 一张 Canva 可画小红书的视频封面参考图 + 它属于哪一类题材。只收 3:4 竖版——我们五个平台的封面位都是竖版，16:9 那一池在 Canva 上几乎全是影视与明星，与这十类对不上。选中后按这张图复刻成我们自己的版式，不复用对方的图层。",
+  "_来源": "https://www.canva.cn/video-covers/templates/",
+  "_分类": "题材编号与 scripts/video-genres.mjs 的 10 类一一对应，和视频模板同一根轴",
+  "platforms": [
+    {
+      "key": "xiaohongshu",
+      "label": "小红书"
+    },
+    {
+      "key": "douyin",
+      "label": "抖音"
+    },
+    {
+      "key": "sph",
+      "label": "视频号"
+    },
+    {
+      "key": "kuaishou",
+      "label": "快手"
+    }
+  ],
+  "ratio": "3:4",
+  "covers": [
+    {
+      "key": "vc-eag8jlposy0",
+      "label": "黑白人像 · 经验分享",
+      "genre": "01",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag8jlposy0.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG8JlPoSy0",
+        "name": "棕色简约风爆款封面经验分享视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAG8JlPoSy0/"
+      },
+      "pick": "白底黑字压三行大字，人像只占一角；一条经验想被当成判断看时用它",
+      "status": "active",
+      "order": 1
+    },
+    {
+      "key": "vc-eahv7y08tt4",
+      "label": "深蓝人像 · 新手做号",
+      "genre": "01",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahv7y08tt4.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHV7Y08tT4",
+        "name": "棕绿色简约风爆款封面经验分享视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAHV7Y08tT4/"
+      },
+      "pick": "人像靠右、正文用「怎么做 / 避开什么」两段排；适合方法论但不想写成说明书",
+      "status": "active",
+      "order": 2
+    },
+    {
+      "key": "vc-eahsy9jbvaq",
+      "label": "亮色人像 · 涨粉拆解",
+      "genre": "01",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahsy9jbvaq.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHSy9JbvAQ",
+        "name": "黄白色人物风自媒体博主运营视频封面",
+        "url": "https://www.canva.cn/templates/EAHSy9JbvAQ/"
+      },
+      "pick": "左边人像右边三条卖点，卖点用短横线不用勾选框；信息多但不吵",
+      "status": "active",
+      "order": 3
+    },
+    {
+      "key": "vc-eahm0nzupm0",
+      "label": "暗调街景 · 副业清单",
+      "genre": "01",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahm0nzupm0.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHM0NzupM0",
+        "name": "黑绿色科技风副业指南视频号视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAHM0NzupM0/"
+      },
+      "pick": "整张压暗、标题只亮一处，脚注放三条能数出来的结果；适合数字型干货",
+      "status": "active",
+      "order": 4
+    },
+    {
+      "key": "vc-eagsgpt6cvc",
+      "label": "橙块人像 · 崩溃瞬间",
+      "genre": "02",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eagsgpt6cvc.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGSGpT6Cvc",
+        "name": "蓝橙色创意拼贴打工人小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAGSGpT6Cvc/"
+      },
+      "pick": "照片撕边拼贴 + 一句情绪大字；讲现象不讲结论，读者自己接话",
+      "status": "active",
+      "order": 5
+    },
+    {
+      "key": "vc-eahelkoityc",
+      "label": "红底人像 · 反画饼",
+      "genre": "02",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahelkoityc.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHElkoiTyc",
+        "name": "棕黄色人物风职场赛道抖音爆款封面",
+        "url": "https://www.canva.cn/templates/EAHElkoiTyc/"
+      },
+      "pick": "白底人像 + 一个反问当标题，下面只留一行小字兜底；适合唱反调",
+      "status": "active",
+      "order": 6
+    },
+    {
+      "key": "vc-eag1dcdy7w4",
+      "label": "金调人像 · 理财之道",
+      "genre": "03",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag1dcdy7w4.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG1dcdy7w4",
+        "name": "黑金色现代简约风格经验分享抖音视频封面",
+        "url": "https://www.canva.cn/templates/EAG1dcdy7w4/"
+      },
+      "pick": "人物半身 + 主题词压在下方，金色只给关键词；概念解释类最稳的一版",
+      "status": "active",
+      "order": 7
+    },
+    {
+      "key": "vc-eag84b3qgpc",
+      "label": "蓝底人像 · 社保新规",
+      "genre": "03",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag84b3qgpc.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG84B3qgpc",
+        "name": "蓝色卡通涂鸦插画社保知识科普分享视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAG84B3qgpc/"
+      },
+      "pick": "标题写「解读」而不是「通知」，右上角留一个小标签放适用范围",
+      "status": "active",
+      "order": 8
+    },
+    {
+      "key": "vc-eagyzt-xid4",
+      "label": "大字人像 · 通缩解读",
+      "genre": "03",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eagyzt-xid4.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGyZt-XiD4",
+        "name": "黄白色大字风金融专家经济知识科普小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAGyZt-XiD4/"
+      },
+      "pick": "一个词占到半页，副标题才写「拆解本质逻辑」；只适合真有一个硬概念时",
+      "status": "active",
+      "order": 9
+    },
+    {
+      "key": "vc-eag1dvdh9ts",
+      "label": "暗房人像 · 五分钟",
+      "genre": "04",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag1dvdh9ts.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG1dVdh9ts",
+        "name": "黑蓝色现代简约风格经验分享抖音视频封面",
+        "url": "https://www.canva.cn/templates/EAG1dVdh9ts/"
+      },
+      "pick": "暗底 + 器材特写当背景，标题给时长承诺；教软件、教操作都可用",
+      "status": "active",
+      "order": 10
+    },
+    {
+      "key": "vc-eahso6zf7tg",
+      "label": "蓝白清单 · 快速入门",
+      "genre": "04",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahso6zf7tg.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHSO6zF7Tg",
+        "name": "橙色撕纸风新媒体运营入门视频封面",
+        "url": "https://www.canva.cn/templates/EAHSO6zF7Tg/"
+      },
+      "pick": "左人像右清单，三条以内；写「从 0 到能自己做一遍」而不是章节名",
+      "status": "active",
+      "order": 11
+    },
+    {
+      "key": "vc-eag6hkdasmm",
+      "label": "深蓝底 · 冲刺 30 天",
+      "genre": "04",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag6hkdasmm.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG6hkDAsMM",
+        "name": "蓝色渐变教育培训中考知识视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAG6hkDAsMM/"
+      },
+      "pick": "标题带时间跨度，副标题列三个知识点；有明确周期时最有效",
+      "status": "active",
+      "order": 12
+    },
+    {
+      "key": "vc-eahslb3kb_k",
+      "label": "亮黄底 · 新手剪辑",
+      "genre": "04",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahslb3kb_k.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHSLb3kB_k",
+        "name": "蓝黄色简约风剪辑教学视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAHSLb3kB_k/"
+      },
+      "pick": "亮底黑字，一句承诺 + 一句「手把手带你」；教程类里最跳的一版",
+      "status": "active",
+      "order": 13
+    },
+    {
+      "key": "vc-eag11wwwxww",
+      "label": "奶油黄 · 妆容教程",
+      "genre": "04",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag11wwwxww.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG11wWwXww",
+        "name": "黄色涂鸦风美容美妆抖音视频封面（竖版）",
+        "url": "https://www.canva.cn/templates/EAG11wWwXww/"
+      },
+      "pick": "人像居中、三条要点挂在右侧；适合有具体操作动作的教程",
+      "status": "active",
+      "order": 14
+    },
+    {
+      "key": "vc-eagry3j5diu",
+      "label": "红灰文字 · 话题合集",
+      "genre": "05",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eagry3j5diu.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGRY3j5DIU",
+        "name": "红色灰色文字风热点合集小红书封面",
+        "url": "https://www.canva.cn/templates/EAGRY3j5DIU/"
+      },
+      "pick": "字为主、人不露脸，标题写「合集 + TOP10」；同类里最快能看清是合集",
+      "status": "active",
+      "order": 15
+    },
+    {
+      "key": "vc-eag1xn1gd8e",
+      "label": "绿白书桌 · 每日好物",
+      "genre": "05",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag1xn1gd8e.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG1xn1Gd8E",
+        "name": "绿色简约风好物种草小红书视频封面（竖版）",
+        "url": "https://www.canva.cn/templates/EAG1xn1Gd8E/"
+      },
+      "pick": "俯拍桌面当底，物件摊开就是清单本身；适合能摆出来的东西",
+      "status": "active",
+      "order": 16
+    },
+    {
+      "key": "vc-eahqgf8a59o",
+      "label": "灰调桌面 · 厨房小物",
+      "genre": "05",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahqgf8a59o.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHQgF8A59o",
+        "name": "灰色简约风厨房好物视频封面",
+        "url": "https://www.canva.cn/templates/EAHQgF8A59o/"
+      },
+      "pick": "灰调俯拍 + 极简标题，靠物件数量说话；不要太花的清单用这版",
+      "status": "active",
+      "order": 17
+    },
+    {
+      "key": "vc-eahqigfsguc",
+      "label": "黑底人像 · 耳机测评",
+      "genre": "06",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahqigfsguc.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHQiGfSguc",
+        "name": "灰黑色人物风数码产品测评开箱视频封面",
+        "url": "https://www.canva.cn/templates/EAHQiGfSguc/"
+      },
+      "pick": "深底 + 产品占中，标题直接写品类；测评类里最不容易翻车",
+      "status": "active",
+      "order": 18
+    },
+    {
+      "key": "vc-eahqbuos1de",
+      "label": "米黄插画 · 坚果避坑",
+      "genre": "06",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahqbuos1de.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHQBUOs1dE",
+        "name": "黄色简约风坚果选购避坑指南视频封面",
+        "url": "https://www.canva.cn/templates/EAHQBUOs1dE/"
+      },
+      "pick": "标题用问句「如何避坑」，正文列选购维度；对比还没到结论时用它",
+      "status": "active",
+      "order": 19
+    },
+    {
+      "key": "vc-eahs58dzwim",
+      "label": "奶白猫 · 猫粮指标",
+      "genre": "06",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahs58dzwim.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHS58DZWiM",
+        "name": "棕色人物风猫粮知识分享视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAHS58DZWiM/"
+      },
+      "pick": "主角是物不是人，标题给「三大指标」这种可数的框架",
+      "status": "active",
+      "order": 20
+    },
+    {
+      "key": "vc-eahpcykk9f0",
+      "label": "白底人像 · 踩坑自述",
+      "genre": "07",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahpcykk9f0.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHPcYkk9F0",
+        "name": "米棕色人物风家居装修视频封面",
+        "url": "https://www.canva.cn/templates/EAHPcYkk9F0/"
+      },
+      "pick": "白底 + 人像 + 「我都踩了哪些坑」；先把代价说出来，比讲经验可信",
+      "status": "active",
+      "order": 21
+    },
+    {
+      "key": "vc-eahnztn_q24",
+      "label": "灰蓝人像 · 升职经历",
+      "genre": "07",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahnztn_q24.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHNZtN_Q24",
+        "name": "灰黄色人像商务风职场小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAHNZtN_Q24/"
+      },
+      "pick": "灰蓝底人像，标题用「从 X 到 Y」的变化；只写真实发生过的跨度",
+      "status": "active",
+      "order": 22
+    },
+    {
+      "key": "vc-eahjbsedpji",
+      "label": "亮黄人像 · 面经",
+      "genre": "07",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahjbsedpji.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHJbSEdpJI",
+        "name": "棕黄色人物风面试逆袭抖音爆款封面",
+        "url": "https://www.canva.cn/templates/EAHJbSEdpJI/"
+      },
+      "pick": "亮底 + 反问式标题（零经验也能…？），下面压一行「让面试官对你刮目相看」",
+      "status": "active",
+      "order": 23
+    },
+    {
+      "key": "vc-eag2jbrsxsm",
+      "label": "草原露营 · 山野漫游",
+      "genre": "08",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag2jbrsxsm.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG2JbRsXSM",
+        "name": "蓝绿色清新手绘风旅游出行抖音视频封面（竖版）",
+        "url": "https://www.canva.cn/templates/EAG2JbRsXSM/"
+      },
+      "pick": "整幅风景 + 一行小标题，字不抢画面；旅行记录最通用的构图",
+      "status": "active",
+      "order": 24
+    },
+    {
+      "key": "vc-eag6myt_m8s",
+      "label": "海边逆光 · 治愈旅行",
+      "genre": "08",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eag6myt_m8s.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAG6myT_m8s",
+        "name": "蓝色撕纸风个人生活旅行vlog视频封面（3:4）",
+        "url": "https://www.canva.cn/templates/EAG6myT_m8s/"
+      },
+      "pick": "逆光人像占右半、标题压在左下；情绪比地名重要时用它",
+      "status": "active",
+      "order": 25
+    },
+    {
+      "key": "vc-eagr8ruz95q",
+      "label": "蓝调胶片 · 假期 vlog",
+      "genre": "08",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eagr8ruz95q.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGR8Ruz95Q",
+        "name": "蓝色可爱手绘vlog小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAGR8Ruz95Q/"
+      },
+      "pick": "胶片色 + 手写体 vlog 字；假期、日常这类轻内容用它保持松弛",
+      "status": "active",
+      "order": 26
+    },
+    {
+      "key": "vc-eaglfih2rvk",
+      "label": "格状拼贴 · 宅家日记",
+      "genre": "08",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eaglfih2rvk.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGlfiH2RVk",
+        "name": "棕色简约宅家日记小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAGlfiH2RVk/"
+      },
+      "pick": "四格拼贴 + 「宅家日记」当封面标题；一天里有多件事可拍时用它",
+      "status": "active",
+      "order": 27
+    },
+    {
+      "key": "vc-eahwbsmgkhu",
+      "label": "上下分屏 · 前后对比",
+      "genre": "09",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahwbsmgkhu.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHWBsMGkhU",
+        "name": "棕色趣味风装修前后对比小红书封面",
+        "url": "https://www.canva.cn/templates/EAHWBsMGkhU/"
+      },
+      "pick": "上下两格写「前 / 后」，各自贴一行说明；效果展示唯一不会误解的排法",
+      "status": "active",
+      "order": 28
+    },
+    {
+      "key": "vc-eahqbklp0xa",
+      "label": "蓝白外景 · 出行好物",
+      "genre": "10",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahqbklp0xa.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHQBKlP0xA",
+        "name": "蓝白色人物风旅游好物推荐视频封面",
+        "url": "https://www.canva.cn/templates/EAHQBKlP0xA/"
+      },
+      "pick": "外景真人 + 物件小图，标题写「外出旅游好物」；推荐类最常用的一版",
+      "status": "active",
+      "order": 29
+    },
+    {
+      "key": "vc-eahp0sqgdli",
+      "label": "米白家居 · 厨房好物",
+      "genre": "10",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahp0sqgdli.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHP0SQgDLI",
+        "name": "米白色图文风家居好物视频封面",
+        "url": "https://www.canva.cn/templates/EAHP0SQgDLI/"
+      },
+      "pick": "家居场景当底，物件摆整齐，标题只写品类；主打一个干净",
+      "status": "active",
+      "order": 30
+    },
+    {
+      "key": "vc-eahqg3v3lou",
+      "label": "人像浅底 · 便携好物",
+      "genre": "10",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eahqg3v3lou.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAHQg3V3loU",
+        "name": "白灰色人像风出行好物分享视频封面",
+        "url": "https://www.canva.cn/templates/EAHQg3V3loU/"
+      },
+      "pick": "浅底人像 + 「便携 / 极简」这类限定词；把推荐范围收窄反而更好点",
+      "status": "active",
+      "order": 31
+    },
+    {
+      "key": "vc-eagzh-wpnyi",
+      "label": "暖木桌面 · 家居种草",
+      "genre": "10",
+      "ratio": "3:4",
+      "platforms": [
+        "xiaohongshu",
+        "douyin",
+        "sph",
+        "kuaishou"
+      ],
+      "cover": "covers/_canva/vc-eagzh-wpnyi.jpg",
+      "source": {
+        "site": "canva",
+        "id": "EAGzH-WpNYI",
+        "name": "米白色现代简约风格好物种草小红书视频封面",
+        "url": "https://www.canva.cn/templates/EAGzH-WpNYI/"
+      },
+      "pick": "暖木色俯拍 + 手写小字，物件散放；适合生活方式类种草",
+      "status": "active",
+      "order": 32
+    }
+  ]
+}

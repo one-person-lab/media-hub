@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--accent, #1F3BE0);
+    color: var(--accent-ink, #F5F2E9);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 96px 96px 0;
+    font-size: 26px;
+    letter-spacing: .34em;
+    flex: none;
+  }
+  .top .n { letter-spacing: .1em; opacity: .62; }
+
+  /* 标题压在整片色场上：hot 走反白色块，pale 走淡色下划线。
+     色场剩下的空白由这里居中吃掉——大字顶在天上、底下一条带，中间空一片就像没渲完。 */
+  .tag { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px 96px 40px; }
+  .tag .ln { display: block; }
+  .tag b {
+    font-family: var(--font, "PingFang SC", sans-serif);
+    font-size: 120px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -.01em;
+  }
+  .tag b.hot { color: var(--accent-ink, #F5F2E9); }
+  .tag b.pale { color: var(--accent-soft, #A9B4EE); }
+
+  /* 下面一张纸：整片色场到此为止，副句回到正文色，缩略图里就有了两块层次 */
+  .band {
+    flex: none;
+    padding: 74px 96px 84px;
+    background: var(--page, #F5F2E9);
+    color: var(--ink, #14120F);
+    border-top: var(--rule-w, 6px) solid var(--rule, #14120F);
+  }
+  .band .k {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .34em;
+    color: var(--accent-deep, #132A9E);
+  }
+  .band .k:empty { display: none; }
+  .echo { margin-top: 26px; font-size: __ECHOSIZE__; font-weight: 600; line-height: 1.5; }
+  .echo:empty { display: none; }
+  .echo .em { color: var(--accent-deep, #A08A5A); }
+  .echo .src { font-weight: 500; color: var(--ink-3, #8C8677); }
+</style>
+</head>
+<body>
+  <div class="top"><span class="k">__BRAND__</span><span class="n">__PAGENO__</span></div>
+  <div class="tag">__TITLE__</div>
+  <div class="band"><div class="k">__KICKER__</div><div class="echo">__ECHO__</div></div>
+</body>
+</html>

@@ -1,0 +1,491 @@
+{
+  "_说明": "视频结构库（蒸馏产物）：把收编爆款的节奏读数按「时长×语速×拍长×钩子」四轴分箱聚类，提炼成可复用拍摄结构。每条结构靠 samples 里的 key 回连 config/video-templates.json 的原条目；题材分类（干货/观点/知识…）是另一根轴，不在这里。",
+  "generatedAt": "2026-11-12T07:43:41.974Z",
+  "sourceCount": 17,
+  "reusableCount": 4,
+  "structures": [
+    {
+      "key": "st-long-mid-tight-firm",
+      "name": "长口播·中速·密切·稳钩子",
+      "label": "144-276s · 4.7–5.9 字/秒 · 每拍 1.6–1.7s · 钩子 6-7 拍",
+      "spec": {
+        "durationSec": [
+          144,
+          276
+        ],
+        "charsPerSec": [
+          4.7,
+          5.9
+        ],
+        "beatSec": [
+          1.6,
+          1.7
+        ],
+        "hookLines": [
+          6,
+          7
+        ],
+        "maxGap": [
+          3,
+          6
+        ]
+      },
+      "samples": [
+        "viral-douyin-76553346",
+        "viral-douyin-76674494",
+        "viral-xiaohongshu-6a75b521",
+        "viral-xiaohongshu-6a8176c9"
+      ],
+      "sampleCount": 4,
+      "reusable": true,
+      "reference": {
+        "key": "viral-douyin-76553346",
+        "title": "不管你在哪上班一定要牢记这八个点 #认知 #思维 #女性",
+        "platformCn": "抖音",
+        "heat": 315000,
+        "url": "https://www.douyin.com/video/7655334609198058815"
+      },
+      "platforms": {
+        "抖音": 2,
+        "小红书": 2
+      },
+      "genres": {
+        "01": 3,
+        "07": 1
+      },
+      "topGenre": "01",
+      "topGenreLabel": "干货分享"
+    },
+    {
+      "key": "st-long-fast-tight-firm",
+      "name": "长口播·快节奏·密切·稳钩子",
+      "label": "139-226s · 6.5–7.6 字/秒 · 每拍 1.5–1.6s · 钩子 5-7 拍",
+      "spec": {
+        "durationSec": [
+          139,
+          226
+        ],
+        "charsPerSec": [
+          6.5,
+          7.6
+        ],
+        "beatSec": [
+          1.5,
+          1.6
+        ],
+        "hookLines": [
+          5,
+          7
+        ],
+        "maxGap": [
+          3,
+          5
+        ]
+      },
+      "samples": [
+        "viral-douyin-76753057",
+        "viral-douyin-76619977",
+        "viral-douyin-76570736"
+      ],
+      "sampleCount": 3,
+      "reusable": true,
+      "reference": {
+        "key": "viral-douyin-76753057",
+        "title": "未来，不过是无数个“今天的你”，共同写下的答案 #哲学 #心理学 #自我迭代 #成长 #人生规划",
+        "platformCn": "抖音",
+        "heat": 456000,
+        "url": "https://www.douyin.com/video/7675305737601436971"
+      },
+      "platforms": {
+        "抖音": 3
+      },
+      "genres": {
+        "07": 2,
+        "01": 1
+      },
+      "topGenre": "07",
+      "topGenreLabel": "经验故事"
+    },
+    {
+      "key": "st-long-mid-even-lite",
+      "name": "长口播·中速·匀切·轻钩子",
+      "label": "180-258s · 5.2–5.3 字/秒 · 每拍 1.8–2s · 钩子 3-4 拍",
+      "spec": {
+        "durationSec": [
+          180,
+          258
+        ],
+        "charsPerSec": [
+          5.2,
+          5.3
+        ],
+        "beatSec": [
+          1.8,
+          2
+        ],
+        "hookLines": [
+          3,
+          4
+        ],
+        "maxGap": [
+          4,
+          6
+        ]
+      },
+      "samples": [
+        "viral-douyin-76638805",
+        "viral-xiaohongshu-6a45f994"
+      ],
+      "sampleCount": 2,
+      "reusable": true,
+      "reference": {
+        "key": "viral-douyin-76638805",
+        "title": "你可以刷视频，但你必须学会如何不把脑子刷废。 #心理学 #认知 #提升自己 #心理 #短视频",
+        "platformCn": "抖音",
+        "heat": 283000,
+        "url": "https://www.douyin.com/video/7663880554709896443"
+      },
+      "platforms": {
+        "抖音": 1,
+        "小红书": 1
+      },
+      "genres": {
+        "04": 1,
+        "01": 1
+      },
+      "topGenre": "04",
+      "topGenreLabel": "教程教学"
+    },
+    {
+      "key": "st-mid-mid-even-lite",
+      "name": "中口播·中速·匀切·轻钩子",
+      "label": "60-65s · 4.1–5.5 字/秒 · 每拍 2–2.3s · 钩子 4 拍",
+      "spec": {
+        "durationSec": [
+          60,
+          65
+        ],
+        "charsPerSec": [
+          4.1,
+          5.5
+        ],
+        "beatSec": [
+          2,
+          2.3
+        ],
+        "hookLines": [
+          4,
+          4
+        ],
+        "maxGap": [
+          4,
+          5
+        ]
+      },
+      "samples": [
+        "viral-douyin-76685940",
+        "viral-douyin-76735407"
+      ],
+      "sampleCount": 2,
+      "reusable": true,
+      "reference": {
+        "key": "viral-douyin-76685940",
+        "title": "1/14｜建立表达系统练习 #表达能力 #自我提升 #方法分享#14天建立表达系统#铁血柔情止痛药",
+        "platformCn": "抖音",
+        "heat": 566000,
+        "url": "https://www.douyin.com/video/7668594098173372145"
+      },
+      "platforms": {
+        "抖音": 2
+      },
+      "genres": {
+        "01": 1,
+        "08": 1
+      },
+      "topGenre": "01",
+      "topGenreLabel": "干货分享"
+    },
+    {
+      "key": "st-long-fast-even-firm",
+      "name": "长口播·快节奏·匀切·稳钩子",
+      "label": "292s · 6.1–6.1 字/秒 · 每拍 1.8–1.8s · 钩子 6 拍",
+      "spec": {
+        "durationSec": [
+          292,
+          292
+        ],
+        "charsPerSec": [
+          6.1,
+          6.1
+        ],
+        "beatSec": [
+          1.8,
+          1.8
+        ],
+        "hookLines": [
+          6,
+          6
+        ],
+        "maxGap": [
+          6,
+          6
+        ]
+      },
+      "samples": [
+        "viral-xiaohongshu-6a4e2597"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-xiaohongshu-6a4e2597",
+        "title": "自从接触了熵，我决定再也不玩手机了",
+        "platformCn": "小红书",
+        "heat": 49123,
+        "url": "https://www.xiaohongshu.com/explore/6a4e2597000000001c026d22"
+      },
+      "platforms": {
+        "小红书": 1
+      },
+      "genres": {
+        "02": 1
+      },
+      "topGenre": "02",
+      "topGenreLabel": "观点输出"
+    },
+    {
+      "key": "st-long-fast-tight-heavy",
+      "name": "长口播·快节奏·密切·重钩子",
+      "label": "220s · 6.5–6.5 字/秒 · 每拍 1.4–1.4s · 钩子 8 拍",
+      "spec": {
+        "durationSec": [
+          220,
+          220
+        ],
+        "charsPerSec": [
+          6.5,
+          6.5
+        ],
+        "beatSec": [
+          1.4,
+          1.4
+        ],
+        "hookLines": [
+          8,
+          8
+        ],
+        "maxGap": [
+          3,
+          3
+        ]
+      },
+      "samples": [
+        "viral-xiaohongshu-6a803fe6"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-xiaohongshu-6a803fe6",
+        "title": "我 莫名变难看了。。。。",
+        "platformCn": "小红书",
+        "heat": 96012,
+        "url": "https://www.xiaohongshu.com/explore/6a803fe600000000260362c9"
+      },
+      "platforms": {
+        "小红书": 1
+      },
+      "genres": {
+        "01": 1
+      },
+      "topGenre": "01",
+      "topGenreLabel": "干货分享"
+    },
+    {
+      "key": "st-long-mid-even-firm",
+      "name": "长口播·中速·匀切·稳钩子",
+      "label": "166s · 4.4–4.4 字/秒 · 每拍 1.8–1.8s · 钩子 5 拍",
+      "spec": {
+        "durationSec": [
+          166,
+          166
+        ],
+        "charsPerSec": [
+          4.4,
+          4.4
+        ],
+        "beatSec": [
+          1.8,
+          1.8
+        ],
+        "hookLines": [
+          5,
+          5
+        ],
+        "maxGap": [
+          4,
+          4
+        ]
+      },
+      "samples": [
+        "viral-xiaohongshu-6a46fcd3"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-xiaohongshu-6a46fcd3",
+        "title": "孩子吃饭总追着喂？两招改掉挑食坏习惯",
+        "platformCn": "小红书",
+        "heat": 63022,
+        "url": "https://www.xiaohongshu.com/explore/6a46fcd3000000001101f6c1"
+      },
+      "platforms": {
+        "小红书": 1
+      },
+      "genres": {
+        "01": 1
+      },
+      "topGenre": "01",
+      "topGenreLabel": "干货分享"
+    },
+    {
+      "key": "st-long-slow-loose-lite",
+      "name": "长口播·慢速·疏切·轻钩子",
+      "label": "254s · 2–2 字/秒 · 每拍 3.7–3.7s · 钩子 4 拍",
+      "spec": {
+        "durationSec": [
+          254,
+          254
+        ],
+        "charsPerSec": [
+          2,
+          2
+        ],
+        "beatSec": [
+          3.7,
+          3.7
+        ],
+        "hookLines": [
+          4,
+          4
+        ],
+        "maxGap": [
+          14,
+          14
+        ]
+      },
+      "samples": [
+        "viral-douyin-76826464"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-douyin-76826464",
+        "title": "异世界加载中•掉进游戏我开始无限人生02 #异世界加载中 #即梦AI创作者成长计划 #AI创作浪潮计划 #不正经魔女日记 #魔女卡卡",
+        "platformCn": "抖音",
+        "heat": 188000,
+        "url": "https://www.douyin.com/video/7682646412693172209"
+      },
+      "platforms": {
+        "抖音": 1
+      },
+      "genres": {
+        "07": 1
+      },
+      "topGenre": "07",
+      "topGenreLabel": "经验故事"
+    },
+    {
+      "key": "st-mid-fast-even-firm",
+      "name": "中口播·快节奏·匀切·稳钩子",
+      "label": "109s · 7.7–7.7 字/秒 · 每拍 2.5–2.5s · 钩子 5 拍",
+      "spec": {
+        "durationSec": [
+          109,
+          109
+        ],
+        "charsPerSec": [
+          7.7,
+          7.7
+        ],
+        "beatSec": [
+          2.5,
+          2.5
+        ],
+        "hookLines": [
+          5,
+          5
+        ],
+        "maxGap": [
+          16,
+          16
+        ]
+      },
+      "samples": [
+        "viral-douyin-76685945"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-douyin-76685945",
+        "title": "选择悖论(Paradox of Choice)由美国心理学家巴里·施瓦茨(Barry Schwartz)于2004年同名著作中系统提出。其实证基础可追溯至希娜·",
+        "platformCn": "抖音",
+        "heat": 367000,
+        "url": "https://www.douyin.com/video/7668594516526482545"
+      },
+      "platforms": {
+        "抖音": 1
+      },
+      "genres": {
+        "01": 1
+      },
+      "topGenre": "01",
+      "topGenreLabel": "干货分享"
+    },
+    {
+      "key": "st-mid-mid-even-firm",
+      "name": "中口播·中速·匀切·稳钩子",
+      "label": "60s · 4.1–4.1 字/秒 · 每拍 2.1–2.1s · 钩子 5 拍",
+      "spec": {
+        "durationSec": [
+          60,
+          60
+        ],
+        "charsPerSec": [
+          4.1,
+          4.1
+        ],
+        "beatSec": [
+          2.1,
+          2.1
+        ],
+        "hookLines": [
+          5,
+          5
+        ],
+        "maxGap": [
+          5,
+          5
+        ]
+      },
+      "samples": [
+        "viral-douyin-76901813"
+      ],
+      "sampleCount": 1,
+      "reusable": false,
+      "reference": {
+        "key": "viral-douyin-76901813",
+        "title": "当想法大于行动，你所有的认知就变成了精神内耗… #短视频创业 #自媒体创业 #拖延症 #认知 #蚁群视听",
+        "platformCn": "抖音",
+        "heat": 176000,
+        "url": "https://www.douyin.com/video/7690181330281323354"
+      },
+      "platforms": {
+        "抖音": 1
+      },
+      "genres": {
+        "07": 1
+      },
+      "topGenre": "07",
+      "topGenreLabel": "经验故事"
+    }
+  ]
+}

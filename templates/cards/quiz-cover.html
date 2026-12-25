@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFF6E6);
+    color: var(--ink, #17130E);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    position: relative;
+  }
+  /* 点阵纸：让奶油底不空，也不抢字 */
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(23, 19, 14, .085) 2px, transparent 2px);
+    background-size: 28px 28px;
+  }
+  .wrap {
+    position: relative;
+    height: 1660px;
+    padding: 122px 96px 150px;
+    display: flex; flex-direction: column;
+  }
+
+  .kick { font-size: 30px; font-weight: 600; letter-spacing: .2em; color: var(--ink-3, #8B7F6A); }
+
+  .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .title .ln { display: block; }
+  .title b {
+    display: inline-block;
+    font-size: __TITLESIZE__;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -7px;
+  }
+  /* 第二行压在荧光块上，轻微歪一点，像手贴上去的 */
+  .title b.hot {
+    background: var(--accent, #FFD84D);
+    padding: 8px 26px 18px;
+    margin: 18px 0 0 -10px;
+    transform: rotate(-1.8deg);
+  }
+
+  .echo:empty { display: none; }
+  .echo {
+    margin-top: 110px;
+    font-family: "Hannotate SC", "Kaiti SC", var(--font, sans-serif);
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: underline wavy rgba(228, 80, 42, .55) 4px;
+    text-underline-offset: 12px;
+    max-width: 800px;
+  }
+
+  /* 表情贴纸：白圆底 + 一点投影，两个错开摆，不做对称 */
+  .sticker {
+    position: absolute;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 10px 0 rgba(23, 19, 14, .08), 0 2px 18px rgba(23, 19, 14, .1);
+    font-size: 108px;
+    line-height: 1;
+  }
+  .s1 { width: 196px; height: 196px; right: 78px; bottom: 470px; transform: rotate(8deg); }
+  .s2 { width: 140px; height: 140px; right: 240px; bottom: 318px; transform: rotate(-11deg); font-size: 72px; }
+
+  .foot {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-size: 28px; color: var(--ink-3, #8B7F6A);
+  }
+  .foot .tag { font-weight: 700; color: var(--ink, #17130E); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="sticker s1">😂</div>
+  <div class="sticker s2">👀</div>
+  <div class="wrap">
+    <div class="kick">__KICKER__</div>
+    <div class="mid">
+      <div class="title">__TITLE__</div>
+      <div class="echo">__ECHO__</div>
+    </div>
+    <div class="foot"><span class="tag">__TAG__</span><span>__BRAND__</span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFF6E6);
+    color: var(--ink, #17130E);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+  }
+  .wrap { padding: 92px 96px 0; text-align: center; }
+
+  .title .ln { display: block; }
+  .title b {
+    display: inline-block;
+    font-size: __TITLESIZE__;
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -4px;
+  }
+  .title b.hot { background: var(--accent, #FFD84D); padding: 4px 18px 10px; transform: rotate(-1.2deg); }
+
+  .echo:empty { display: none; }
+  .echo {
+    margin-top: 26px;
+    font-family: "Hannotate SC", "Kaiti SC", var(--font, sans-serif);
+    font-size: 48px;
+    line-height: 1.4;
+    color: var(--accent-deep, #C2401F);
+  }
+
+  /* 真机界面原样放上去，不加手机模型、不加装饰 */
+  .shot { margin: 40px auto 0; width: 452px; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 34px;
+    box-shadow: 0 22px 50px rgba(23, 19, 14, .22);
+  }
+
+  .caption:empty { display: none; }
+  .caption {
+    margin-top: 30px;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .caption .em { color: var(--accent-deep, #C2401F); }
+
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 56px;
+    display: flex; justify-content: space-between;
+    font-size: 26px; color: var(--ink-3, #9A917C);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">__TITLE__</div>
+    <div class="echo">__ECHO__</div>
+    <div class="shot"><img src="__IMG__" alt=""></div>
+    <div class="caption">__CAPTION__</div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

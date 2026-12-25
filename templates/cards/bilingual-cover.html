@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1242px;height:1660px;overflow:hidden}
+body{font-family:"PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:var(--ink,#1C1A17)}
+.page{position:relative;width:1242px;height:1660px;overflow:hidden;background:var(--page,#FBF9F2)}
+.bar{height:86px;background:var(--accent,#6B5B95);display:flex;align-items:center;justify-content:center;
+     font-family:Georgia,"Times New Roman",serif;font-size:29px;letter-spacing:.3px;color:#fff;white-space:nowrap}
+.top{padding:76px 70px 0;text-align:center}
+.title-en{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1.26;letter-spacing:.2px}
+.title-en .ln{display:block;white-space:nowrap}
+.title-zh{margin-top:34px;font-size:86px;line-height:1.24;font-weight:800;letter-spacing:1px}
+.title-zh .ln{display:block;white-space:nowrap}
+.title-zh b{font-weight:800}
+.bullets{margin:56px auto 0;max-width:1060px;text-align:left}
+.bullets .en-line{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.5;margin-bottom:12px;color:var(--ink-2,#4A4438)}
+.bullets .zh-line{font-size:29px;line-height:1.6}
+.bullets .em{font-weight:700}
+.illus{position:absolute;left:0;bottom:0;width:1242px;height:700px;display:block}
+.foot{position:absolute;right:46px;bottom:20px;font-size:20px;letter-spacing:.5px;color:rgba(255,255,255,.78)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">Sometimes the Best Way to Learn Is Simply to Push Through</div>
+  <div class="top">
+    <div class="title-en">__TITLEEN__</div>
+    <div class="title-zh">__TITLE__</div>
+    <div class="bullets">
+      <div class="en-line">__QUOTE_EN__</div>
+      <div class="zh-line">__ECHO__</div>
+    </div>
+  </div>
+  <svg class="illus" viewBox="0 0 1242 740" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6B5B95"/>
+        <stop offset="1" stop-color="#463870"/>
+      </linearGradient>
+      <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#F7DC9B" stop-opacity=".92"/>
+        <stop offset=".55" stop-color="#F2C87E" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#F2C87E" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3A2D61"/>
+        <stop offset="1" stop-color="#2A2049"/>
+      </linearGradient>
+    </defs>
+    <rect width="1242" height="740" fill="url(#bg)"/>
+    <circle cx="0" cy="96" r="220" fill="#7C6BAB" opacity=".34"/>
+    <circle cx="1242" cy="40" r="270" fill="#514179" opacity=".5"/>
+    <g fill="#EFE4FF" opacity=".55">
+      <circle cx="152" cy="118" r="4"/><circle cx="248" cy="62" r="3"/><circle cx="1096" cy="132" r="4"/>
+      <circle cx="1004" cy="66" r="3"/><circle cx="1170" cy="216" r="3"/><circle cx="72" cy="238" r="3"/>
+    </g>
+    <path d="M0 0 H1242 V54 Q1050 92 866 58 Q640 18 430 66 Q210 112 0 62 Z" fill="#FBF9F2" opacity=".07"/>
+    <!-- 台灯光晕 -->
+    <circle cx="866" cy="300" r="300" fill="url(#lamp)"/>
+    <!-- 台灯 -->
+    <g>
+      <path d="M866 196 L1010 300 L722 300 Z" fill="#F3D89C"/>
+      <path d="M866 196 L1010 300 L722 300 Z" fill="none" stroke="#3A2D61" stroke-width="9" stroke-linejoin="round"/>
+      <rect x="858" y="112" width="16" height="92" rx="8" fill="#3A2D61"/>
+      <path d="M866 116 L866 300" stroke="#3A2D61" stroke-width="9"/>
+      <ellipse cx="866" cy="304" rx="26" ry="9" fill="#F7E3B4"/>
+    </g>
+    <!-- 人物剪影 -->
+    <g>
+      <ellipse cx="452" cy="602" rx="228" ry="52" fill="#2A2049" opacity=".55"/>
+      <path d="M296 596 Q300 424 398 396 L508 396 Q606 424 610 596 Z" fill="#E9DCF7"/>
+      <path d="M296 596 Q300 424 398 396 L420 396 Q352 452 350 596 Z" fill="#C9B6E6"/>
+      <circle cx="452" cy="330" r="82" fill="#EFE3FB"/>
+      <path d="M370 322 Q368 236 452 236 Q540 236 536 326 Q510 286 452 286 Q398 286 370 322 Z" fill="#352856"/>
+      <path d="M370 322 Q372 386 402 400 L392 330 Z" fill="#352856"/>
+      <path d="M536 326 Q534 386 504 400 L514 330 Z" fill="#352856"/>
+      <path d="M420 470 Q452 486 486 470" stroke="#B9A4DC" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M340 560 Q372 520 420 528" stroke="#E9DCF7" stroke-width="46" stroke-linecap="round" fill="none"/>
+      <path d="M566 560 Q534 520 486 528" stroke="#E9DCF7" stroke-width="46" stroke-linecap="round" fill="none"/>
+    </g>
+    <!-- 桌面 -->
+    <rect x="0" y="596" width="1242" height="144" fill="url(#desk)"/>
+    <rect x="0" y="596" width="1242" height="9" fill="#8E79BC" opacity=".7"/>
+    <!-- 摊开的书 -->
+    <g>
+      <path d="M352 584 Q452 566 552 584 L552 616 Q452 598 352 616 Z" fill="#FBF7EA"/>
+      <path d="M452 575 L452 607" stroke="#C6B79E" stroke-width="3"/>
+      <path d="M376 590 Q412 582 442 587 M376 600 Q412 592 442 597 M464 587 Q496 582 528 590 M464 597 Q496 592 528 600"
+            stroke="#C6B79E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 书堆 -->
+    <g>
+      <rect x="676" y="558" width="194" height="26" rx="5" fill="#D9C7F0"/>
+      <rect x="688" y="532" width="176" height="26" rx="5" fill="#F0D9A8"/>
+      <rect x="672" y="506" width="188" height="26" rx="5" fill="#EFE3FB"/>
+      <rect x="676" y="558" width="194" height="26" rx="5" fill="none" stroke="#3A2D61" stroke-width="4"/>
+      <rect x="688" y="532" width="176" height="26" rx="5" fill="none" stroke="#3A2D61" stroke-width="4"/>
+      <rect x="672" y="506" width="188" height="26" rx="5" fill="none" stroke="#3A2D61" stroke-width="4"/>
+    </g>
+    <!-- 笔筒 -->
+    <g>
+      <rect x="918" y="536" width="62" height="60" rx="7" fill="#B9A4DC" stroke="#3A2D61" stroke-width="4"/>
+      <path d="M932 538 L928 494 M950 538 L952 488 M966 538 L974 500" stroke="#F0D9A8" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <!-- 植物 -->
+    <g stroke="#3A2D61" stroke-width="4">
+      <path d="M130 596 Q126 500 108 452" fill="none" stroke="#8E79BC" stroke-width="7"/>
+      <ellipse cx="92" cy="438" rx="20" ry="40" transform="rotate(-32 92 438)" fill="#9F8BC9"/>
+      <ellipse cx="146" cy="466" rx="19" ry="38" transform="rotate(34 146 466)" fill="#B7A3DC"/>
+      <ellipse cx="112" cy="510" rx="17" ry="32" transform="rotate(-18 112 510)" fill="#9F8BC9"/>
+      <path d="M92 596 H172 L162 660 H102 Z" fill="#D9C7F0"/>
+    </g>
+    <!-- 猫 -->
+    <g>
+      <ellipse cx="1092" cy="574" rx="66" ry="42" fill="#EFE3FB"/>
+      <path d="M1050 548 L1046 512 L1074 534 Z" fill="#EFE3FB"/>
+      <path d="M1128 548 L1140 514 L1148 550 Z" fill="#EFE3FB"/>
+      <circle cx="1092" cy="536" r="38" fill="#EFE3FB"/>
+      <circle cx="1079" cy="532" r="4.5" fill="#3A2D61"/>
+      <circle cx="1106" cy="532" r="4.5" fill="#3A2D61"/>
+      <path d="M1088 546 Q1092 550 1096 546" stroke="#3A2D61" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M1146 580 Q1196 566 1188 528" stroke="#EFE3FB" stroke-width="17" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="foot">__BRAND__</div>
+</div>
+</body>
+</html>

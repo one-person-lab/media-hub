@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF8);
+    color: var(--ink, #14120F);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 82px 96px 88px;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .28em; color: var(--ink-3, #9A917C); }
+  .kicker { margin-top: 64px; font-size: 28px; font-weight: 700; letter-spacing: .22em; color: var(--accent-deep, #A08A5A); }
+  .kicker:empty { display: none; }
+  .title { margin-top: 26px; }
+  .title .ln { display: block; }
+  .title b { font-size: 84px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
+  .title b.hot { color: var(--accent-deep, #A08A5A); }
+  .title b.pale { box-shadow: inset 0 -14px 0 var(--surface-2, #F2EADA); }
+  /* 主干竖排：节点之间的箭头是 ::after 画的，最后一个不画 */
+  .flow { margin-top: 54px; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .cell {
+    position: relative;
+    display: flex; align-items: center; gap: 30px;
+    padding: 26px 34px;
+    background: var(--surface, #FAF3E3);
+    border: 3px solid var(--rule, #14120F);
+  }
+  .cell:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -34px;
+    width: 0; height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 26px solid var(--accent-deep, #A08A5A);
+    transform: translateX(-50%);
+  }
+  .cell:not(:first-child) { margin-top: 34px; }
+  .emoji {
+    flex: none;
+    width: 84px; height: 84px;
+    display: grid; place-items: center;
+    background: var(--accent, #FAE79B);
+    color: var(--accent-ink, #111);
+    font-family: Georgia, serif;
+    font-size: 44px; font-weight: 700;
+  }
+  .emoji:empty { display: none; }
+  .text { display: flex; flex-direction: column; gap: 8px; }
+  .name { font-size: 48px; font-weight: 800; line-height: 1.25; }
+  .meta { font-size: 30px; font-weight: 500; color: var(--ink-2, #6B6350); line-height: 1.4; }
+  .meta .em { color: var(--accent-deep, #A08A5A); }
+  .verdict {
+    margin-top: auto;
+    padding: 30px 34px;
+    border-left: 10px solid var(--accent-deep, #A08A5A);
+    background: var(--surface-2, #F2EADA);
+    font-size: 34px; font-weight: 600; line-height: 1.5;
+  }
+  .verdict:empty { display: none; }
+  .verdict .em { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="top"><span>__BRAND__</span><span>__PAGENO__</span></div>
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="flow">__CELLS__</div>
+  <div class="verdict">__VERDICT__</div>
+</body>
+</html>

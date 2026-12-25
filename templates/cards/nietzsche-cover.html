@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1242px; height:1660px; overflow:hidden; }
+  body { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; color:var(--ink,#3b4a63); }
+  .page { position:relative; width:1242px; height:1660px; overflow:hidden; background:var(--page,#f4f3ee); }
+  /* 做旧纸纹：两层细噪点 + 折痕阴影，纯 CSS，不依赖外部贴图 */
+  .page::before {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(90,90,80,.022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(90,90,80,.018) 0 1px, transparent 1px 4px);
+    mix-blend-mode:multiply;
+  }
+  .page::after {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+    background:radial-gradient(circle at 18% 12%, rgba(255,255,255,.55), transparent 42%),
+               radial-gradient(circle at 86% 88%, rgba(120,116,96,.10), transparent 46%);
+  }
+  .sig { position:absolute; top:58px; right:66px; font-size:29px; letter-spacing:1px; color:#9aa0aa; z-index:8; }
+  .hero { position:absolute; left:92px; top:196px; z-index:3; }
+  .hero .ln { display:block; white-space:nowrap; }
+  .hero b { font-weight:700; font-size:var(--titlezh,150px); line-height:1.3; letter-spacing:3px; display:inline-block; }
+  /* 黄色荧光笔压在最后一行下方，模仿原帖手写涂块 */
+  .hero b.hot { position:relative; }
+  .hero b.hot::after {
+    content:""; position:absolute; left:-10px; right:-10px; bottom:16px; height:0.44em;
+    background:var(--accent,#ffe045); z-index:-1; transform:skewX(-1.2deg);
+  }
+  .sub { position:absolute; left:104px; top:852px; z-index:4; }
+  .sub .en { font-family:Georgia,"Times New Roman",serif; font-size:53px; line-height:1.32; letter-spacing:.5px; }
+  .sub .cn { margin-top:20px; font-size:50px; line-height:1.4; letter-spacing:2px; }
+  .sub .by { margin-top:34px; font-size:44px; color:#6d7684; letter-spacing:4px; }
+  .portrait { position:absolute; right:54px; bottom:120px; width:470px; height:470px; z-index:2; }
+  .portrait img { width:100%; height:100%; display:block; object-fit:contain; }
+  .tags { position:absolute; left:96px; bottom:60px; z-index:8; font-size:30px; letter-spacing:2px; color:#9aa0aa; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sig">__BRAND__</div>
+  <div class="hero">__TITLE__</div>
+  <div class="sub">
+    <div class="en">__TITLEEN__</div>
+    <div class="cn">__ECHO__</div>
+    <div class="by">—— 尼采</div>
+  </div>
+  <div class="portrait"><img src="__IMG__" alt=""></div>
+  <div class="tags">__TAG__</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --rail-bg: #0c0c10;
+    --active-bg: #16161c;
+    --hover-bg: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.075);
+    --line-strong: rgba(255, 255, 255, 0.11);
+    --ink: #f4f4f7;
+    --ink-2: #9b9ba8;
+    --ink-3: #6c6c78;
+    --accent: #7c7ff2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--rail-bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .strip {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 38px;
+    padding: 0 12px;
+    background: var(--rail-bg);
+    border-bottom: 1px solid var(--line);
+    -webkit-app-region: drag;
+  }
+  .strip.mac { padding-left: 88px; }
+  .strip.win { padding-right: 140px; }
+  .strip.single {
+    align-items: center;
+    background: #0e0e12;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .tabs-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+    height: 100%;
+    padding-top: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    min-width: 108px;
+    max-width: 224px;
+    margin-bottom: 4px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-app-region: no-drag;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .tab:not(.active):not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 7px;
+    bottom: 7px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: opacity 0.12s ease;
+  }
+  .tab:hover:not(.active) {
+    background: var(--hover-bg);
+    color: var(--ink);
+  }
+  .tab:hover::after,
+  .tab.before-active::after {
+    opacity: 0;
+  }
+  .tab.active {
+    height: 32px;
+    margin-bottom: -1px;
+    padding: 0 11px;
+    border-radius: 9px 9px 0 0;
+    background: var(--active-bg);
+    border-color: var(--line-strong);
+    border-bottom-color: var(--active-bg);
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    z-index: 2;
+  }
+  .tab.pinned {
+    min-width: 112px;
+    max-width: 152px;
+  }
+
+  .tab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .tab-favicon {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .tab-spinner {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-top-color: var(--accent);
+    border-radius: 999px;
+    animation: spin 0.75s linear infinite;
+    flex-shrink: 0;
+  }
+  .tab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .tab-title {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .tab-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-right: -4px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0;
+    -webkit-app-region: no-drag;
+    transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+  }
+  .tab.active .tab-close,
+  .tab:hover .tab-close {
+    opacity: 1;
+  }
+  .tab-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--ink);
+  }
+
+  .toolbar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    background: var(--active-bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar.show { display: flex; }
+
+  .nav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #c7c7d4;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+  }
+  .nav-btn:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+
+  .url-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    color: var(--ink-2);
+    font-size: 12px;
+    overflow: hidden;
+  }
+  .url-lock {
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+  .url-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .url-host {
+    color: #e2e2ea;
+    font-weight: 500;
+  }
+  .url-path {
+    color: var(--ink-3);
+  }
+
+  .env-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(124, 127, 242, 0.12);
+    border: 1px solid rgba(124, 127, 242, 0.26);
+    color: #d2d4ff;
+    font-size: 11.5px;
+    font-weight: 500;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .env-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div id="strip" class="strip">
+    <div id="tabs-wrap" class="tabs-wrap" role="tablist" aria-label="客户端页签"></div>
+  </div>
+  <div id="toolbar" class="toolbar">
+    <div class="nav-group">
+      <button id="btn-back" class="nav-btn" type="button" title="后退" aria-label="后退">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button id="btn-forward" class="nav-btn" type="button" title="前进" aria-label="前进">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button id="btn-reload" class="nav-btn" type="button" title="刷新" aria-label="刷新">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+    </div>
+    <div id="url-pill" class="url-pill">
+      <svg id="url-lock" class="url-lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="url-text" class="url-text"></span>
+    </div>
+    <div id="env-badge" class="env-badge" style="display:none">
+      <span class="env-dot"></span>
+      <span id="env-text"></span>
+    </div>
+  </div>
+<script>
+  const strip = document.getElementById('strip')
+  const tabsWrap = document.getElementById('tabs-wrap')
+  const toolbar = document.getElementById('toolbar')
+  const btnBack = document.getElementById('btn-back')
+  const btnForward = document.getElementById('btn-forward')
+  const btnReload = document.getElementById('btn-reload')
+  const urlPill = document.getElementById('url-pill')
+  const urlLock = document.getElementById('url-lock')
+  const urlText = document.getElementById('url-text')
+  const envBadge = document.getElementById('env-badge')
+  const envText = document.getElementById('env-text')
+
+  btnBack.addEventListener('click', () => window.tabBridge.nav('back'))
+  btnForward.addEventListener('click', () => window.tabBridge.nav('forward'))
+  btnReload.addEventListener('click', () => window.tabBridge.nav('reload'))
+
+  function loopBrandIcon() {
+    const wrap = document.createElement('span')
+    wrap.className = 'tab-icon'
+    // 与 public/favicon.svg 同源的 Loop「点阵 M」品牌标志
+    wrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 512 512" fill="none"><rect width="512" height="512" rx="112" fill="#0D0D0D"/><g fill="#FFFFFF"><rect x="100" y="100" width="36" height="36" rx="9" opacity="1"/><rect x="146" y="100" width="36" height="36" rx="9" opacity="0.92"/><rect x="330" y="100" width="36" height="36" rx="9" opacity="0.62"/><rect x="376" y="100" width="36" height="36" rx="9" opacity="0.54"/><rect x="100" y="146" width="36" height="36" rx="9" opacity="0.92"/><rect x="146" y="146" width="36" height="36" rx="9" opacity="0.85"/><rect x="330" y="146" width="36" height="36" rx="9" opacity="0.54"/><rect x="376" y="146" width="36" height="36" rx="9" opacity="0.46"/><rect x="100" y="192" width="36" height="36" rx="9" opacity="0.85"/><rect x="146" y="192" width="36" height="36" rx="9" opacity="0.77"/><rect x="192" y="192" width="36" height="36" rx="9" opacity="0.69"/><rect x="284" y="192" width="36" height="36" rx="9" opacity="0.54"/><rect x="330" y="192" width="36" height="36" rx="9" opacity="0.46"/><rect x="376" y="192" width="36" height="36" rx="9" opacity="0.39"/><rect x="100" y="238" width="36" height="36" rx="9" opacity="0.77"/><rect x="146" y="238" width="36" height="36" rx="9" opacity="0.69"/><rect x="192" y="238" width="36" height="36" rx="9" opacity="0.62"/><rect x="238" y="238" width="36" height="36" rx="9" opacity="0.54"/><rect x="284" y="238" width="36" height="36" rx="9" opacity="0.46"/><rect x="330" y="238" width="36" height="36" rx="9" opacity="0.39"/><rect x="376" y="238" width="36" height="36" rx="9" opacity="0.31"/><rect x="100" y="284" width="36" height="36" rx="9" opacity="0.69"/><rect x="146" y="284" width="36" height="36" rx="9" opacity="0.62"/><rect x="330" y="284" width="36" height="36" rx="9" opacity="0.31"/><rect x="376" y="284" width="36" height="36" rx="9" opacity="0.23"/><rect x="100" y="330" width="36" height="36" rx="9" opacity="0.62"/><rect x="146" y="330" width="36" height="36" rx="9" opacity="0.54"/><rect x="330" y="330" width="36" height="36" rx="9" opacity="0.23"/><rect x="376" y="330" width="36" height="36" rx="9" opacity="0.16"/><rect x="100" y="376" width="36" height="36" rx="9" opacity="0.54"/><rect x="146" y="376" width="36" height="36" rx="9" opacity="0.46"/><rect x="330" y="376" width="36" height="36" rx="9" opacity="0.16"/><rect x="376" y="376" width="36" height="36" rx="9" opacity="0.08"/></g></svg>'
+    return wrap
+  }
+
+  function platformAccent(t) {
+    const s = `${t.title || ''} ${t.profileName || ''} ${t.url || ''}`
+    if (/小红书|xiaohongshu/i.test(s)) return '#ff2442'
+    if (/抖音|douyin/i.test(s)) return '#25f4ee'
+    if (/公众号|微信|weixin|mp\.weixin/i.test(s)) return '#07c160'
+    if (/快手|kuaishou/i.test(s)) return '#ff6a00'
+    if (/视频号|channels\.weixin/i.test(s)) return '#f59e0b'
+    return '#7c7ff2'
+  }
+
+  function renderUrl(raw) {
+    urlText.textContent = ''
+    urlPill.title = raw || ''
+    if (!raw) {
+      urlLock.style.display = 'none'
+      return
+    }
+    try {
+      const u = new URL(raw)
+      urlLock.style.display = u.protocol === 'https:' ? '' : 'none'
+      const host = document.createElement('span')
+      host.className = 'url-host'
+      host.textContent = u.host
+      const path = document.createElement('span')
+      path.className = 'url-path'
+      const tail = `${u.pathname === '/' ? '' : u.pathname}${u.search}`
+      path.textContent = tail
+      urlText.appendChild(host)
+      if (tail) urlText.appendChild(path)
+    } catch {
+      urlLock.style.display = 'none'
+      urlText.textContent = raw
+    }
+  }
+
+  function render(state) {
+    const tabs = state.tabs || []
+    const activeId = state.activeId || 'loop'
+    const platform = state.platform || ''
+    const single = tabs.length <= 1
+
+    strip.classList.toggle('mac', platform === 'darwin')
+    strip.classList.toggle('win', platform === 'win32')
+    strip.classList.toggle('single', single)
+
+    tabsWrap.textContent = ''
+    if (!single) {
+      const activeIdx = tabs.findIndex((x) => x.id === activeId)
+      tabs.forEach((t, idx) => {
+        const isActive = t.id === activeId
+        const tabEl = document.createElement('div')
+        tabEl.className = 'tab'
+          + (isActive ? ' active' : '')
+          + (!t.closable ? ' pinned' : '')
+          + (idx === activeIdx - 1 ? ' before-active' : '')
+        tabEl.setAttribute('role', 'tab')
+        tabEl.setAttribute('tabindex', '0')
+        tabEl.setAttribute('aria-selected', String(isActive))
+        tabEl.title = t.title || ''
+        tabEl.addEventListener('click', () => window.tabBridge.activate(t.id))
+        tabEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.tabBridge.activate(t.id) }
+        })
+
+        if (!t.closable) {
+          tabEl.appendChild(loopBrandIcon())
+        } else if (t.loading) {
+          const sp = document.createElement('span')
+          sp.className = 'tab-spinner'
+          tabEl.appendChild(sp)
+        } else if (t.favicon) {
+          const img = document.createElement('img')
+          img.className = 'tab-favicon'
+          img.src = t.favicon
+          img.alt = ''
+          img.onerror = () => {
+            const dot = document.createElement('span')
+            dot.className = 'tab-dot'
+            dot.style.background = platformAccent(t)
+            img.replaceWith(dot)
+          }
+          tabEl.appendChild(img)
+        } else {
+          const dot = document.createElement('span')
+          dot.className = 'tab-dot'
+          dot.style.background = platformAccent(t)
+          tabEl.appendChild(dot)
+        }
+
+        const label = document.createElement('span')
+        label.className = 'tab-title'
+        label.textContent = t.title || '新标签页'
+        tabEl.appendChild(label)
+
+        if (t.closable) {
+          const closeBtn = document.createElement('button')
+          closeBtn.type = 'button'
+          closeBtn.className = 'tab-close'
+          closeBtn.title = '关闭页签'
+          closeBtn.setAttribute('aria-label', '关闭页签 ' + (t.title || ''))
+          closeBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation()
+            window.tabBridge.close(t.id)
+          })
+          tabEl.appendChild(closeBtn)
+        }
+        tabsWrap.appendChild(tabEl)
+      })
+    }
+
+    const active = tabs.find((x) => x.id === activeId)
+    const showToolbar = !!(active && active.closable)
+    toolbar.classList.toggle('show', showToolbar)
+    if (showToolbar) {
+      btnBack.disabled = !active.canGoBack
+      btnForward.disabled = !active.canGoForward
+      renderUrl(active.url || '')
+      const rawEnv = String(active.profileName || '')
+      const m = /^media-hub\s+(.+?)\s+[a-z0-9]{5,}$/i.exec(rawEnv)
+      const envLabel = m ? `${m[1]} · 新账号` : rawEnv.replace(/^media-hub\s+/i, '')
+      envText.textContent = envLabel
+      envBadge.style.display = envLabel ? 'inline-flex' : 'none'
+    }
+  }
+
+  window.tabBridge.onState(render)
+</script>
+</body>
+</html>

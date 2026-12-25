@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    /* 外底：石灰色（比纸页深），像模板那张有纹理的桌面 */
+    background: #DFD6C6;
+    color: var(--ink, #2B2214);
+    font-family: var(--font, Georgia, "Songti SC", "PingFang SC", serif);
+    overflow: hidden;
+  }
+  .stage { position: relative; width: 1242px; height: 1660px; }
+
+  /* 石灰色底加一点斑驳纹理，免得太干净不像石面 */
+  .tex { position: absolute; inset: 0; pointer-events: none; opacity: .10; mix-blend-mode: multiply; }
+
+  /* 奶油纸页：内缩、微微歪、右下角撕起 */
+  .paper {
+    position: absolute; left: 44px; right: 44px; top: 40px; bottom: 40px;
+    background: #FBF6EA;
+    box-shadow: 0 30px 60px rgba(60,40,20,.18), 0 4px 14px rgba(60,40,20,.10);
+    transform: rotate(-1.1deg);
+  }
+
+  /* 顶部胶片白框：四角印 filmstrip 小字，内嵌一张复古静物 */
+  .frame {
+    position: absolute; left: 40px; right: 40px; top: 34px; height: 640px;
+    background: #FFFFFF; padding: 22px 22px 44px;
+    box-shadow: 0 14px 30px rgba(60,40,20,.14);
+  }
+  .photo { width: 100%; height: 552px; overflow: hidden; background: #E9DcC4; }
+  .photo svg { width: 100%; height: 100%; display: block; }
+  .film {
+    position: absolute; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px; letter-spacing: 2.5px; color: #A99B82; text-transform: uppercase;
+  }
+  .ftl { left: 16px; top: 9px; }
+  .ftr { right: 16px; top: 9px; }
+  .fbl { left: 16px; bottom: 12px; }
+  .fbr { right: 16px; bottom: 12px; }
+
+  /* 大引号：开场压在标题上方，收尾落在标题右下 */
+  .q-open { position: absolute; left: 48px; top: 690px; font-size: 200px; line-height: 1; color: var(--ink, #2B2214); font-family: Georgia, "Songti SC", serif; }
+  .q-close { position: absolute; right: 74px; top: 1080px; font-size: 170px; line-height: 1; color: var(--ink, #2B2214); font-family: Georgia, "Songti SC", serif; }
+
+  /* 衬线大标题：三行咖啡墨，第二行金棕强调 */
+  .headline { position: absolute; left: 52px; right: 56px; top: 812px; }
+  .headline .ln { display: block; }
+  .headline b {
+    display: inline-block; font-size: 104px; font-weight: 800; line-height: 1.2;
+    letter-spacing: 2px; color: var(--ink, #2B2214);
+  }
+  .headline b.hot { color: var(--accent-deep, #8A6A2E); }
+  .headline b.pale { background: var(--surface-2, #E2D6C0); padding: 0 16px; }
+
+  /* 金棕手写英文：装饰位，衬线斜体兜底 */
+  .en {
+    position: absolute; left: 58px; top: 1090px; right: 60px;
+    font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", Georgia, "Songti SC", serif;
+    font-style: italic; font-size: 54px; line-height: 1.2; color: var(--accent, #B89150);
+  }
+  .en .ln { display: block; }
+
+  /* 右下撕纸卷角：亮面 / 折痕 / 背面三段 */
+  .curl {
+    position: absolute; right: 0; bottom: 0; width: 232px; height: 232px;
+    background: linear-gradient(135deg, #FCF6E6 0%, #F3E6C8 40%, #E0CBA4 41%, #CDB588 74%, #B7976B 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    box-shadow: -16px -16px 34px rgba(60,40,20,.22);
+  }
+
+  /* 手绘枝叶：右下角，叶子从卷角旁探出来，线描金棕 */
+  .sprig { position: absolute; right: 26px; bottom: 40px; width: 190px; height: 190px; opacity: .8; }
+
+  .foot {
+    position: absolute; left: 52px; right: 52px; bottom: 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 28px; color: var(--ink-3, #96897A); letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+  <svg class="tex" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+  <div class="stage">
+    <div class="paper">
+
+      <div class="frame">
+        <div class="photo">
+          <svg viewBox="0 0 988 646" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9D8B8"/><stop offset="1" stop-color="#CFB68E"/>
+              </linearGradient>
+              <radialGradient id="vig" cx="50%" cy="42%" r="72%">
+                <stop offset="52%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#3A2814" stop-opacity=".26"/>
+              </radialGradient>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+              <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+              <filter id="warm"><feColorMatrix type="matrix" values="1.05 0 0 0 .02  0 .95 0 0 .02  0 0 .8 0 .02  0 0 0 1 0"/></filter>
+            </defs>
+
+            <rect width="988" height="646" fill="url(#table)"/>
+            <g stroke="#C0A57C" stroke-width="2" opacity=".22">
+              <line x1="0" y1="110" x2="988" y2="140"/><line x1="0" y1="440" x2="988" y2="478"/><line x1="0" y1="575" x2="988" y2="556"/>
+            </g>
+            <ellipse cx="494" cy="478" rx="380" ry="72" fill="#3A2814" opacity=".20" filter="url(#soft)"/>
+
+            <!-- 摊开的书 -->
+            <g filter="url(#warm)">
+              <polygon points="146,244 494,204 494,476 164,508" fill="#FBF6EA" stroke="#C7B48D" stroke-width="3"/>
+              <polygon points="494,204 842,244 824,508 494,476" fill="#FCF8EE" stroke="#C7B48D" stroke-width="3"/>
+              <line x1="494" y1="204" x2="494" y2="476" stroke="#B39C74" stroke-width="4"/>
+              <g stroke="#E0D3B8" stroke-width="2" opacity=".85">
+                <line x1="536" y1="264" x2="804" y2="296"/><line x1="536" y1="312" x2="804" y2="344"/>
+                <line x1="536" y1="360" x2="804" y2="392"/><line x1="536" y1="408" x2="786" y2="436"/>
+                <line x1="198" y1="296" x2="452" y2="266"/><line x1="198" y1="344" x2="452" y2="316"/>
+                <line x1="198" y1="392" x2="452" y2="364"/><line x1="206" y1="438" x2="452" y2="414"/>
+              </g>
+            </g>
+
+            <!-- 花与叶 -->
+            <g>
+              <g stroke="#7C8A5A" stroke-width="5" fill="none" stroke-linecap="round">
+                <path d="M436,356 C446,418 476,458 524,470"/><path d="M566,326 C566,398 546,448 566,482"/><path d="M626,356 C636,418 656,452 646,478"/>
+              </g>
+              <g fill="#8FA06A" opacity=".95">
+                <path d="M474,428 q-34,-6 -52,18 q34,10 52,-18 z"/><path d="M602,438 q34,-8 54,14 q-34,12 -54,-14 z"/>
+              </g>
+              <g transform="translate(524,356)">
+                <g fill="#FFFFFF" stroke="#EADFC8" stroke-width="1.5">
+                  <ellipse cx="0" cy="-26" rx="11" ry="22"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(120)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(300)"/>
+                </g><circle r="13" fill="#E8B84B"/><circle r="13" fill="none" stroke="#C9952F" stroke-width="2"/>
+              </g>
+              <g transform="translate(568,322) scale(.82)">
+                <g fill="#FFFFFF" stroke="#EADFC8" stroke-width="1.5">
+                  <ellipse cx="0" cy="-26" rx="11" ry="22"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(120)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(300)"/>
+                </g><circle r="13" fill="#E8B84B"/><circle r="13" fill="none" stroke="#C9952F" stroke-width="2"/>
+              </g>
+              <g transform="translate(646,358) scale(.9)">
+                <g fill="#FFFFFF" stroke="#EADFC8" stroke-width="1.5">
+                  <ellipse cx="0" cy="-26" rx="11" ry="22"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(120)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-26" rx="11" ry="22" transform="rotate(300)"/>
+                </g><circle r="13" fill="#E8B84B"/><circle r="13" fill="none" stroke="#C9952F" stroke-width="2"/>
+              </g>
+            </g>
+
+            <rect width="988" height="646" fill="url(#vig)"/>
+            <rect width="988" height="646" filter="url(#grain)" opacity=".07" style="mix-blend-mode:overlay"/>
+          </svg>
+        </div>
+        <span class="film ftl">01 ▶</span>
+        <span class="film ftr">earth · stories</span>
+        <span class="film fbl">35mm film</span>
+        <span class="film fbr">01 ▶</span>
+      </div>
+
+      <div class="q-open">“</div>
+      <div class="headline">__TITLE__</div>
+      <div class="en">__TITLEEN__</div>
+      <div class="q-close">”</div>
+
+      <div class="curl"></div>
+      <svg class="sprig" viewBox="0 0 190 190" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="var(--accent, #B89150)" stroke-width="3.5" stroke-linecap="round">
+          <path d="M20,175 C55,135 78,100 104,52"/>
+          <path d="M55,132 C38,124 28,132 22,150"/>
+          <path d="M82,96 C100,88 112,96 120,110"/>
+          <path d="M102,66 C86,60 76,66 70,82"/>
+        </g>
+        <g fill="var(--accent, #B89150)"><circle cx="104" cy="48" r="8"/><circle cx="120" cy="110" r="5"/><circle cx="70" cy="84" r="5"/></g>
+      </svg>
+
+      <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "skills": {
+    "clone-website": {
+      "source": "JCodesMore/ai-website-cloner-template",
+      "ref": "master",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/clone-website/SKILL.md",
+      "computedHash": "674e9badc4689600170118d221f830740bd2be10bb60bcfbda693e5f214b6c86"
+    },
+    "openfilm": {
+      "source": "openfilm/openfilm",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "skills/openfilm/SKILL.md",
+      "computedHash": "a30f15632ebb29295dfff7131faf2c212e17f2bae2918a87ef0f716dcca8a157"
+    },
+    "humanizer-zh": {
+      "source": "op7418/Humanizer-zh",
+      "ref": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "license": "MIT",
+      "upstreamHash": "95627fd4437d886f98032ccc62d79136e6310f1fc04e354bb86431795ff206df",
+      "computedHash": "834d3e0df989bcc1832a3a79380a8a42ff68241162cd0fe9bf50a8c27da2e598",
+      "note": "SKILL.md 末尾追加了安装方通用使用约定（不含项目路径）；upstreamHash 记上游原件，computedHash 记本机文件"
+    },
+    "cheat-on-content": {
+      "source": "XBuilderLAB/cheat-on-content",
+      "ref": "d88d004abcabfe6656a007b8fb4e7ed4ea7a4c89",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "license": "MIT",
+      "upstreamHash": "0ba89d724d2fb4f054a4576b61d9cca333d81998f5fc90efcc22913a9c0c227d",
+      "computedHash": "05a2b4391bba6dd79929708db5d42e76360159d2cdbe0fd24fc7226c738b2146",
+      "note": "精简方法论包：只收 Markdown（SKILL.md 为安装方改写版，references/ 为上游原文），上游 .py/.sh/install.sh/hooks 未收录也不执行；upstreamHash 记上游主 SKILL.md 原件，computedHash 记本机改写版"
+    }
+  }
+}

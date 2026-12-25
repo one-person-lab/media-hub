@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1242px; height:1660px; overflow:hidden; }
+  body { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; color:var(--ink,#3b4a63); }
+  .page { position:relative; width:1242px; height:1660px; overflow:hidden; background:var(--page,#f4f3ee); }
+  .page::before {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(90,90,80,.022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(90,90,80,.018) 0 1px, transparent 1px 4px);
+    mix-blend-mode:multiply;
+  }
+  .page::after {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+    background:radial-gradient(circle at 14% 10%, rgba(255,255,255,.5), transparent 40%),
+               radial-gradient(circle at 88% 90%, rgba(120,116,96,.09), transparent 44%);
+  }
+  .tags-top { position:absolute; top:56px; left:96px; text-align:left;
+              font-size:32px; letter-spacing:2px; color:rgba(59,74,99,.72); z-index:4; }
+  .frame { position:absolute; left:231px; top:186px; width:780px; height:830px;
+           background:#3d82c9; z-index:2; }
+  .frame img { position:absolute; left:20px; top:20px; width:740px; height:790px;
+               object-fit:cover; display:block; background:#e4ebf5; }
+  .say { position:absolute; left:100px; right:100px; top:1080px; text-align:center; z-index:4; }
+  .say .line { font-size:56px; line-height:1.5; letter-spacing:2px; }
+  .say .line:first-child { font-size:60px; }
+  .sig { position:absolute; top:58px; right:66px; font-size:29px; letter-spacing:1px; color:#9aa0aa; z-index:8; }
+  .tags { position:absolute; left:96px; bottom:60px; z-index:8; font-size:29px; letter-spacing:2px; color:#9aa0aa; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tags-top">__TAG__</div>
+  <div class="frame"><img src="__IMG__" alt=""></div>
+  <div class="say">__ROWS__</div>
+  <div class="tags">__TAG__</div>
+</div>
+</body>
+</html>

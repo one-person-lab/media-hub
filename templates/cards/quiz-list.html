@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: var(--page, #FFFDF7);
+    color: var(--ink, #17130E);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .wrap { flex: 1; padding: 112px 96px 172px; display: flex; flex-direction: column; }
+
+  .head { display: flex; align-items: center; gap: 20px; }
+  .head i { display: block; width: 16px; height: 52px; background: var(--accent, #E4502A); }
+  .head .k { font-size: 46px; font-weight: 800; letter-spacing: 1px; }
+
+  .list {
+    flex: 1;
+    margin-top: 30px;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+    counter-reset: q __START__;
+  }
+  .item {
+    position: relative;
+    padding: 64px 40px 64px 172px;
+    border-top: 3px dashed rgba(23, 19, 14, .16);
+  }
+  .item:first-child { border-top: none; }
+  .item::before {
+    counter-increment: q;
+    content: counter(q, decimal-leading-zero);
+    position: absolute; left: 0; top: 56px;
+    font-size: 62px; font-weight: 900;
+    color: var(--accent, #E4502A);
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .item .zh {
+    font-size: __ZH__;
+    font-weight: 700;
+    line-height: 1.42;
+    letter-spacing: -0.5px;
+  }
+  .item .zh .em { font-weight: 900; }
+  .item .en:empty { display: none; }
+
+  /* 这页要突出的一题：黑底反白，稍微歪一点，像被圈出来 */
+  .list.spot .item:last-child {
+    margin-top: 22px;
+    background: var(--ink, #17130E);
+    color: #FFF6E6;
+    border-radius: 34px;
+    border-top: none;
+    padding: 66px 56px 66px 176px;
+    transform: rotate(-0.8deg);
+    box-shadow: 0 16px 0 rgba(23, 19, 14, .08);
+  }
+  .list.spot .item:last-child::before { color: var(--accent, #FFD84D); left: 54px; top: 60px; }
+  .list.spot .item:last-child .zh { font-weight: 800; }
+
+  .echo:empty { display: none; }
+  .echo {
+    margin-top: 56px;
+    font-family: "Hannotate SC", "Kaiti SC", var(--font, sans-serif);
+    font-size: 46px;
+    line-height: 1.5;
+    color: var(--accent-deep, #C2401F);
+  }
+
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 66px;
+    display: flex; justify-content: space-between;
+    font-size: 26px; color: var(--ink-3, #9A917C);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head"><i></i><span class="k">__KICKER__</span></div>
+    <div class="list __TAG__">__ROWS__</div>
+    <div class="echo">__ECHO__</div>
+  </div>
+  <div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+</body>
+</html>

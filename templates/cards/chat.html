@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: #ECEAE4;
+    color: #191919;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    overflow: hidden; position: relative;
+    background-image: repeating-linear-gradient(45deg, rgb(0 0 0 / 1.2%) 0 2px, transparent 2px 5px);
+  }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .foot { display: none; }
+
+  /* 微信聊天导航条 */
+  .navbar {
+    height: 118px; flex: 0 0 auto; background: #F6F6F6;
+    border-bottom: 1px solid #DCDCDC;
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .navbar .back { position: absolute; left: 44px; font-size: 54px; color: #191919; line-height: 1; font-weight: 300; }
+  .navbar .more { position: absolute; right: 48px; font-size: 46px; color: #191919; letter-spacing: 6px; font-weight: 700; }
+  .navbar .gname { font-size: 40px; font-weight: 600; letter-spacing: 1px; }
+
+  .chat { flex: 1 1 auto; overflow: hidden; padding: 30px 52px 20px; }
+
+  .time {
+    text-align: center; font-size: 25px; color: #8A8A8A; margin: 26px 0 30px;
+  }
+  .sys { text-align: center; font-size: 24px; color: #9A9A9A; margin: 24px 0 28px; }
+
+  .row { display: flex; align-items: flex-start; margin-bottom: 26px; }
+  .row.me { flex-direction: row-reverse; }
+  .row.cont { margin-bottom: 14px; }
+  .ava {
+    width: 74px; height: 74px; border-radius: 50%; flex: 0 0 auto;
+    background: #DCDCDC; font-size: 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ava-sp { width: 74px; flex: 0 0 auto; }
+  .col { max-width: 70%; margin: 0 18px; }
+  .row.me .col { display: flex; flex-direction: column; align-items: flex-end; }
+  .who { font-size: 25px; color: #8A8A8A; margin: 0 10px 9px; }
+  .row.me .who { display: none; }
+
+  .bubble {
+    position: relative; display: inline-block; max-width: 100%;
+    padding: 17px 27px; border-radius: 14px;
+    font-size: 38px; line-height: 1.42; word-break: break-word;
+    background: #fff;
+  }
+  .row.me .bubble { background: #95EC69; }
+
+  .photo {
+    display: block; border-radius: 14px; max-width: 560px;
+  }
+
+  /* 语音消息 */
+  .voice { display: inline-flex; align-items: center; gap: 18px; min-width: 190px; }
+  .voice .wave { display: inline-flex; align-items: center; gap: 7px; height: 40px; }
+  .voice .wave i { width: 7px; border-radius: 4px; background: #999; }
+  .row.me .voice .wave i { background: #3d7a1f; }
+  .voice .sec { font-size: 34px; color: #555; }
+  .row.me .voice .sec { color: #2c5c17; }
+
+  /* 小程序卡片消息 */
+  .appcard {
+    display: flex; align-items: center; gap: 24px;
+    background: #fff; border-radius: 16px; padding: 24px 28px;
+    max-width: 620px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
+  }
+  .appcard .icon { width: 92px; height: 92px; border-radius: 20px; overflow: hidden; flex: 0 0 auto; background: #eee; }
+  .appcard .icon img { width: 100%; height: 100%; object-fit: cover; }
+  .appcard .mid { flex: 1 1 auto; min-width: 0; }
+  .appcard .tag { font-size: 23px; color: #8A8A8A; margin-bottom: 8px; }
+  .appcard .name { font-size: 36px; font-weight: 700; color: #191919; line-height: 1.3; }
+  .appcard .desc { margin-top: 8px; font-size: 27px; color: #6B6B6B; line-height: 1.35; }
+  .appcard .thumb { width: 150px; height: 150px; border-radius: 14px; flex: 0 0 auto; object-fit: cover; background: #eee; }
+
+  /* 输入栏 */
+  .inputbar {
+    flex: 0 0 auto; height: 128px; background: #F6F6F6;
+    border-top: 1px solid #E2E2E2;
+    display: flex; align-items: center; gap: 18px; padding: 0 24px;
+  }
+  .ibtn { font-size: 46px; color: #4C4C4C; line-height: 1; }
+  .ifield {
+    flex: 1 1 auto; height: 68px; background: #fff; border-radius: 999px;
+    display: flex; align-items: center; padding: 0 30px;
+    font-size: 30px; color: #B4B4B4;
+  }
+
+  /* 收尾：聊天尾巴 + 文字卡（无小程序码） */
+  .endcard {
+    margin: 30px 56px 60px; background: #fff; border-radius: 24px;
+    border: 1px solid #E4E1DA; box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+    padding: 48px 48px 52px; text-align: center;
+  }
+  .endcard .qt { font-size: 46px; font-weight: 800; line-height: 1.45; }
+  .endcard .qs { margin-top: 22px; font-size: 30px; color: #666; line-height: 1.55; }
+  .endcard .tag2 { margin-top: 26px; font-size: 28px; color: #C2402A; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="screen" id="app"></div>
+<div class="foot"><span>__BRAND__</span><span>__PAGENO__</span></div>
+<script>
+const P = __DATA__;
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const app = document.getElementById('app');
+const AV = P.avatars || {};
+const avaOf = (who, me, b) => b.ava || AV[who] || (me ? '🙂' : '🧑');
+
+function bubbleHtml(b) {
+  const me = b.side === 'me' || b.who === '我';
+  const side = me ? 'me' : 'other';
+  let inner = '';
+  if (b.type === 'card') {
+    inner = `<div class="appcard">
+      <div class="icon">${b.icon ? `<img src="${b.icon}">` : ''}</div>
+      <div class="mid">
+        <div class="tag">${esc(b.cardTag || '小程序')}</div>
+        <div class="name">${esc(b.cardName || '')}</div>
+        <div class="desc">${esc(b.cardDesc || '')}</div>
+      </div>
+      ${b.img ? `<img class="thumb" src="${b.img}">` : ''}
+    </div>`;
+  } else if (b.type === 'photo') {
+    inner = `<img class="photo${b.qr ? ' qr' : ''}" src="${b.img || ''}"${b.w ? ` style="width:${b.w}px"` : ''}>`;
+  } else if (b.type === 'voice') {
+    const bars = [10,22,34,18,30,14,26,38,20,12,28,16].map(h => `<i style="height:${h}px"></i>`).join('');
+    inner = `<div class="bubble voice"><span class="wave">${bars}</span><span class="sec">${esc(b.sec || '3')}″</span></div>`;
+  } else {
+    inner = `<div class="bubble">${esc(b.text || '')}</div>`;
+  }
+  return inner ? { side, inner, who: b.who } : null;
+}
+
+function chatHtml(bubbles) {
+  let html = '';
+  let prevWho = null;
+  for (const b of bubbles || []) {
+    if (b.type === 'time') { html += `<div class="time">${esc(b.text)}</div>`; prevWho = null; continue; }
+    if (b.type === 'sys') { html += `<div class="sys">${esc(b.text)}</div>`; prevWho = null; continue; }
+    const r = bubbleHtml(b);
+    if (!r) continue;
+    const me = r.side === 'me';
+    const cont = prevWho !== null && prevWho === r.who;
+    const ava = cont ? '<div class="ava-sp"></div>'
+      : `<div class="ava">${esc(avaOf(r.who, me, b))}</div>`;
+    const who = (cont || me) ? '' : `<div class="who">${esc(r.who)}</div>`;
+    html += `<div class="row ${me ? 'me' : 'other'}${cont ? ' cont' : ''}">${ava}<div class="col">${who}${r.inner}</div></div>`;
+    prevWho = r.who;
+  }
+  return html;
+}
+
+const variant = P.variant || 'scene';
+const gname = esc(P.group || '周六聚餐');
+
+if (variant === 'closing') {
+  app.innerHTML = `<div class="navbar"><span class="back">‹</span><span class="gname">${gname}</span><span class="more">···</span></div>
+    <div class="chat">${chatHtml(P.bubbles)}</div>
+    <div class="endcard">
+      <div class="qt">${esc(P.qrTitle || '')}</div>
+      <div class="qs">${esc(P.qrSub || '')}</div>
+      <div class="tag2">${esc(P.qrTag || '')}</div>
+    </div>
+    <div class="inputbar"><span class="ibtn">😊</span><div class="ifield">说点什么</div><span class="ibtn">🎤</span><span class="ibtn">＋</span></div>`;
+} else {
+  app.innerHTML = `<div class="navbar"><span class="back">‹</span><span class="gname">${gname}</span><span class="more">···</span></div>
+    <div class="chat">${chatHtml(P.bubbles)}</div>
+    <div class="inputbar"><span class="ibtn">😊</span><div class="ifield">说点什么</div><span class="ibtn">🎤</span><span class="ibtn">＋</span></div>`;
+}
+</script>
+</body>
+</html>

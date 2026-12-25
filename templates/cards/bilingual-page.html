@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1242px;height:1660px;overflow:hidden}
+body{font-family:"PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:var(--ink,#1C1A17)}
+.page{position:relative;width:1242px;height:1660px;overflow:hidden;background:var(--page,#FBF9F2)}
+.bar{height:86px;background:var(--accent,#6B5B95);display:flex;align-items:center;justify-content:center;
+     font-family:Georgia,"Times New Roman",serif;font-size:29px;letter-spacing:.3px;color:#fff;white-space:nowrap}
+.bar:has(.heading:not(:empty)){gap:34px;background:var(--surface,#F4E7DA);color:var(--ink,#1C1A17);font-size:34px;font-weight:700}
+.bar:has(.heading:not(:empty)) .legacy-heading,.heading:empty,.heading-zh:empty{display:none}
+.heading-zh{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif}
+.bar:has(.heading:not(:empty)) + .body{justify-content:flex-start;gap:145px;padding-top:95px}
+.bar:has(.heading:not(:empty)) + .body .en,.bar:has(.heading:not(:empty)) + .body .zh{text-align:left}
+.bar:has(.heading:not(:empty)) + .body .en{font-size:41px}
+.bar:has(.heading:not(:empty)) + .body .zh{font-size:42px}
+.body{position:absolute;top:86px;left:0;right:0;bottom:0;padding:76px 64px 120px;
+      display:flex;flex-direction:column;justify-content:space-between}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.item .en{order:-1;font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.62;
+          text-align:justify;hyphens:auto;color:var(--ink-2,#4A4438)}
+.item .zh{font-size:32px;line-height:1.8;text-align:justify;color:var(--ink,#1C1A17)}
+.item .src{font-size:.72em;color:var(--ink-3,#8B8578)}
+.item .em{font-weight:700}
+.foot{position:absolute;right:52px;bottom:34px;font-size:20px;letter-spacing:.4px;color:var(--ink-3,#8B8578)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar"><span class="heading">__TITLEEN__</span><span class="heading-zh">__TITLE__</span><span class="legacy-heading">Sometimes the Best Way to Learn Is Simply to Push Through</span></div>
+  <div class="body">__ROWS__</div>
+  <div class="foot">__BRAND__</div>
+</div>
+</body>
+</html>

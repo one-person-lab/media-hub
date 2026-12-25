@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1242px; height: 1660px; }
+  body {
+    background: linear-gradient(180deg, var(--page, #2A0505) 0%, var(--surface, #7E0D18) 34%, var(--accent, #C81E2E) 66%, var(--accent-soft, #E8C9C9) 100%);
+    color: var(--ink, #FFFFFF);
+    font-family: var(--font, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 96px;
+  }
+  .no { font-size: 40px; font-weight: 600; letter-spacing: 2px; color: var(--ink-3, #D8A8A8); }
+  .no:empty { display: none; }
+  .series { margin-top: 26px; font-size: 64px; font-weight: 800; letter-spacing: 2px; color: var(--ink, #FFFFFF); }
+  .series:empty { display: none; }
+  .logo {
+    margin-top: 104px; width: 320px; height: 320px; border-radius: 72px; background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  }
+  .logo img { width: 232px; height: 232px; object-fit: contain; display: block; }
+  .logo img[src=""] { display: none; }
+  .name { margin-top: 52px; text-align: center; }
+  .name .ln { display: block; }
+  .name b { font-size: 148px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; color: var(--ink, #FFFFFF); }
+  .name b.pale { color: var(--accent-soft, #E8C9C9); }
+  .review { margin-top: 44px; max-width: 1060px; text-align: center; font-size: 46px; font-weight: 600; line-height: 1.5; color: var(--accent-soft, #E8C9C9); }
+  .review b.em { color: var(--ink, #FFFFFF); font-weight: 800; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; color: var(--page, #2A0505); }
+  .foot .brand { font-size: 38px; font-weight: 700; letter-spacing: 1px; }
+  .foot .pageno { margin-top: 14px; font-size: 28px; font-weight: 500; color: var(--surface, #7E0D18); }
+</style>
+</head>
+<body>
+  <div class="no">__TAG__</div>
+  <div class="series">__KICKER__</div>
+  <div class="logo"><img src="__IMG__" alt=""></div>
+  <div class="name">__TITLE__</div>
+  <div class="review">__ECHO__</div>
+  <div class="foot"><div class="brand">__BRAND__</div><div class="pageno">__PAGENO__</div></div>
+</body>
+</html>

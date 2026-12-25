@@ -1,0 +1,21 @@
+export default {
+  addSkill: {
+    title: '添加技能',
+    modeCreate: '新建技能',
+    modeImport: '导入本机技能',
+    nameLabel: '名称',
+    namePlaceholder: '评论区选题',
+    descLabel: '简介',
+    promptLabel: '技能说明',
+    create: '创建技能',
+    loading: '正在读取本机技能',
+    adding: '正在添加',
+    add: '添加',
+    allImported: '本机已有的技能都添加过了',
+    toastAdded: '「{name}」已添加到技能',
+    errLoad: '本机技能读取失败',
+    errSave: '保存失败',
+    errFail: '添加失败，请重试',
+    errRead: '读取失败',
+  },
+}

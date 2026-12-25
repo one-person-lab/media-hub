@@ -1,0 +1,31 @@
+{
+  "signupGrant": 0,
+  "dailyGrant": 0,
+  "trialDays": 14,
+  "showPacks": false,
+  "packValidDays": 180,
+  "expiringSoonDays": 7,
+  "ledgerLimit": 300,
+  "scenes": {
+    "chat": { "label": "AI 对话", "cost": 2 },
+    "create": { "label": "图文创作", "cost": 30 },
+    "video": { "label": "视频创作", "cost": 50 },
+    "teardown": { "label": "爆款拆解", "cost": 5 },
+    "gate": { "label": "选题自检", "cost": 2 },
+    "clone": { "label": "一键同款", "cost": 8 },
+    "refine": { "label": "优化改稿", "cost": 5 },
+    "review": { "label": "复盘预答", "cost": 3 },
+    "vision": { "label": "图片理解", "cost": 1 },
+    "image": { "label": "图片生成", "cost": 4 }
+  },
+  "foundingMember": {
+    "planId": "pro",
+    "lifetimePrice": 699,
+    "limit": 30,
+    "blurb": "一次买断永久使用 · 享与 Pro 相同标准权益 · 累计限量 30 份 · 售完即止"
+  },
+  "plans": [
+    { "id": "pro", "name": "Pro", "monthlyPrice": 39, "yearlyPrice": 299, "monthlyCredits": 0 }
+  ],
+  "packs": []
+}
